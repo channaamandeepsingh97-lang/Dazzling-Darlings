@@ -1,2 +1,3 @@
 - [App Storage compatibility](app-storage-compatibility.md) — keep the Cloud Storage SDK aligned with Replit's sidecar authentication template.
 - [Catalogue upload scope](catalogue-upload-scope.md) — product-photo uploads are catalogue-only; preserve the site's existing presentation and behaviour.
+- [Hero face-free framing](hero-face-free-framing.md) — hide faces by cropping the existing campaign photos; never replace the women to achieve the crop.

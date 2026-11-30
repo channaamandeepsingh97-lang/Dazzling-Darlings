@@ -496,7 +496,13 @@ main .link-underline:hover { color: var(--red); }
 /* Presentation-only crops. Keep source URLs, sequence, dimensions and alt text intact.
    Auto height + a proportional minimum keep the crop tied to the image, not the
    viewport shape. object-fit preserves proportions even when the box is taller.
-   The earring portrait is deliberately unchanged: cropping its face also loses the earring. */
+   Keep faces outside every cut, using the original photographs and models. */
+.hero-street [data-testid="img-campaign-model"] {
+  --campaign-crop-y: -33%;
+  height: auto;
+  min-height: 320%;
+  object-position: 58% 0% !important;
+}
 .hero-street [data-testid="img-campaign-ear-detail"] {
   --campaign-crop-y: -28%;
   height: auto;
