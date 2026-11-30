@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Dazzling Darlings"
+description = "A monochrome editorial jewellery boutique for India, with shoppable collections, product details, a personal Stack Studio and cart."
+version = "1.0.0"
+id = "artifacts/dazzling-darlings"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24883
+
+[services.development]
+run = "pnpm --filter @workspace/dazzling-darlings run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dazzling-darlings", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/dazzling-darlings/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24883"
+BASE_PATH = "/"
