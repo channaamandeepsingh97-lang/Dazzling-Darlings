@@ -5,6 +5,7 @@ import { useGetCatalogue } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
 import { Photo } from '@/components/product-media';
 import { imagesOf } from '@/lib/media';
+import { canonicalProductHandle } from '@/lib/product-aliases';
 import { LoadError, ProductCard } from '@/components/product-card';
 import { brandClaims } from '@/config/brand-claims';
 import { inr, useStore } from '@/lib/store';
@@ -20,7 +21,7 @@ export default function ProductPage() {
   const { handle } = useParams<{ handle: string }>();
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const { addToCart, toggleWish, isWished } = useStore();
-  const p = data?.products.find((x) => x.handle === handle);
+  const p = data?.products.find((x) => x.handle === canonicalProductHandle(handle ?? ''));
   const [view, setView] = useState(0);
   const [size, setSize] = useState<string | null>(null);
   const [sizeErr, setSizeErr] = useState(false);

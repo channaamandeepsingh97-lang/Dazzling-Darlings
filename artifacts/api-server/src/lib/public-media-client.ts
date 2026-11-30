@@ -20,6 +20,8 @@ export const publicMediaStorage = new Storage({
 export const ownerPhotoObjects: Readonly<Record<string, string>> = {
   "folded-gold-earrings.webp": "public/owner-catalogue/sculptural-folded-earrings-v1.webp",
   "folded-gold-earrings.avif": "public/owner-catalogue/sculptural-folded-earrings-v1.avif",
+  "owner-wa0065-clean.webp": "public/owner-catalogue/owner-wa0065-clean-v1.webp",
+  "owner-wa0065-clean.avif": "public/owner-catalogue/owner-wa0065-clean-v1.avif",
   ...Object.fromEntries(
     Array.from({ length: 20 }, (_, i) => `owner-wa${String(i + 60).padStart(4, "0")}`)
       .flatMap((id) => ["webp", "avif"].map((format) =>

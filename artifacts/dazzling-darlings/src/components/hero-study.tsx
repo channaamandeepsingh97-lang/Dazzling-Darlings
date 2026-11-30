@@ -81,10 +81,10 @@ export function HeroStudy() {
         </div>
 
         {/* Copy */}
-        <div className="relative flex flex-col justify-between gap-10 px-5 pb-10 pt-8 md:px-12 md:pb-12 md:pt-16">
+        <div className="hero-copy relative flex flex-col justify-between gap-10 px-5 pb-10 pt-8 md:px-12 md:pb-12 md:pt-16">
           <div className="flex items-center justify-between">
-            <p className="eyebrow text-[9.5px] text-white/60">Dazzling Darlings · Campaign 01</p>
-            <p className="eyebrow tabular-nums text-[9.5px] text-white/60" aria-live="polite">{String(cut + 1).padStart(2, '0')} / 03</p>
+            <p className="eyebrow text-[9.5px] text-black/60">Dazzling Darlings · Campaign 01</p>
+            <p className="eyebrow tabular-nums text-[9.5px] text-black/60" aria-live="polite">{String(cut + 1).padStart(2, '0')} / 03</p>
           </div>
 
           <div>
@@ -94,7 +94,7 @@ export function HeroStudy() {
               <span aria-hidden key={`a${cut}`} className="line-in block">{line.a}</span>
               <em aria-hidden key={`b${cut}`} className="line-in block pl-[14%] not-italic text-[var(--red)]" style={{ animationDelay: '140ms' }}>{line.b}</em>
             </h1>
-            <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-white/70">
+            <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-black/70">
               Statement cuffs, sculpted bangles and earrings with presence, chosen for women who wear their jewellery first and the outfit second.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -107,16 +107,16 @@ export function HeroStudy() {
             <ol className="grid flex-1 grid-cols-3 gap-2" aria-label="Choose campaign cut">
               {CAMPAIGN.map((c, i) => (
                 <li key={c.id}>
-                  <button type="button" onClick={() => go(i)} aria-current={i === cut ? 'true' : undefined} aria-label={`Show cut ${i + 1}: ${c.label}`} className={`group w-full pt-3 text-left ${i === cut ? 'text-white' : 'text-white/45 hover:text-white/80'}`} data-testid={`button-hero-cut-${i}`}>
-                    <span className="relative block h-[3px] w-full overflow-hidden bg-white/15">
-                      <span key={`${cut}-${running}`} className={`absolute inset-0 origin-left ${i === cut ? 'bg-[var(--red)]' : 'bg-white'} ${i === cut ? (running ? 'cut-progress' : 'scale-x-100') : i < cut ? 'scale-x-100 opacity-40' : 'scale-x-0'}`} style={{ animationDuration: `${CUT_MS}ms` }} />
+                  <button type="button" onClick={() => go(i)} aria-current={i === cut ? 'true' : undefined} aria-label={`Show cut ${i + 1}: ${c.label}`} className={`group w-full pt-3 text-left ${i === cut ? 'text-black' : 'text-black/55 hover:text-black/80'}`} data-testid={`button-hero-cut-${i}`}>
+                    <span className="relative block h-[3px] w-full overflow-hidden bg-black/15">
+                      <span key={`${cut}-${running}`} className={`absolute inset-0 origin-left ${i === cut ? 'bg-[var(--red)]' : 'bg-black'} ${i === cut ? (running ? 'cut-progress' : 'scale-x-100') : i < cut ? 'scale-x-100 opacity-40' : 'scale-x-0'}`} style={{ animationDuration: `${CUT_MS}ms` }} />
                     </span>
                     <span className="eyebrow mt-3 block text-[9px]">{String(i + 1).padStart(2, '0')} {c.label}</span>
                   </button>
                 </li>
               ))}
             </ol>
-            <button type="button" onClick={() => setPaused((v) => !v)} disabled={reduced} aria-pressed={paused || reduced} aria-label={reduced ? 'Autoplay off (reduced motion)' : paused ? 'Play campaign' : 'Pause campaign'} className="grid h-10 w-10 shrink-0 place-items-center self-end border border-white/30 transition-colors hover:border-[var(--red)] hover:bg-[var(--red)] disabled:opacity-40" data-testid="button-hero-motion">
+            <button type="button" onClick={() => setPaused((v) => !v)} disabled={reduced} aria-pressed={paused || reduced} aria-label={reduced ? 'Autoplay off (reduced motion)' : paused ? 'Play campaign' : 'Pause campaign'} className="grid h-10 w-10 shrink-0 place-items-center self-end border border-black/40 bg-white text-black transition-colors hover:border-black disabled:opacity-40" data-testid="button-hero-motion">
               {paused || reduced ? <Play className="h-3.5 w-3.5" strokeWidth={1.6} /> : <Pause className="h-3.5 w-3.5" strokeWidth={1.6} />}
             </button>
           </div>

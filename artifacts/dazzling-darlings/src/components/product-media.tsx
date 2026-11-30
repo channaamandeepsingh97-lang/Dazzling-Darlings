@@ -1,4 +1,5 @@
 import type { Product, ProductImage } from '@workspace/api-client-react';
+import { canonicalProductHandle } from '@/lib/product-aliases';
 import { useGetCatalogue } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
 import { imagesOf, mediaUrl } from '@/lib/media';
@@ -35,6 +36,6 @@ export function ProductMedia({ p, index = 0, eager, tone = 'light', variant, cla
 /** For stored lines (cart) that only keep a handle: look the photos up in the catalogue. */
 export function HandleMedia({ handle, imageKind, finish, name }: { handle: string; imageKind: string; finish: string; name: string }) {
   const { data } = useGetCatalogue();
-  const p = data?.products.find((x) => x.handle === handle);
+  const p = data?.products.find((x) => x.handle === canonicalProductHandle(handle));
   return <ProductMedia p={p ?? { imageKind, finish, name }} />;
 }

@@ -167,7 +167,7 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
           <div className="flex flex-1 flex-col">
             <div className="flex justify-between gap-3">
               <div>
-                <Link href={`/products/${l.handle}`} className="font-display text-xl leading-tight">{l.name}</Link>
+                <Link href={`/products/${l.handle}`} className="product-title font-display text-xl leading-tight">{l.name}</Link>
                 <p className="mt-1 text-[11px] uppercase tracking-[.16em] text-muted-foreground">
                   {l.finish}{l.size ? ` · Size ${l.size}` : ''}{l.stackId ? ' · Stack' : ''}
                 </p>

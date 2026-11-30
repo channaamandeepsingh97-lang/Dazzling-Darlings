@@ -37,10 +37,8 @@ const imports = [
     description: "A line of gold-tone heart-shaped links with clear accents on selected central hearts." },
   { handle: "the-oval-centre-cuff", name: "The Oval Centre Cuff", type: "Bracelets", kind: "bracelet", finish: "Gold tone", categories: ["bracelets"], photos: [[139, "On the wrist"]],
     description: "A gold-tone cuff with parallel curved bands framing an oval clear centre accent." },
-  { handle: "the-silver-tone-tennis-bracelet", name: "The Silver-Tone Tennis Bracelet", type: "Bracelets", kind: "bracelet", finish: "Silver tone", categories: ["bracelets"], photos: [[143, "Stacked wrist styling"]],
-    description: "Round clear accents in silver-tone settings, shown as stacked bracelet styling. The number of pieces included is not confirmed by the photograph." },
-  { handle: "the-gold-tone-tennis-bracelet", name: "The Gold-Tone Tennis Bracelet", type: "Bracelets", kind: "bracelet", finish: "Gold tone", categories: ["bracelets"], photos: [[160, "Stacked wrist styling"]],
-    description: "Round clear accents in gold-tone settings, shown as stacked bracelet styling. The number of pieces included is not confirmed by the photograph." },
+  { handle: "the-silver-tone-tennis-bracelet", name: "The Clear-Accent Tennis Bracelet", type: "Bracelets", kind: "bracelet", finish: "As photographed", categories: ["bracelets"], photos: [[143, "Wrist styling"], [160, "Alternate wrist styling"]],
+    description: "A tennis-style bracelet with round clear accents. The owner confirmed that both styling photographs show the same product. Stacked styling does not establish the quantity included." },
   { handle: "the-botanical-cuff", existing: true, photos: [[126, "Alternate product view"]] },
   { handle: "the-checker-bangle", existing: true, photos: [[132, "Hand-held product view"]] },
 ];

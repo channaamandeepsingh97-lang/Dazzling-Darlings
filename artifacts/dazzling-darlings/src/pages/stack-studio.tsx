@@ -4,6 +4,7 @@ import { Check, X } from 'lucide-react';
 import { useGetCatalogue } from '@workspace/api-client-react';
 import { ProductMedia } from '@/components/product-media';
 import { hasPhotos } from '@/lib/media';
+import { canonicalProductHandles } from '@/lib/product-aliases';
 import { GridSkeleton, LoadError } from '@/components/product-card';
 import { inr, useStore } from '@/lib/store';
 import { sizesFor, useSeo } from '@/lib/site';
@@ -13,7 +14,7 @@ export default function StackStudio() {
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const { addToCart } = useStore();
   const [picked, setPicked] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem('dd-stack') ?? '[]'); } catch { return []; }
+    try { return canonicalProductHandles(JSON.parse(localStorage.getItem('dd-stack') ?? '[]')); } catch { return []; }
   });
   const [filter, setFilter] = useState('all');
   const [added, setAdded] = useState(false);
@@ -70,7 +71,7 @@ export default function StackStudio() {
                         {on ? picked.indexOf(p.handle) + 1 : ''}
                       </span>
                     </div>
-                    <p className="font-display mt-3 text-lg leading-tight">{p.name}</p>
+                    <p className="product-title font-display mt-3 text-lg leading-tight">{p.name}</p>
                     <p className="text-xs tabular-nums text-muted-foreground">{p.finish} · {inr(p.price)}</p>
                   </button>
                 );
@@ -103,7 +104,7 @@ export default function StackStudio() {
               })}
             </div>
             <ul className="mt-5 min-h-[72px] space-y-1.5 text-sm">
-              {chosen.map((p) => <li key={p.id} className="flex justify-between"><span>{p.name}</span><span className="tabular-nums">{inr(p.price)}</span></li>)}
+              {chosen.map((p) => <li key={p.id} className="flex justify-between"><span className="product-title">{p.name}</span><span className="tabular-nums">{inr(p.price)}</span></li>)}
               {chosen.length === 0 && <li className="text-muted-foreground">Select a first piece to begin.</li>}
             </ul>
             <dl className="mt-5 space-y-2 border-t hairline pt-4 text-sm">

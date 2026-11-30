@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Lilita+One&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Cormorant+Garamond:wght@700&family=Lilita+One&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -504,9 +504,9 @@ main .link-underline:hover { color: var(--red); }
   object-position: 58% 0% !important;
 }
 .hero-street [data-testid="img-campaign-ear-detail"] {
-  --campaign-crop-y: -28%;
+  --campaign-crop-y: -27%;
   height: auto;
-  min-height: 139%;
+  min-height: 200%;
   object-position: 52% 0% !important;
 }
 .hero-street [data-testid="img-campaign-wrist-detail"] {
@@ -517,6 +517,13 @@ main .link-underline:hover { color: var(--red); }
 }
 .hero-street h1.font-funk { font-size: clamp(3.25rem, 7.5vw, 6.6rem); letter-spacing: .012em; }
 .hero-street .line-in { animation-duration: .85s; }
+.hero-street .hero-copy { background: var(--white); color: var(--ink); }
+.hero-street .hero-copy [data-testid="link-hero-stack"],
+.hero-street .hero-copy [data-testid="link-hero-stack"]:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--ink);
+}
 @keyframes diagWipe {
   from { clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); }
   to   { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); }
@@ -534,6 +541,7 @@ main .link-underline:hover { color: var(--red); }
 
 /* marquee */
 .street-marquee { background: var(--ink); color: var(--white); border-top: 3px solid var(--red); }
+.street-marquee .font-funk { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-style: normal; letter-spacing: .02em; }
 
 /* product cards */
 .pcard-media { background: #ECEBE8; border: 2px solid var(--ink); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
@@ -544,12 +552,13 @@ main .link-underline:hover { color: var(--red); }
 .pcard:hover .pcard-go, .pcard:focus-within .pcard-go { opacity: 1; transform: none; }
 .pcard-go svg { transition: transform .28s cubic-bezier(.2,.7,.2,1); }
 .pcard:hover .pcard-go svg, .pcard:focus-within .pcard-go svg { transform: translate(2px,-2px); }
-/* Cormorant is already loaded by index.html: no additional font requests. */
-.pcard-name, [data-testid="text-product-name"], [data-testid="text-collection-title"], .idx-row .font-display {
+/* Reuse the existing serif family; its bold weight is loaded above. */
+.pcard-name, .product-title, [data-testid="text-product-name"], [data-testid="text-collection-title"], .idx-row .font-display {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;
   letter-spacing: -.018em;
 }
+.pcard-name, .product-title, [data-testid="text-product-name"] { font-weight: 700; }
 .pcard-name { font-size: 1.375rem; line-height: 1.15; overflow-wrap: break-word; }
 .pcard > a > div:last-child > div:first-child { min-width: 0; }
 .pcard-price { background: var(--ink); color: var(--white); font-weight: 500; flex-shrink: 0; letter-spacing: 0; }
@@ -574,13 +583,11 @@ main .link-underline:hover { color: var(--red); }
 .clip-diag { clip-path: polygon(0 0, 100% 0, 100% 88%, 82% 100%, 0 100%); }
 .idx-row:hover .font-display { color: var(--red); }
 
-/* Why choose us: full red */
-.why-red { background: var(--red); color: var(--white); position: relative; overflow: hidden; }
-.why-red::before { content:""; position:absolute; right:-8%; top:-30%; width:40%; height:160%; background: rgba(10,10,10,.12); transform: skewX(-18deg); pointer-events:none; }
-.why-item { background: var(--red); position: relative; transition: background .3s; }
-.why-item:hover { background: #B00E28; }
-.why-red .link-underline:hover { color: var(--white); }
-.why-red h2 em { color: var(--white); }
+/* Why choose us: white background, black copy. */
+.why-red { background: var(--white); color: var(--ink); position: relative; overflow: hidden; }
+.why-item { background: var(--white); position: relative; }
+.why-red .link-underline:hover { color: var(--ink); }
+.why-red h2 em { color: var(--ink); }
 
 /* Keep the wordmark clear of menu and shopping controls on narrow screens. */
 @media (max-width: 767px) {

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { canonicalProductHandle, canonicalProductHandles } from '@/lib/product-aliases';
 
 export type CartLine = {
   key: string;
@@ -43,7 +44,7 @@ function load<T>(k: string, fallback: T): T {
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartLine[]>(() => load('dd-cart', []));
-  const [wishlist, setWishlist] = useState<string[]>(() => load('dd-wishlist', []));
+  const [wishlist, setWishlist] = useState<string[]>(() => canonicalProductHandles(load('dd-wishlist', [])));
   const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => localStorage.setItem('dd-cart', JSON.stringify(cart)), [cart]);
@@ -66,7 +67,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const removeLine = useCallback((key: string) => setCart((c) => c.filter((l) => l.key !== key)), []);
   const clearCart = useCallback(() => setCart([]), []);
   const toggleWish = useCallback(
-    (h: string) => setWishlist((w) => (w.includes(h) ? w.filter((x) => x !== h) : [...w, h])),
+    (handle: string) => { const h = canonicalProductHandle(handle); setWishlist((w) => (w.includes(h) ? w.filter((x) => x !== h) : [...w, h])); },
     [],
   );
 
@@ -81,7 +82,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       removeLine,
       clearCart,
       toggleWish,
-      isWished: (h) => wishlist.includes(h),
+      isWished: (h) => wishlist.includes(canonicalProductHandle(h)),
       count: cart.reduce((a, l) => a + l.qty, 0),
       subtotal: cart.reduce((a, l) => a + l.qty * l.price, 0),
     }),

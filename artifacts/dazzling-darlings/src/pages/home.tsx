@@ -106,7 +106,7 @@ export default function Home() {
               <Link key={x.img.id} href={`/products/${x.p.handle}`} className={`group reveal block ${['col-span-2 md:col-span-6', 'md:col-span-3 md:mt-24', 'md:col-span-3 md:mt-48'][i]}`} style={{ transitionDelay: `${i * 90}ms` }} data-testid={`link-worn-${x.p.handle}`}>
                 <div className={`shimmer photo-frame overflow-hidden ${i === 0 ? 'aspect-[4/5]' : 'aspect-[3/4]'}`}><div className="lift h-full"><Photo img={x.img} /></div></div>
                 <div className="mt-3 flex items-baseline justify-between gap-3">
-                  <p className="text-lg font-semibold">{x.p.name}</p>
+                  <p className="product-title text-lg font-semibold">{x.p.name}</p>
                   <span className="eyebrow text-[8.5px] text-muted-foreground">{x.img.label}</span>
                 </div>
               </Link>
@@ -167,7 +167,7 @@ export default function Home() {
             {plan.stack.map((x, i) => (
               <Link key={x.img.id} href={`/products/${x.p.handle}`} className="group block" style={{ marginTop: `${i * 40}px` }} data-testid={`link-stack-photo-${i}`}>
                 <div className="shimmer photo-frame aspect-[4/5] overflow-hidden"><div className="lift h-full"><Photo img={x.img} /></div></div>
-                <p className="eyebrow mt-2 text-[9px] text-muted-foreground">{String(i + 1).padStart(2, '0')} / 03 · {x.p.name}</p>
+                <p className="eyebrow mt-2 text-[9px] text-muted-foreground">{String(i + 1).padStart(2, '0')} / 03 · <span className="product-title">{x.p.name}</span></p>
               </Link>
             ))}
           </div>
@@ -196,25 +196,23 @@ export default function Home() {
       </section>
 
       {/* Why choose us */}
-      <section className="why-red on-dark mt-36" data-testid="section-why"><div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10">
+      <section className="why-red mt-36" data-testid="section-why"><div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10">
         <div className="reveal grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="eyebrow text-white/80">Why choose us</p>
-            <h2 className="font-funk mt-4 text-7xl leading-[.9] md:text-8xl">Five honest<br /><em className="not-italic text-[var(--ink)]">reasons.</em></h2>
+            <p className="eyebrow text-black/70">Why choose us</p>
+            <h2 className="font-funk mt-4 text-7xl leading-[.9] md:text-8xl">Three honest<br /><em className="not-italic text-[var(--ink)]">reasons.</em></h2>
           </div>
-          <ol className="grid gap-px bg-white/25 md:col-span-8 md:grid-cols-2 [&>li:first-child]:md:col-span-2">
+          <ol className="grid gap-px bg-[var(--hair)] md:col-span-8 md:grid-cols-2 [&>li:first-child]:md:col-span-2">
             {[
-              ['Photographed, not imagined', 'Every piece with a photo is shown in the owner\'s own pictures, with every angle in its album. Pieces still awaiting photography are marked as concept studies.', '/collections/all'],
-              ['Statement, edited', 'Cuffs, bangles and earrings chosen to work together with a black dress or a white shirt, rather than to fill a catalogue.', '/collections/all'],
-              ['Stack Studio', 'Pick any three pieces, see them side by side and watch the total update before you decide.', '/stack-studio'],
-              ['Your bag and wishlist, kept', 'Saved pieces and your bag stay on this device, so you can return and pick up where you left off.', '/wishlist'],
-              ['Plain information', 'Sample prices are labelled as samples, and details we have not confirmed say so on every product page.', '/pages/proof'],
+              ['Statement designs', 'Expressive earrings, sculpted cuffs and necklaces selected to stand out.', '/collections/all'],
+              ['Style it your way', 'Wear one focal piece or combine shapes and finishes into your own stack.', '/stack-studio'],
+              ['See the details', 'Explore product photographs and available alternate views before choosing.', '/collections/all'],
             ].map(([t, b, h], i) => (
               <li key={t} className="why-item p-7 md:p-9">
-                <span className="font-funk block text-7xl leading-none text-white md:text-8xl">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-lilita mt-3 text-2xl text-white">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/85">{b}</p>
-                <Link href={h} className="link-underline eyebrow mt-5 inline-block pb-1 text-[9.5px] text-white" data-testid={`link-why-${i}`}>Explore</Link>
+                <span className="font-funk block text-7xl leading-none text-black md:text-8xl">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-lilita mt-3 text-2xl text-black">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-black/70">{b}</p>
+                <Link href={h} className="link-underline eyebrow mt-5 inline-block pb-1 text-[9.5px] text-black" data-testid={`link-why-${i}`}>Explore</Link>
               </li>
             ))}
           </ol>
