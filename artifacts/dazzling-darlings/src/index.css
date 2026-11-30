@@ -427,3 +427,24 @@ select.field { appearance:none; cursor:pointer; background-image: linear-gradien
   .group:hover .lift { transform:none; }
   .marquee-track { animation:none; }
 }
+
+/* ---------- Maroon accents + mandala ---------- */
+:root { --maroon: #5c1520; --maroon-deep: #3d0c14; --ivory: #f7f1e8; }
+::selection { background: var(--maroon); color: var(--ivory); }
+.is-selected { border-color: var(--maroon) !important; background: var(--maroon); color: var(--ivory); }
+.btn-ink { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.btn-ink:hover:not(:disabled) { background: var(--ivory); color: var(--maroon); }
+.btn-line:hover:not(:disabled) { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.field:focus { border-bottom-color: var(--maroon); }
+main .link-underline { color: var(--maroon); }
+.on-dark .link-underline, header .link-underline { color: inherit; }
+.bg-maroon { background: var(--maroon-deep); color: var(--ivory); }
+.mandala-stage { background: radial-gradient(circle at 50% 50%, #6e1a27 0%, #3d0c14 62%, #26070c 100%); }
+.spin-slow, .spin-rev, .spin-glint, .spin-glint-rev { transform-origin: 200px 200px; transform-box: view-box; }
+.spin-slow { animation: spin 120s linear infinite; }
+.spin-rev { animation: spin 90s linear infinite reverse; }
+.spin-glint { animation: spin 14s cubic-bezier(.45,.05,.55,.95) infinite; }
+.spin-glint-rev { animation: spin 22s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.mandala-stage.is-paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .spin-slow, .spin-rev, .spin-glint, .spin-glint-rev { animation: none !important; } }

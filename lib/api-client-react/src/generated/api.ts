@@ -59,6 +59,107 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+export const getGetOwnerPhotoUrl = (filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif',) => {
+
+
+
+
+  return `/api/media/${filename}`
+}
+
+/**
+ * @summary Read an approved public catalogue photograph
+ */
+export const getOwnerPhoto = async (filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif', options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetOwnerPhotoUrl(filename),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetOwnerPhotoQueryKey = (filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif',) => {
+    return [
+    `/api/media/${filename}`
+    ] as const;
+    }
+
+
+export const getGetOwnerPhotoQueryOptions = <TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif', options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetOwnerPhotoQueryKey(filename);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getOwnerPhoto>>> = ({ signal }) => getOwnerPhoto(filename, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: filename !== null && filename !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetOwnerPhotoQueryResult = NonNullable<Awaited<ReturnType<typeof getOwnerPhoto>>>
+export type GetOwnerPhotoQueryError = ErrorType<void>
+
+
+export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
+ filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif', options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOwnerPhoto>>,
+          TError,
+          Awaited<ReturnType<typeof getOwnerPhoto>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
+ filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif', options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOwnerPhoto>>,
+          TError,
+          Awaited<ReturnType<typeof getOwnerPhoto>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
+ filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif', options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Read an approved public catalogue photograph
+ */
+
+export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
+ filename: 'folded-gold-earrings.webp' | 'folded-gold-earrings.avif', options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetOwnerPhotoQueryOptions(filename,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export const getGetCatalogueUrl = () => {
 
 

@@ -73,7 +73,7 @@ export default function CollectionPage() {
         {data && (
           <div className="mt-8 flex gap-2 overflow-x-auto pb-1">
             {[{ handle: 'all', title: 'All' }, ...data.collections].map((c) => (
-              <Link key={c.handle} href={`/collections/${c.handle}`} className={`whitespace-nowrap border px-4 py-2 text-xs transition-colors ${c.handle === handle ? 'border-foreground bg-foreground text-background' : 'hairline hover:border-foreground'}`} data-testid={`link-chip-${c.handle}`}>{c.title}</Link>
+              <Link key={c.handle} href={`/collections/${c.handle}`} className={`whitespace-nowrap border px-4 py-2 text-xs transition-colors ${c.handle === handle ? 'is-selected' : 'hairline hover:border-foreground'}`} data-testid={`link-chip-${c.handle}`}>{c.title}</Link>
             ))}
           </div>
         )}

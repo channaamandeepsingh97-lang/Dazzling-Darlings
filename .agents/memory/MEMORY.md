@@ -1,0 +1,1 @@
+- [App Storage compatibility](app-storage-compatibility.md) — keep the Cloud Storage SDK aligned with Replit's sidecar authentication template.

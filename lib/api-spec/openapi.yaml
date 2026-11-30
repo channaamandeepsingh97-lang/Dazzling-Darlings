@@ -11,6 +11,27 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /media/{filename}:
+    get:
+      operationId: getOwnerPhoto
+      summary: Read an approved public catalogue photograph
+      parameters:
+        - in: path
+          name: filename
+          required: true
+          schema:
+            type: string
+            enum: [folded-gold-earrings.webp, folded-gold-earrings.avif]
+      responses:
+        "200":
+          description: Optimized product photograph
+          content:
+            image/webp:
+              schema: { type: string, format: binary }
+            image/avif:
+              schema: { type: string, format: binary }
+        "404":
+          description: Photograph not found
   /catalogue:
     get:
       operationId: getCatalogue

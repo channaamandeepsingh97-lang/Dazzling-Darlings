@@ -1,6 +1,8 @@
 # Image library and replacement guide
 
-Current illustrations are conceptual placeholders, not photographs of confirmed stock. Replace them with owner-approved images before sales begin. Do not imply an AI-generated image proves a material or performance claim.
+One owner-supplied on-ear photograph of sculptural gold-tone folded earrings is assigned to the folded-stud design and the Earrings/Studs edit. It is served from durable App Storage in AVIF and WebP. The home hero uses it once; other homepage imagery stays conceptual to avoid repetition. This photo does not verify material, price, availability or performance claims.
+
+Other illustrations are conceptual placeholders, not photographs of confirmed stock. Replace them with owner-approved images before sales begin. Do not imply an AI-generated image proves a material or performance claim.
 
 ## Required deliverables per product
 

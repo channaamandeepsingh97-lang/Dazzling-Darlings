@@ -2,19 +2,22 @@ import { Link } from 'wouter';
 import { Heart } from 'lucide-react';
 import type { Product } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
+import { OwnerPhoto } from '@/components/owner-photo';
+import { hasPhoto } from '@/lib/media';
 import { inr, useStore } from '@/lib/store';
 
 export function ProductCard({ p, index = 0, tone = 'light' }: { p: Product; index?: number; tone?: 'light' | 'dark' }) {
   const { isWished, toggleWish } = useStore();
   const wished = isWished(p.handle);
+  const photo = hasPhoto(p.handle);
   return (
     <article className="group relative reveal" style={{ transitionDelay: `${(index % 4) * 70}ms` }} data-testid={`card-product-${p.id}`}>
       <Link href={`/products/${p.handle}`} className="block" data-testid={`link-product-${p.handle}`}>
         <div className="shimmer relative aspect-[4/5] overflow-hidden border hairline">
           <div className="lift h-full w-full">
-            <JewelArt kind={p.imageKind} finish={p.finish} tone={tone} variant={p.id} />
+            {photo ? <OwnerPhoto /> : <JewelArt kind={p.imageKind} finish={p.finish} tone={tone} variant={p.id} />}
           </div>
-          <span className="eyebrow absolute left-3 top-3 bg-background/90 px-2 py-1 text-[9px]">Sample</span>
+          <span className="eyebrow absolute left-3 top-3 bg-background/90 px-2 py-1 text-[9px]">{photo ? 'Photograph' : 'Study'} · Sample</span>
         </div>
         <div className="mt-4 flex items-start justify-between gap-3">
           <div>

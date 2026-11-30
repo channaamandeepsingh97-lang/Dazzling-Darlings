@@ -3,6 +3,8 @@ import { Link, useParams } from 'wouter';
 import { Heart } from 'lucide-react';
 import { useGetCatalogue } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
+import { OwnerPhoto } from '@/components/owner-photo';
+import { hasPhoto } from '@/lib/media';
 import { LoadError, ProductCard } from '@/components/product-card';
 import { brandClaims } from '@/config/brand-claims';
 import { inr, useStore } from '@/lib/store';
@@ -50,7 +52,10 @@ export default function ProductPage() {
     if (sizes.length && !size) return setSizeErr(true);
     addToCart({ productId: p.id, handle: p.handle, name: p.name, price: p.price, finish: p.finish, imageKind: p.imageKind, size });
   };
-  const v = VIEWS[view];
+  const photo = hasPhoto(p.handle);
+  const views = photo ? [{ tone: 'light' as const, variant: 0, label: 'Photograph', zoom: false }, ...VIEWS.slice(0, 2)] : VIEWS;
+  const v = views[Math.min(view, views.length - 1)];
+  const isPhoto = photo && view === 0;
   const details: [string, { confirmed: boolean; value: string }][] = [
     ['Base metal', brandClaims.baseMetal],
     ['Plating', brandClaims.platingType],
@@ -63,18 +68,18 @@ export default function ProductPage() {
     <div ref={ref}>
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pt-10 md:grid-cols-[80px_1fr_1fr] md:gap-12 md:px-10 md:pt-14">
         <div className="order-2 flex gap-3 md:order-1 md:flex-col">
-          {VIEWS.map((x, i) => (
-            <button key={i} onClick={() => setView(i)} aria-label={`View ${x.label}`} aria-pressed={view === i} className={`w-16 border transition-opacity md:w-full ${view === i ? 'border-foreground' : 'hairline opacity-60 hover:opacity-100'}`} data-testid={`button-view-${i}`}>
-              <div className="aspect-[4/5]"><JewelArt kind={p.imageKind} finish={p.finish} tone={x.tone} variant={x.variant} /></div>
+          {views.map((x, i) => (
+            <button key={i} onClick={() => setView(i)} aria-label={`View ${x.label}`} aria-pressed={view === i} className={`w-16 border transition-opacity md:w-full ${view === i ? 'border-[var(--maroon)]' : 'hairline opacity-60 hover:opacity-100'}`} data-testid={`button-view-${i}`}>
+              {photo ? <span className="eyebrow block px-1 py-3 text-center text-[8.5px]">{x.label}</span> : <div className="aspect-[4/5]"><JewelArt kind={p.imageKind} finish={p.finish} tone={x.tone} variant={x.variant} /></div>}
             </button>
           ))}
         </div>
         <div className="order-1 md:order-2">
           <div className="shimmer relative aspect-[4/5] overflow-hidden border hairline">
             <div key={view} className="fade-in h-full" style={v.zoom ? { transform: 'scale(1.6)', transformOrigin: '50% 45%' } : undefined}>
-              <JewelArt kind={p.imageKind} finish={p.finish} tone={v.tone} variant={v.variant} />
+              {isPhoto ? <OwnerPhoto eager /> : <JewelArt kind={p.imageKind} finish={p.finish} tone={v.tone} variant={v.variant} />}
             </div>
-            <span className={`eyebrow absolute bottom-4 left-4 text-[9px] ${v.tone === 'dark' ? 'text-white/60' : 'text-muted-foreground'}`}>{v.label} · Illustration, not product photography</span>
+            <span className={`eyebrow absolute bottom-4 left-4 bg-background/85 px-2 py-1 text-[9px] ${isPhoto ? 'text-[var(--maroon)]' : 'text-muted-foreground'}`}>{isPhoto ? 'Owner photograph · Sample listing' : `${v.label} · Illustration, not product photography`}</span>
           </div>
         </div>
         <div className="order-3 md:sticky md:top-28 md:self-start md:pt-6">
@@ -101,7 +106,7 @@ export default function ProductPage() {
               <p className="eyebrow mb-3">Size {size ? `· ${size}` : ''}</p>
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
                 {sizes.map((s) => (
-                  <button key={s} role="radio" aria-checked={size === s} onClick={() => { setSize(s); setSizeErr(false); }} className={`h-11 min-w-11 border px-4 text-sm transition-colors ${size === s ? 'border-foreground bg-foreground text-background' : 'hairline hover:border-foreground'}`} data-testid={`button-size-${s}`}>{s}</button>
+                  <button key={s} role="radio" aria-checked={size === s} onClick={() => { setSize(s); setSizeErr(false); }} className={`h-11 min-w-11 border px-4 text-sm transition-colors ${size === s ? 'is-selected' : 'hairline hover:border-foreground'}`} data-testid={`button-size-${s}`}>{s}</button>
                 ))}
               </div>
               <p className={`mt-3 text-xs ${sizeErr ? 'text-foreground' : 'text-muted-foreground'}`} role={sizeErr ? 'alert' : undefined}>{sizeErr ? 'Please choose a size first.' : 'Indicative sizes. A size guide is being prepared.'}</p>

@@ -9,6 +9,16 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Read an approved public catalogue photograph
+ */
+export const GetOwnerPhotoParams = zod.object({
+  "filename": zod.enum(['folded-gold-earrings.webp', 'folded-gold-earrings.avif'])
+})
+
+export const GetOwnerPhotoResponse = zod.unknown()
+
+
+/**
  * @summary Get the preview jewellery catalogue and collection edits
  */
 export const GetCatalogueResponse = zod.object({

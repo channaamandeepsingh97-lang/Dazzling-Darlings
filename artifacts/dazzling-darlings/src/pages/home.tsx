@@ -8,28 +8,31 @@ import { GridSkeleton, LoadError, ProductCard } from '@/components/product-card'
 import { Newsletter } from '@/components/shell';
 import { articles } from '@/lib/content';
 import { useReveal, useSeo } from '@/lib/site';
+import { hasPhoto } from '@/lib/media';
 
 export default function Home() {
   useSeo('Indian jewellery atelier', 'Dazzling Darlings: an intimate jewellery atelier for everyday adornment. Preview collection with sample prices.');
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const ref = useReveal<HTMLDivElement>([data]);
   const [hover, setHover] = useState(0);
-  const featured = useMemo(() => (data?.products ?? []).slice(0, 8), [data]);
+  const featured = useMemo(() => (data?.products ?? []).filter((p) => !hasPhoto(p.handle)).slice(0, 8), [data]);
   const collections = data?.collections ?? [];
   const hoverProduct = useMemo(() => {
     const c = collections[hover];
-    return data?.products.find((p) => c && p.collections.includes(c.handle)) ?? data?.products[hover % (data?.products.length || 1)];
+    const pool = (data?.products ?? []).filter((p) => !hasPhoto(p.handle));
+    return pool.find((p) => c && p.collections.includes(c.handle)) ?? pool[hover % (pool.length || 1)];
   }, [collections, hover, data]);
 
   return (
     <div ref={ref}>
       {/* Hero */}
       <section className="mx-auto grid max-w-[1440px] md:grid-cols-[0.9fr_1.1fr]">
-        <div className="flex flex-col justify-between px-5 pb-12 pt-14 md:px-10 md:pb-16 md:pt-24">
-          <p className="eyebrow fade-in text-muted-foreground">Atelier No. 01 · Preview season</p>
-          <div className="my-14">
-            <h1 className="font-display fade-in text-[3.6rem] leading-[.92] md:text-[6.6rem]" style={{ animationDelay: '120ms' }}>
-              Small<br />luxuries,<br /><em className="pl-[12%]">worn daily.</em>
+        <div className="order-first aspect-square md:order-last md:aspect-auto md:min-h-[760px]"><HeroStudy /></div>
+        <div className="flex flex-col justify-between px-5 pb-12 pt-10 md:px-10 md:pb-16 md:pt-24">
+          <p className="eyebrow fade-in text-[var(--maroon)]">Atelier No. 01 · Preview season</p>
+          <div className="my-8 md:my-14">
+            <h1 className="font-display fade-in text-[3rem] leading-[.92] md:text-[6.6rem]" style={{ animationDelay: '120ms' }}>
+              Small<br />luxuries,<br /><em className="pl-[12%] text-[var(--maroon)]">worn daily.</em>
             </h1>
             <p className="fade-in mt-8 max-w-sm text-[15px] leading-relaxed text-muted-foreground" style={{ animationDelay: '300ms' }}>
               Jewellery for the twenty-something wardrobe: hoops for Monday, pearl-inspired details for dinner, a quiet stack for everything in between.
@@ -40,7 +43,6 @@ export default function Home() {
             <Link href="/stack-studio" className="btn-line" data-testid="link-hero-stack">Build a stack</Link>
           </div>
         </div>
-        <div className="aspect-[4/5] md:aspect-auto md:min-h-[760px]"><HeroStudy /></div>
       </section>
 
       {/* Marquee */}
@@ -90,7 +92,7 @@ export default function Home() {
       </section>
 
       {/* Collection index */}
-      <section className="on-dark mt-36 bg-foreground text-background">
+      <section className="on-dark bg-maroon mt-36">
         <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:grid-cols-[1fr_1fr] md:px-10">
           <div>
             <p className="eyebrow text-background/50">Index of edits</p>
@@ -164,11 +166,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Why choose us */}
+      <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10" data-testid="section-why">
+        <div className="reveal grid gap-10 border-t-2 border-[var(--maroon)] pt-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <p className="eyebrow text-[var(--maroon)]">Why choose us</p>
+            <h2 className="font-display mt-4 text-5xl leading-[1] md:text-6xl">Four honest<br /><em>reasons.</em></h2>
+          </div>
+          <ol className="grid gap-px bg-[var(--hair)] md:col-span-8 md:grid-cols-2">
+            {[
+              ['A small, edited line', 'Hoops, pearl-inspired pieces, pendants, studs and rings, chosen to work together rather than fill a catalogue.', '/collections/all'],
+              ['Stack Studio', 'Pick any three pieces, see them side by side and watch the total update before you decide.', '/stack-studio'],
+              ['Your bag and wishlist, kept', 'Saved pieces and your bag stay on this device, so you can return and pick up where you left off.', '/wishlist'],
+              ['Plain information', 'Sample prices are labelled as samples, and details we have not confirmed say so on every product page.', '/pages/proof'],
+            ].map(([t, b, h], i) => (
+              <li key={t} className="bg-background p-7">
+                <span className="font-display text-3xl italic text-[var(--maroon)]">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-display mt-3 text-2xl">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b}</p>
+                <Link href={h} className="link-underline eyebrow mt-5 inline-block pb-1 text-[9.5px]" data-testid={`link-why-${i}`}>Explore</Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* Honesty + newsletter */}
       <section className="mx-auto mt-36 grid max-w-[1440px] gap-px border-y hairline bg-[var(--hair)] md:grid-cols-2">
         <div className="reveal bg-background px-5 py-16 md:px-12">
           <p className="eyebrow text-muted-foreground">In good faith</p>
-          <p className="font-display mt-5 text-3xl leading-snug md:text-4xl">This is a preview. Prices are samples, imagery is illustrative, and checkout opens once payments are ready.</p>
+          <p className="font-display mt-5 text-3xl leading-snug md:text-4xl">This is a preview. Prices are samples, one photograph is the owner's own and every other image is an illustrative study, and checkout opens once payments are ready.</p>
           <Link href="/pages/proof" className="link-underline eyebrow mt-8 inline-block pb-1" data-testid="link-proof">What we will verify</Link>
         </div>
         <div className="reveal bg-background px-5 py-16 md:px-12">

@@ -53,7 +53,7 @@ export default function StackStudio() {
         <div>
           <div className="mb-8 flex gap-2 overflow-x-auto">
             {['all', ...kinds].map((k) => (
-              <button key={k} onClick={() => setFilter(k)} className={`whitespace-nowrap border px-4 py-2 text-xs capitalize transition-colors ${filter === k ? 'border-foreground bg-foreground text-background' : 'hairline hover:border-foreground'}`} data-testid={`button-stack-filter-${k}`}>{k}</button>
+              <button key={k} onClick={() => setFilter(k)} className={`whitespace-nowrap border px-4 py-2 text-xs capitalize transition-colors ${filter === k ? 'is-selected' : 'hairline hover:border-foreground'}`} data-testid={`button-stack-filter-${k}`}>{k}</button>
             ))}
           </div>
           {isLoading ? <GridSkeleton n={6} /> : isError ? <LoadError onRetry={() => refetch()} /> : (
@@ -65,7 +65,7 @@ export default function StackStudio() {
                   <button key={p.id} onClick={() => toggle(p.handle)} disabled={disabled} aria-pressed={on} className={`group text-left transition-opacity ${disabled ? 'opacity-35' : ''}`} data-testid={`button-stack-pick-${p.handle}`}>
                     <div className={`shimmer relative aspect-[4/5] border ${on ? 'border-foreground' : 'hairline'}`}>
                       <div className="lift h-full"><JewelArt kind={p.imageKind} finish={p.finish} variant={p.id} /></div>
-                      <span className={`absolute right-3 top-3 grid h-7 w-7 place-items-center border text-[11px] ${on ? 'border-foreground bg-foreground text-background' : 'hairline bg-background/90'}`}>
+                      <span className={`absolute right-3 top-3 grid h-7 w-7 place-items-center border text-[11px] ${on ? 'is-selected' : 'hairline bg-background/90'}`}>
                         {on ? picked.indexOf(p.handle) + 1 : ''}
                       </span>
                     </div>

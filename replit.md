@@ -1,6 +1,6 @@
 # Dazzling Darlings
 
-An editorial, monochrome jewellery storefront preview for India. The preview is not a live shop.
+An editorial jewellery storefront preview for India with ivory, dark ink and dark maroon accents. The preview is not a live shop.
 
 ## Run & Operate
 
@@ -42,7 +42,7 @@ The owner positions the brand as affordable luxury for women aged 18–35 in Ind
 
 ## User preferences
 
-The user requested high-graphics art direction, but warned that effects should be “just add on”, “not completely implement”, and “only minimalistic way”. Preserve the black-and-white identity and use restrained enhancements rather than a full effects-heavy redesign.
+The user initially requested restrained add-on effects. They subsequently explicitly requested red or dark maroon accents, a rotating mandala-art frame around real jewellery imagery with a moving highlight line in the hero, and a “Why Choose Us” section at the bottom of the homepage. Do not repeat the same product photograph throughout a page or assign it to unrelated products/categories. Preserve accurate product appearance and respect reduced motion.
 
 ## Gotchas
 

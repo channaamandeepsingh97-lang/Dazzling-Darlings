@@ -1,27 +1,68 @@
-import { JewelArt } from '@/components/jewel-art';
+import { useState } from 'react';
+import { Link } from 'wouter';
+import { Pause, Play } from 'lucide-react';
+import { OwnerPhoto } from '@/components/owner-photo';
+import { FOLDED_STUDS } from '@/lib/media';
 
-/** Original editorial composition. Labelled as a study, not a product photograph. */
+const petals = (n: number, r: number, len: number, w: number) =>
+  Array.from({ length: n }).map((_, i) => {
+    const a = (i * 360) / n;
+    return (
+      <path key={i} transform={`rotate(${a} 200 200)`} d={`M200 ${200 - r} C ${200 + w} ${200 - r - len * 0.45}, ${200 + w * 0.4} ${200 - r - len}, 200 ${200 - r - len} C ${200 - w * 0.4} ${200 - r - len}, ${200 - w} ${200 - r - len * 0.45}, 200 ${200 - r} Z`} />
+    );
+  });
+
+const dots = (n: number, r: number, s: number) =>
+  Array.from({ length: n }).map((_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    return <circle key={i} cx={200 + r * Math.cos(a)} cy={200 + r * Math.sin(a)} r={s} />;
+  });
+
+/** Maroon campaign hero: still, sharp owner photograph framed by rotating mandala line-art. */
 export function HeroStudy() {
+  const [paused, setPaused] = useState(false);
   return (
-    <figure className="relative h-full w-full overflow-hidden bg-[#0e0e0e]">
-      <div className="absolute inset-0 grid grid-cols-6 grid-rows-6">
-        {Array.from({ length: 36 }).map((_, i) => (
-          <span key={i} className="border-[0.5px] border-white/[.035]" />
-        ))}
+    <figure className={`mandala-stage relative h-full w-full overflow-hidden ${paused ? 'is-paused' : ''}`}>
+      <div className="absolute inset-0 grid place-items-center">
+        <div className="relative aspect-square w-[118%] max-w-none md:w-[104%]">
+          <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden>
+            <defs>
+              <linearGradient id="glint" x1="0" x2="1">
+                <stop offset="0" stopColor="#f1d9a7" stopOpacity="0" />
+                <stop offset=".5" stopColor="#fbecc6" stopOpacity=".95" />
+                <stop offset="1" stopColor="#f1d9a7" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <g className="spin-slow" fill="none" stroke="rgba(233,200,150,.32)" strokeWidth=".5">
+              {petals(32, 150, 40, 9)}
+              <circle cx="200" cy="200" r="194" />
+              <circle cx="200" cy="200" r="148" />
+            </g>
+            <g className="spin-rev" fill="none" stroke="rgba(233,200,150,.45)" strokeWidth=".6">
+              {petals(16, 124, 22, 11)}
+              <circle cx="200" cy="200" r="122" strokeDasharray="1 4" />
+            </g>
+            <g className="spin-slow" fill="rgba(240,214,170,.5)">{dots(48, 172, 0.9)}</g>
+            {/* moving highlight line */}
+            <g className="spin-glint">
+              <circle cx="200" cy="200" r="148" fill="none" stroke="url(#glint)" strokeWidth="1.4" strokeDasharray="70 860" strokeLinecap="round" />
+              <circle cx="200" cy="52" r="1.8" fill="#fbecc6" />
+            </g>
+            <g className="spin-glint-rev">
+              <circle cx="200" cy="200" r="194" fill="none" stroke="url(#glint)" strokeWidth=".9" strokeDasharray="50 1170" />
+            </g>
+          </svg>
+          <div className="absolute left-1/2 top-1/2 aspect-[4/5] w-[44%] -translate-x-1/2 -translate-y-1/2 overflow-hidden border border-[rgba(233,200,150,.55)] p-1.5">
+            <Link href={`/products/${FOLDED_STUDS.handle}`} className="block h-full w-full" data-testid="link-hero-photo" aria-label="View The Folded Studs">
+              <OwnerPhoto eager />
+            </Link>
+          </div>
+        </div>
       </div>
-      <div className="absolute left-[8%] top-[8%] w-[58%] fade-in" style={{ animationDelay: '200ms' }}>
-        <div className="shimmer aspect-[4/5]"><JewelArt kind="necklace" finish="Gold tone" tone="dark" label="Editorial study of a gold-tone pendant necklace" /></div>
-      </div>
-      <div className="absolute bottom-[10%] right-[7%] w-[38%] border border-white/10 fade-in" style={{ animationDelay: '450ms' }}>
-        <div className="shimmer aspect-[4/5]"><JewelArt kind="hoops" finish="Gold tone" tone="dark" variant={1} label="Editorial study of gold-tone hoops" /></div>
-      </div>
-      <div className="absolute right-[10%] top-[12%] w-[20%] fade-in" style={{ animationDelay: '650ms' }}>
-        <div className="aspect-[4/5]"><JewelArt kind="pearl" finish="Silver tone" tone="dark" label="Editorial study of a pearl strand" /></div>
-      </div>
-      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-        <circle cx="68" cy="48" r="34" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth=".15" />
-      </svg>
-      <figcaption className="eyebrow absolute bottom-5 left-6 text-[9px] text-white/55">Editorial study · Not a product photograph</figcaption>
+      <figcaption className="eyebrow absolute bottom-5 left-5 right-16 text-[9px] text-[#f3e3cf]/75">Studs · Owner photograph · Mandala frame is decorative</figcaption>
+      <button type="button" onClick={() => setPaused((v) => !v)} aria-pressed={paused} aria-label={paused ? 'Play frame animation' : 'Pause frame animation'} className="absolute bottom-3 right-4 grid h-9 w-9 place-items-center border border-[#f3e3cf]/40 text-[#f3e3cf]" data-testid="button-hero-motion">
+        {paused ? <Play className="h-3.5 w-3.5" strokeWidth={1.3} /> : <Pause className="h-3.5 w-3.5" strokeWidth={1.3} />}
+      </button>
     </figure>
   );
 }
