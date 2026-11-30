@@ -26,6 +26,12 @@ export const ownerPhotoObjects: Readonly<Record<string, string>> = {
         [`${id}.${format}`, `public/owner-catalogue/${id}-v1.${format}`])),
   ),
   ...Object.fromEntries(
+    [63, 64, 70, 72, 73, 80, 96, 103, 126, 132, 139, 143, 145, 150, 151, 152, 157, 158, 160]
+      .map((number) => `owner-20261128-wa${String(number).padStart(4, "0")}`)
+      .flatMap((id) => ["webp", "avif"].map((format) =>
+        [`${id}.${format}`, `public/owner-catalogue/${id}-v1.${format}`])),
+  ),
+  ...Object.fromEntries(
     ["campaign-model", "campaign-ear-detail", "campaign-wrist-detail", "street-earrings", "street-chains", "street-hands"]
       .flatMap((id) => ["webp", "avif"].map((format) =>
         [`${id}.${format}`, `public/campaign/${id}-v1.${format}`])),

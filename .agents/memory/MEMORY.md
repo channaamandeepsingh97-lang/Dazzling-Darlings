@@ -1,1 +1,2 @@
 - [App Storage compatibility](app-storage-compatibility.md) — keep the Cloud Storage SDK aligned with Replit's sidecar authentication template.
+- [Catalogue upload scope](catalogue-upload-scope.md) — product-photo uploads are catalogue-only; preserve the site's existing presentation and behaviour.
