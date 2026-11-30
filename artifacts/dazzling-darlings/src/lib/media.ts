@@ -10,9 +10,9 @@ export const imagesOf = (p?: Pick<Product, 'images'> | null): ProductImage[] => 
 };
 export const hasPhotos = (p?: Pick<Product, 'images'> | null) => imagesOf(p).length > 0;
 
-/** AI-generated campaign crops (not catalogue photography). */
+/** AI-generated streetwear campaign images (not catalogue photography). */
 export const CAMPAIGN = [
-  { id: 'campaign-model', w: 1200, h: 1500, label: 'Portrait', alt: 'Campaign portrait of a woman in a black outfit wearing statement jewellery', pos: '50% 30%' },
-  { id: 'campaign-ear-detail', w: 900, h: 1200, label: 'Ear', alt: 'Close campaign crop of a statement earring', pos: '50% 40%' },
-  { id: 'campaign-wrist-detail', w: 1000, h: 1000, label: 'Wrist', alt: 'Close campaign crop of a cuff on the wrist', pos: '50% 50%' },
-].map((c) => ({ ...c, avif: mediaUrl(`/api/media/${c.id}.avif`), webp: mediaUrl(`/api/media/${c.id}.webp`) }));
+  { id: 'campaign-model', asset: 'street-earrings', w: 1200, h: 1500, label: 'Portrait', alt: 'Campaign portrait of a woman in a black outfit wearing statement jewellery', pos: '45% 22%' },
+  { id: 'campaign-ear-detail', asset: 'street-chains', w: 900, h: 1200, label: 'Ear', alt: 'Close campaign crop of a statement earring', pos: '52% 25%' },
+  { id: 'campaign-wrist-detail', asset: 'street-hands', w: 1000, h: 1000, label: 'Wrist', alt: 'Close campaign crop of a cuff on the wrist', pos: '50% 62%' },
+].map((c) => ({ ...c, avif: mediaUrl(`/api/media/${c.asset}.avif`), webp: mediaUrl(`/api/media/${c.asset}.webp`) }));

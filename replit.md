@@ -1,6 +1,6 @@
 # Dazzling Darlings
 
-An editorial jewellery storefront preview for India with a mainly black-and-white theme and small maroon highlights. The preview is not a live shop.
+An editorial jewellery storefront preview for India with a mainly black-and-white theme and selective signature-red highlights. The preview is not a live shop.
 
 ## Run & Operate
 
@@ -42,7 +42,11 @@ The owner positions the brand as affordable luxury for women aged 18–35 in Ind
 
 ## User preferences
 
-The user's latest direction supersedes the earlier maroon/mandala treatment: “maroon colours just for highlights main focus is black and white as theme colour.” Use a modern premium adult woman in stylish clothing wearing artificial jewellery, with three jewellery-focused editorial transition cuts in the hero and a relevant catchy line. Keep “Why Choose Us” at the bottom of the homepage. Do not repeat product photographs throughout a page or create multiple products from alternate views of one piece. Preserve real product appearance, keep AI campaign imagery distinct from actual catalogue photographs, and respect reduced motion.
+The user's latest direction is “FUNKY STREETWEAR × HIP-HOP FASHION × PREMIUM ARTIFICIAL JEWELLERY × GEN-Z.” Use black #0A0A0A, white #FFFFFF, off-white #F7F6F4 and grey #888888; signature red #C8102E is only for selective highlights/CTAs and the full Why Choose Us section. Use selected comic-inspired display headings with a clean modern body font. Campaigns show adult female models with baggy streetwear, statement earrings, layered chains, rings and bracelets. Hero transitions should be sharp diagonal wipes with autoplay, manual controls, mobile swipe and reduced-motion support.
+
+**SEO protection is mandatory and has higher priority than visual changes.** Do not change existing titles, descriptions, metadata, H1 text, heading levels/hierarchy, SEO content, alt text, canonical URLs, internal links, routes, robots/sitemap/indexing, structured data, tracking or SEO/rendering configuration during design refinements. Do not introduce a new SEO implementation. Preserve existing product data and integrations; no rebuild. The full scope is in the owner's uploaded Design Refinement & SEO Protection brief.
+
+Keep Why Choose Us near the bottom. Do not repeat product photographs throughout a page or create multiple products from alternate views of one piece. Preserve real product appearance, keep AI campaign imagery distinct from actual catalogue photographs, and respect reduced motion.
 
 ## Gotchas
 

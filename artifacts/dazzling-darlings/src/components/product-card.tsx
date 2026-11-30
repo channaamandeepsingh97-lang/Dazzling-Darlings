@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { Heart } from 'lucide-react';
+import { ArrowUpRight, Heart } from 'lucide-react';
 import type { Product } from '@workspace/api-client-react';
 import { ProductMedia } from '@/components/product-media';
 import { hasPhotos } from '@/lib/media';
@@ -10,22 +10,23 @@ export function ProductCard({ p, index = 0, tone = 'light' }: { p: Product; inde
   const wished = isWished(p.handle);
   const photo = hasPhotos(p);
   return (
-    <article className="group relative reveal" style={{ transitionDelay: `${(index % 4) * 70}ms` }} data-testid={`card-product-${p.id}`}>
+    <article className="pcard group relative reveal" style={{ transitionDelay: `${(index % 4) * 70}ms` }} data-testid={`card-product-${p.id}`}>
       <Link href={`/products/${p.handle}`} className="block" data-testid={`link-product-${p.handle}`}>
-        <div className="shimmer relative aspect-[4/5] overflow-hidden border hairline">
+        <div className="pcard-media shimmer relative aspect-[4/5] overflow-hidden">
           <div className="lift h-full w-full">
             <ProductMedia p={p} tone={tone} />
           </div>
-          <span className="eyebrow absolute left-3 top-3 bg-background/90 px-2 py-1 text-[9px]">{photo ? 'Photograph' : 'Concept study'} · Sample price</span>
+          <span className="pcard-badge eyebrow absolute bottom-3 left-3 px-2 py-1 text-[8.5px]">{photo ? 'Photograph' : 'Concept study'} · Sample price</span>
+          <span className="pcard-go absolute bottom-3 right-3 grid h-9 w-9 place-items-center" aria-hidden><ArrowUpRight className="h-4 w-4" strokeWidth={2} /></span>
         </div>
         <div className="mt-4 flex items-start justify-between gap-3">
           <div>
-            <h3 className="font-display text-[1.35rem] leading-tight">{p.name}</h3>
+            <h3 className="pcard-name text-[1.05rem] font-semibold leading-tight">{p.name}</h3>
             <p className="mt-1 text-[11px] uppercase tracking-[.18em] text-muted-foreground">
               {p.type} · {p.finish}
             </p>
           </div>
-          <p className="whitespace-nowrap pt-1 text-sm tabular-nums" data-testid={`text-price-${p.id}`}>{inr(p.price)}</p>
+          <p className="pcard-price whitespace-nowrap px-2 py-0.5 text-sm font-semibold tabular-nums" data-testid={`text-price-${p.id}`}>{inr(p.price)}</p>
         </div>
       </Link>
       <button
@@ -33,10 +34,10 @@ export function ProductCard({ p, index = 0, tone = 'light' }: { p: Product; inde
         onClick={() => toggleWish(p.handle)}
         aria-pressed={wished}
         aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`}
-        className="absolute right-3 top-3 grid h-9 w-9 place-items-center bg-background/90 transition-transform duration-300 hover:-translate-y-0.5"
+        className={`pcard-wish absolute right-3 top-3 grid h-10 w-10 place-items-center ${wished ? 'is-wished' : ''}`}
         data-testid={`button-wish-${p.handle}`}
       >
-        <Heart className="h-4 w-4" strokeWidth={1.3} fill={wished ? 'currentColor' : 'none'} />
+        <Heart className="h-4 w-4" strokeWidth={1.8} fill={wished ? 'currentColor' : 'none'} />
       </button>
     </article>
   );

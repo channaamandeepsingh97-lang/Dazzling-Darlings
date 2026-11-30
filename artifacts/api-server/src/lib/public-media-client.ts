@@ -26,7 +26,7 @@ export const ownerPhotoObjects: Readonly<Record<string, string>> = {
         [`${id}.${format}`, `public/owner-catalogue/${id}-v1.${format}`])),
   ),
   ...Object.fromEntries(
-    ["campaign-model", "campaign-ear-detail", "campaign-wrist-detail"]
+    ["campaign-model", "campaign-ear-detail", "campaign-wrist-detail", "street-earrings", "street-chains", "street-hands"]
       .flatMap((id) => ["webp", "avif"].map((format) =>
         [`${id}.${format}`, `public/campaign/${id}-v1.${format}`])),
   ),
