@@ -488,17 +488,35 @@ main .link-underline:hover { color: var(--red); }
 .hero-stage { touch-action: pan-y; }
 .hero-street .cut { opacity: 0; transition: none; clip-path: none; }
 .hero-street .cut.is-prev { opacity: 1; z-index: 1; }
-.hero-street .cut.is-on { opacity: 1; z-index: 2; animation: diagWipe 1.05s cubic-bezier(.77,0,.18,1) both; }
+.hero-street .cut.is-on { opacity: 1; z-index: 2; animation: diagWipe 1.15s cubic-bezier(.76,0,.2,1) both; }
 .hero-street .cut.is-on.is-still, .hero-street .cut.is-on:only-child { animation: none; }
-.hero-street .cut-img { transform: scale(1.04); transition: transform 7s cubic-bezier(.2,.6,.2,1); filter: contrast(1.05); }
-.hero-street .cut.is-on .cut-img { transform: scale(1); }
-.hero-street .cut.is-still .cut-img { transform: none; }
+.hero-street .cut-img { transform: translateY(var(--campaign-crop-y, 0%)) scale(1.02); transition: transform 7s cubic-bezier(.2,.6,.2,1); filter: contrast(1.05); }
+.hero-street .cut.is-on .cut-img { transform: translateY(var(--campaign-crop-y, 0%)) scale(1); }
+.hero-street .cut.is-still .cut-img { transform: translateY(var(--campaign-crop-y, 0%)); }
+/* Presentation-only crops. Keep source URLs, sequence, dimensions and alt text intact.
+   Auto height + a proportional minimum keep the crop tied to the image, not the
+   viewport shape. object-fit preserves proportions even when the box is taller.
+   The earring portrait is deliberately unchanged: cropping its face also loses the earring. */
+.hero-street [data-testid="img-campaign-ear-detail"] {
+  --campaign-crop-y: -28%;
+  height: auto;
+  min-height: 139%;
+  object-position: 52% 0% !important;
+}
+.hero-street [data-testid="img-campaign-wrist-detail"] {
+  --campaign-crop-y: -16%;
+  height: auto;
+  min-height: 119.1%;
+  object-position: 50% 0% !important;
+}
+.hero-street h1.font-funk { font-size: clamp(3.25rem, 7.5vw, 6.6rem); letter-spacing: .012em; }
+.hero-street .line-in { animation-duration: .85s; }
 @keyframes diagWipe {
   from { clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); }
   to   { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); }
 }
-.cut-edge { position:absolute; top:-10%; bottom:-10%; left:0; width:14px; background: var(--red); transform-origin: center; pointer-events:none; z-index:3;
-  animation: edgeSweep 1.05s cubic-bezier(.77,0,.18,1) both; }
+.cut-edge { position:absolute; top:-10%; bottom:-10%; left:0; width:6px; background: var(--red); transform-origin: center; pointer-events:none; z-index:3;
+  animation: edgeSweep 1.15s cubic-bezier(.76,0,.2,1) both; }
 @keyframes edgeSweep {
   0% { transform: translateX(-30vw) skewX(-21deg); opacity: 1; }
   85% { opacity: 1; }
@@ -513,13 +531,23 @@ main .link-underline:hover { color: var(--red); }
 
 /* product cards */
 .pcard-media { background: #ECEBE8; border: 2px solid var(--ink); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.pcard:hover .pcard-media { transform: translate(-4px,-4px); outline: 2px solid var(--ink); outline-offset: 0; }
+.pcard:hover .pcard-media { transform: translate(-2px,-2px); outline: 2px solid var(--ink); outline-offset: 0; }
 .pcard-media::before { content:""; position:absolute; inset:0; transform: translate(6px,6px); z-index:-1; }
 .pcard-badge { background: var(--ink); color: var(--white); }
-.pcard-go { background: var(--red); color: var(--white); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.pcard-go { background: var(--ink); color: var(--white); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s cubic-bezier(.2,.7,.2,1); }
 .pcard:hover .pcard-go, .pcard:focus-within .pcard-go { opacity: 1; transform: none; }
-.pcard-name { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
-.pcard-price { background: var(--ink); color: var(--white); }
+.pcard-go svg { transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+.pcard:hover .pcard-go svg, .pcard:focus-within .pcard-go svg { transform: translate(2px,-2px); }
+/* Cormorant is already loaded by index.html: no additional font requests. */
+.pcard-name, [data-testid="text-product-name"], [data-testid="text-collection-title"], .idx-row .font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.018em;
+}
+.pcard-name { font-size: 1.375rem; line-height: 1.15; overflow-wrap: break-word; }
+.pcard > a > div:last-child > div:first-child { min-width: 0; }
+.pcard-price { background: var(--ink); color: var(--white); font-weight: 500; flex-shrink: 0; letter-spacing: 0; }
+@media (max-width: 639px) { .pcard-name { font-size: 1.25rem; } }
 .pcard-wish { background: var(--white); color: var(--ink); border: 2px solid var(--ink); transition: transform .25s cubic-bezier(.2,.7,.2,1), background .2s, color .2s; }
 .pcard-wish:hover { transform: rotate(-8deg) scale(1.06); }
 .pcard-wish.is-wished { background: var(--red); color: var(--white); border-color: var(--red); animation: pop .4s cubic-bezier(.2,.7,.2,1.4); }
@@ -532,8 +560,8 @@ main .link-underline:hover { color: var(--red); }
 @media (min-width: 640px) { .pc-track { grid-auto-columns: calc((100% - 2rem) / 2.4); } }
 @media (min-width: 1024px) { .pc-track { grid-auto-columns: calc((100% - 4.5rem) / 4); gap: 1.5rem; } }
 .pc-track:focus-visible { outline: 2px solid var(--red); }
-.pc-btn { display:grid; place-items:center; width:3rem; height:3rem; border:2px solid var(--ink); background: var(--white); transition: background .2s, color .2s; }
-.pc-btn:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: var(--white); }
+.pc-btn { display:grid; place-items:center; width:3rem; height:3rem; border:1px solid var(--ink); background: var(--white); transition: background .2s, color .2s; }
+.pc-btn:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .pc-btn:disabled { opacity: .3; cursor: not-allowed; }
 
 /* editorial cutouts */
@@ -558,6 +586,7 @@ main .link-underline:hover { color: var(--red); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-street .cut.is-on { animation: none !important; }
+  .hero-street .cut-img { transform: translateY(var(--campaign-crop-y, 0%)) !important; }
   .cut-edge { display: none; }
   .pc-track { scroll-behavior: auto; }
   .pcard:hover .pcard-media { transform: none; }

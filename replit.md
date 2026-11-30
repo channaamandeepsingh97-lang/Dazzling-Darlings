@@ -48,6 +48,8 @@ The user's latest direction is “FUNKY STREETWEAR × HIP-HOP FASHION × PREMIUM
 
 Keep Why Choose Us near the bottom. Do not repeat product photographs throughout a page or create multiple products from alternate views of one piece. Preserve real product appearance, keep AI campaign imagery distinct from actual catalogue photographs, and respect reduced motion.
 
+The current campaign images, sequence, source URLs and layout are intentional. Refine their presentation only; do not generate or substitute imagery or redesign the current site. Crop model faces outside the visible frame where jewellery remains clearly visible; if that would damage the jewellery composition, leave that image unchanged. Never hide faces with boxes, blur or artificial masks. Retain bold condensed slanted campaign type, use refined readable fashion typography for products/categories, and keep product-card arrow CTAs black with white arrows.
+
 ## Gotchas
 
 - Every product and price is a sample. Keep preview noindex until owner approvals and the production build are complete.
