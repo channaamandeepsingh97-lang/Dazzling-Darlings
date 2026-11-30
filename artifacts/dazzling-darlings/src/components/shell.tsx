@@ -3,15 +3,14 @@ import { Link, useLocation } from 'wouter';
 import { Heart, Menu, Minus, Plus, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useSubscribeNewsletter } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
-import { OwnerPhoto } from '@/components/owner-photo';
-import { hasPhoto } from '@/lib/media';
+import { HandleMedia } from '@/components/product-media';
 import { inr, stackSaving, useStore } from '@/lib/store';
 import { brandClaims } from '@/config/brand-claims';
 
 const NAV = [
   { href: '/collections/all', label: 'Shop all' },
   { href: '/collections/earrings', label: 'Earrings' },
-  { href: '/collections/necklaces', label: 'Necklaces' },
+  { href: '/collections/bracelets', label: 'Bracelets' },
   { href: '/stack-studio', label: 'Stack Studio' },
   { href: '/journal', label: 'Journal' },
 ];
@@ -32,7 +31,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-[100dvh] flex-col bg-background text-foreground">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-foreground focus:p-3 focus:text-background">Skip to content</a>
-      <div className="bg-maroon py-2 text-center" data-testid="text-preview-note">
+      <div className="bg-[var(--ink)] py-2 text-center text-[var(--paper)]" data-testid="text-preview-note">
         <p className="eyebrow text-[9.5px]">Preview collection · sample prices · checkout coming soon</p>
       </div>
       <Header location={location} onMenu={() => setMenu(true)} onSearch={() => setSearch(true)} />
@@ -147,7 +146,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
           <button type="submit" className="eyebrow" data-testid="button-search-submit">Find</button>
         </form>
         <div className="mt-8 flex flex-wrap gap-2">
-          {['Hoops', 'Pearl', 'Ring', 'Silver tone', 'Studs'].map((t) => (
+          {['Cuff', 'Bangle', 'Bracelet', 'Earrings', 'Studs'].map((t) => (
             <button key={t} onClick={() => { navigate(`/collections/all?q=${encodeURIComponent(t)}`); onClose(); }} className="border hairline px-4 py-2 text-xs transition-colors hover:border-foreground" data-testid={`button-search-suggest-${t}`}>{t}</button>
           ))}
         </div>
@@ -163,7 +162,7 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
       {cart.map((l) => (
         <li key={l.key} className="flex gap-4 py-5" data-testid={`row-cart-${l.key}`}>
           <Link href={`/products/${l.handle}`} className={`${compact ? 'w-20' : 'w-24 md:w-28'} shrink-0`}>
-            <div className="aspect-[4/5] border hairline">{hasPhoto(l.handle) ? <OwnerPhoto /> : <JewelArt kind={l.imageKind} finish={l.finish} />}</div>
+            <div className="aspect-[4/5] border hairline"><HandleMedia handle={l.handle} imageKind={l.imageKind} finish={l.finish} name={l.name} /></div>
           </Link>
           <div className="flex flex-1 flex-col">
             <div className="flex justify-between gap-3">
@@ -275,7 +274,7 @@ function Footer() {
     { t: 'Help', l: [['/pages/faq', 'FAQ'], ['/pages/shipping', 'Shipping'], ['/pages/contact', 'Contact'], ['/pages/privacy', 'Privacy'], ['/pages/terms', 'Terms']] },
   ];
   return (
-    <footer className="on-dark bg-maroon mt-32 border-t-4 border-[#26070c]">
+    <footer className="on-dark bg-ink mt-32 border-t-2 border-[var(--maroon)]">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div>
           <p className="font-display text-4xl leading-[1.05] md:text-5xl">Letters from<br /><em>the atelier.</em></p>
@@ -295,7 +294,7 @@ function Footer() {
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-white/10 px-5 py-6 text-[11px] text-background/50 md:flex-row md:justify-between md:px-10">
         <span>Dazzling Darlings · Preview site. Products and prices are samples.</span>
-        <span>One owner photograph (The Folded Studs); all other images are illustrative studies.</span>
+        <span>Catalogue photographs are the owner's own. Hero campaign imagery is AI-generated. Pieces without photographs show illustrative studies.</span>
       </div>
     </footer>
   );

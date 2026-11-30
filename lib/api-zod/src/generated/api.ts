@@ -11,8 +11,11 @@ import * as zod from 'zod';
 /**
  * @summary Read an approved public catalogue photograph
  */
+export const getOwnerPhotoPathFilenameRegExp = new RegExp('^[a-z0-9-]+\\.(webp|avif)$');
+
+
 export const GetOwnerPhotoParams = zod.object({
-  "filename": zod.enum(['folded-gold-earrings.webp', 'folded-gold-earrings.avif'])
+  "filename": zod.coerce.string().regex(getOwnerPhotoPathFilenameRegExp)
 })
 
 export const GetOwnerPhotoResponse = zod.unknown()
@@ -32,7 +35,16 @@ export const GetCatalogueResponse = zod.object({
   "description": zod.string(),
   "collections": zod.array(zod.string()),
   "imageKind": zod.string(),
-  "isSample": zod.boolean()
+  "isSample": zod.boolean(),
+  "images": zod.array(zod.object({
+  "id": zod.string(),
+  "avif": zod.string(),
+  "webp": zod.string(),
+  "alt": zod.string(),
+  "width": zod.int(),
+  "height": zod.int(),
+  "label": zod.string()
+})).optional()
 })),
   "collections": zod.array(zod.object({
   "handle": zod.string(),

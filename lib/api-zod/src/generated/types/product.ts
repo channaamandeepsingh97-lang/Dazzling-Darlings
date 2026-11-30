@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { ProductImage } from './productImage';
 
 export interface Product {
   id: number;
@@ -18,4 +19,5 @@ export interface Product {
   collections: string[];
   imageKind: string;
   isSample: boolean;
+  images?: ProductImage[];
 }

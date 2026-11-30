@@ -1,56 +1,54 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
-import { useGetCatalogue } from '@workspace/api-client-react';
+import { useGetCatalogue, type Product, type ProductImage } from '@workspace/api-client-react';
 import { HeroStudy } from '@/components/hero-study';
-import { JewelArt } from '@/components/jewel-art';
+import { Photo } from '@/components/product-media';
 import { GridSkeleton, LoadError, ProductCard } from '@/components/product-card';
 import { Newsletter } from '@/components/shell';
 import { articles } from '@/lib/content';
 import { useReveal, useSeo } from '@/lib/site';
-import { hasPhoto } from '@/lib/media';
+import { hasPhotos, imagesOf } from '@/lib/media';
+
+type Pick = { img: ProductImage; p: Product };
 
 export default function Home() {
-  useSeo('Indian jewellery atelier', 'Dazzling Darlings: an intimate jewellery atelier for everyday adornment. Preview collection with sample prices.');
+  useSeo('Statement jewellery', 'Dazzling Darlings: statement cuffs, bangles and earrings, photographed by the atelier. Preview collection with sample prices.');
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const ref = useReveal<HTMLDivElement>([data]);
   const [hover, setHover] = useState(0);
-  const featured = useMemo(() => (data?.products ?? []).filter((p) => !hasPhoto(p.handle)).slice(0, 8), [data]);
   const collections = data?.collections ?? [];
-  const hoverProduct = useMemo(() => {
+  // Every photo on this page is used once: featured primaries first, then distinct album photos for editorial sections.
+  const plan = useMemo(() => {
+    const all = data?.products ?? [];
+    const photo = all.filter((p) => hasPhotos(p));
+    const featured = [...photo, ...all.filter((p) => !hasPhotos(p))].slice(0, 8);
+    const used = new Set(featured.filter(hasPhotos).map((p) => imagesOf(p)[0].id));
+    const secondary: Pick[] = [];
+    const spare: Pick[] = [];
+    photo.forEach((p) => imagesOf(p).forEach((img, i) => {
+      if (used.has(img.id)) return;
+      (i > 0 ? secondary : spare).push({ img, p });
+    }));
+    const pool = [...secondary, ...spare];
+    const take = (n: number) => pool.splice(0, n);
+    return { featured, atelier: take(1)[0], strip: take(3), stack: take(3), rest: pool };
+  }, [data]);
+  const { featured } = plan;
+  const hoverPick: Pick | undefined = useMemo(() => {
     const c = collections[hover];
-    const pool = (data?.products ?? []).filter((p) => !hasPhoto(p.handle));
-    return pool.find((p) => c && p.collections.includes(c.handle)) ?? pool[hover % (pool.length || 1)];
-  }, [collections, hover, data]);
+    return plan.rest.find((x) => c && x.p.collections.includes(c.handle)) ?? plan.rest[hover % (plan.rest.length || 1)];
+  }, [collections, hover, plan]);
 
   return (
     <div ref={ref}>
-      {/* Hero */}
-      <section className="mx-auto grid max-w-[1440px] md:grid-cols-[0.9fr_1.1fr]">
-        <div className="order-first aspect-square md:order-last md:aspect-auto md:min-h-[760px]"><HeroStudy /></div>
-        <div className="flex flex-col justify-between px-5 pb-12 pt-10 md:px-10 md:pb-16 md:pt-24">
-          <p className="eyebrow fade-in text-[var(--maroon)]">Atelier No. 01 · Preview season</p>
-          <div className="my-8 md:my-14">
-            <h1 className="font-display fade-in text-[3rem] leading-[.92] md:text-[6.6rem]" style={{ animationDelay: '120ms' }}>
-              Small<br />luxuries,<br /><em className="pl-[12%] text-[var(--maroon)]">worn daily.</em>
-            </h1>
-            <p className="fade-in mt-8 max-w-sm text-[15px] leading-relaxed text-muted-foreground" style={{ animationDelay: '300ms' }}>
-              Jewellery for the twenty-something wardrobe: hoops for Monday, pearl-inspired details for dinner, a quiet stack for everything in between.
-            </p>
-          </div>
-          <div className="fade-in flex flex-wrap gap-3" style={{ animationDelay: '420ms' }}>
-            <Link href="/collections/all" className="btn-ink" data-testid="link-hero-shop">Enter the edit <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.3} /></Link>
-            <Link href="/stack-studio" className="btn-line" data-testid="link-hero-stack">Build a stack</Link>
-          </div>
-        </div>
-      </section>
+      <HeroStudy />
 
       {/* Marquee */}
       <div className="overflow-hidden border-y hairline py-5" aria-hidden>
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
-              {['Hoops', 'Pearls', 'Pendants', 'Studs', 'Rings', 'Bracelets', 'Gold tone', 'Silver tone', 'Stacks of three'].map((w) => (
+              {['Cuffs', 'Bangles', 'Statement earrings', 'Huggies', 'Bracelets', 'Studs', 'Silver tone', 'Gold tone', 'Stacks of three'].map((w) => (
                 <span key={w} className="font-display text-2xl italic text-muted-foreground">{w} <span className="mx-6 not-italic">/</span></span>
               ))}
             </div>
@@ -62,8 +60,8 @@ export default function Home() {
       <section className="mx-auto max-w-[1440px] px-5 pt-28 md:px-10">
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-muted-foreground">The first edit</p>
-            <h2 className="font-display mt-4 text-5xl md:text-7xl">Pieces to begin with</h2>
+            <p className="eyebrow text-muted-foreground">Photographed by the atelier</p>
+            <h2 className="font-display mt-4 text-5xl md:text-7xl">The first <em className="text-[var(--maroon)]">edit</em></h2>
           </div>
           <Link href="/collections/all" className="link-underline eyebrow hidden pb-1 md:inline" data-testid="link-featured-all">View all</Link>
         </div>
@@ -79,8 +77,12 @@ export default function Home() {
       {/* Atelier statement */}
       <section className="mx-auto mt-36 grid max-w-[1440px] items-center gap-12 px-5 md:grid-cols-12 md:px-10">
         <div className="reveal md:col-span-5">
-          <div className="shimmer aspect-[4/5] border hairline"><JewelArt kind="studs" finish="Silver tone" label="Study of silver-tone floral studs" /></div>
-          <p className="eyebrow mt-3 text-[9px] text-muted-foreground">Study · awaiting atelier photography</p>
+          {plan.atelier ? (
+            <Link href={`/products/${plan.atelier.p.handle}`} className="group block" data-testid="link-atelier-photo">
+              <div className="shimmer photo-frame aspect-[4/5] overflow-hidden"><div className="lift h-full"><Photo img={plan.atelier.img} /></div></div>
+              <p className="eyebrow mt-3 text-[9px] text-muted-foreground">{plan.atelier.p.name} · {plan.atelier.img.label}</p>
+            </Link>
+          ) : <div className="skeleton aspect-[4/5]" />}
         </div>
         <div className="reveal md:col-span-6 md:col-start-7">
           <p className="eyebrow text-muted-foreground">The atelier</p>
@@ -91,8 +93,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Editorial strip: album photographs */}
+      {plan.strip.length > 0 && (
+        <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10" data-testid="section-worn">
+          <div className="reveal mb-12 flex items-end justify-between gap-6 border-b hairline pb-6">
+            <h2 className="font-display text-5xl leading-[1] md:text-7xl">As <em>worn.</em></h2>
+            <p className="eyebrow max-w-[16rem] text-right text-[9.5px] text-muted-foreground">Owner photographs, from each piece's album</p>
+          </div>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
+            {plan.strip.map((x, i) => (
+              <Link key={x.img.id} href={`/products/${x.p.handle}`} className={`group reveal block ${['col-span-2 md:col-span-6', 'md:col-span-3 md:mt-24', 'md:col-span-3 md:mt-48'][i]}`} style={{ transitionDelay: `${i * 90}ms` }} data-testid={`link-worn-${x.p.handle}`}>
+                <div className={`shimmer photo-frame overflow-hidden ${i === 0 ? 'aspect-[4/5]' : 'aspect-[3/4]'}`}><div className="lift h-full"><Photo img={x.img} /></div></div>
+                <div className="mt-3 flex items-baseline justify-between gap-3">
+                  <p className="font-display text-xl">{x.p.name}</p>
+                  <span className="eyebrow text-[8.5px] text-muted-foreground">{x.img.label}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Collection index */}
-      <section className="on-dark bg-maroon mt-36">
+      <section className="on-dark bg-ink mt-36">
         <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:grid-cols-[1fr_1fr] md:px-10">
           <div>
             <p className="eyebrow text-background/50">Index of edits</p>
@@ -115,11 +138,13 @@ export default function Home() {
           </div>
           <div className="hidden md:block">
             <div className="sticky top-32">
-              {hoverProduct && (
-                <div key={hoverProduct.id} className="fade-in">
-                  <div className="shimmer aspect-[4/5] border border-white/10"><JewelArt kind={hoverProduct.imageKind} finish={hoverProduct.finish} tone="dark" variant={hover} /></div>
-                  <p className="eyebrow mt-4 text-background/50">{collections[hover]?.title} · Study</p>
+              {hoverPick ? (
+                <div key={hoverPick.img.id} className="fade-in">
+                  <div className="aspect-[4/5] overflow-hidden bg-white/5"><Photo img={hoverPick.img} /></div>
+                  <p className="eyebrow mt-4 text-background/50">{hoverPick.p.name} · Owner photograph</p>
                 </div>
+              ) : (
+                <div className="grid aspect-[4/5] place-items-center border border-white/10"><p className="font-display text-4xl italic text-background/40">{collections[hover]?.title}</p></div>
               )}
             </div>
           </div>
@@ -138,11 +163,11 @@ export default function Home() {
             <Link href="/stack-studio" className="btn-ink mt-10" data-testid="link-stack-teaser">Open the studio</Link>
           </div>
           <div className="reveal grid grid-cols-3 gap-3 md:col-span-6 md:col-start-7">
-            {[['hoops', 'Gold tone'], ['pearl', 'Silver tone'], ['ring', 'Gold tone']].map(([k, f], i) => (
-              <div key={k} className="group" style={{ marginTop: `${i * 40}px` }}>
-                <div className="shimmer aspect-[4/5] border hairline"><div className="lift h-full"><JewelArt kind={k} finish={f} variant={i} /></div></div>
-                <p className="eyebrow mt-2 text-[9px] text-muted-foreground">{String(i + 1).padStart(2, '0')} / 03</p>
-              </div>
+            {plan.stack.map((x, i) => (
+              <Link key={x.img.id} href={`/products/${x.p.handle}`} className="group block" style={{ marginTop: `${i * 40}px` }} data-testid={`link-stack-photo-${i}`}>
+                <div className="shimmer photo-frame aspect-[4/5] overflow-hidden"><div className="lift h-full"><Photo img={x.img} /></div></div>
+                <p className="eyebrow mt-2 text-[9px] text-muted-foreground">{String(i + 1).padStart(2, '0')} / 03 · {x.p.name}</p>
+              </Link>
             ))}
           </div>
         </div>
@@ -157,7 +182,10 @@ export default function Home() {
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
           {articles.slice(0, 3).map((a, i) => (
             <Link key={a.slug} href={`/journal/${a.slug}`} className="group reveal block" style={{ transitionDelay: `${i * 80}ms` }} data-testid={`link-article-${a.slug}`}>
-              <div className={`shimmer border hairline ${i === 0 ? 'aspect-[4/5]' : 'aspect-square'}`}><div className="lift h-full"><JewelArt kind={a.kind} finish={a.finish} tone={i === 1 ? 'dark' : 'light'} variant={i} /></div></div>
+              <div className={`flex aspect-[5/3] flex-col justify-between p-6 transition-colors duration-500 ${i === 0 ? 'bg-ink' : 'border hairline group-hover:border-foreground'}`}>
+                <span className={`font-display text-6xl italic ${i === 0 ? 'text-[#c9a3a8]' : 'text-[var(--maroon)]'}`}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={`eyebrow text-[9px] ${i === 0 ? 'text-white/60' : 'text-muted-foreground'}`}>Journal note</span>
+              </div>
               <p className="eyebrow mt-5 text-muted-foreground">{a.kicker}</p>
               <h3 className="font-display mt-2 text-3xl leading-tight">{a.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{a.dek}</p>
@@ -168,14 +196,15 @@ export default function Home() {
 
       {/* Why choose us */}
       <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10" data-testid="section-why">
-        <div className="reveal grid gap-10 border-t-2 border-[var(--maroon)] pt-10 md:grid-cols-12">
+        <div className="reveal grid gap-10 border-t border-foreground pt-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="eyebrow text-[var(--maroon)]">Why choose us</p>
-            <h2 className="font-display mt-4 text-5xl leading-[1] md:text-6xl">Four honest<br /><em>reasons.</em></h2>
+            <h2 className="font-display mt-4 text-5xl leading-[1] md:text-6xl">Five honest<br /><em>reasons.</em></h2>
           </div>
-          <ol className="grid gap-px bg-[var(--hair)] md:col-span-8 md:grid-cols-2">
+          <ol className="grid gap-px bg-[var(--hair)] md:col-span-8 md:grid-cols-2 [&>li:first-child]:md:col-span-2">
             {[
-              ['A small, edited line', 'Hoops, pearl-inspired pieces, pendants, studs and rings, chosen to work together rather than fill a catalogue.', '/collections/all'],
+              ['Photographed, not imagined', 'Every piece with a photo is shown in the owner\'s own pictures, with every angle in its album. Pieces still awaiting photography are marked as concept studies.', '/collections/all'],
+              ['Statement, edited', 'Cuffs, bangles and earrings chosen to work together with a black dress or a white shirt, rather than to fill a catalogue.', '/collections/all'],
               ['Stack Studio', 'Pick any three pieces, see them side by side and watch the total update before you decide.', '/stack-studio'],
               ['Your bag and wishlist, kept', 'Saved pieces and your bag stay on this device, so you can return and pick up where you left off.', '/wishlist'],
               ['Plain information', 'Sample prices are labelled as samples, and details we have not confirmed say so on every product page.', '/pages/proof'],
@@ -195,7 +224,7 @@ export default function Home() {
       <section className="mx-auto mt-36 grid max-w-[1440px] gap-px border-y hairline bg-[var(--hair)] md:grid-cols-2">
         <div className="reveal bg-background px-5 py-16 md:px-12">
           <p className="eyebrow text-muted-foreground">In good faith</p>
-          <p className="font-display mt-5 text-3xl leading-snug md:text-4xl">This is a preview. Prices are samples, one photograph is the owner's own and every other image is an illustrative study, and checkout opens once payments are ready.</p>
+          <p className="font-display mt-5 text-3xl leading-snug md:text-4xl">This is a preview. Prices are samples, catalogue photographs are owner-supplied, the opening campaign is AI-generated imagery, and checkout opens once payments are ready.</p>
           <Link href="/pages/proof" className="link-underline eyebrow mt-8 inline-block pb-1" data-testid="link-proof">What we will verify</Link>
         </div>
         <div className="reveal bg-background px-5 py-16 md:px-12">

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { Check, X } from 'lucide-react';
 import { useGetCatalogue } from '@workspace/api-client-react';
-import { JewelArt } from '@/components/jewel-art';
+import { ProductMedia } from '@/components/product-media';
+import { hasPhotos } from '@/lib/media';
 import { GridSkeleton, LoadError } from '@/components/product-card';
 import { inr, useStore } from '@/lib/store';
 import { sizesFor, useSeo } from '@/lib/site';
@@ -58,13 +59,13 @@ export default function StackStudio() {
           </div>
           {isLoading ? <GridSkeleton n={6} /> : isError ? <LoadError onRetry={() => refetch()} /> : (
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-              {products.filter((p) => filter === 'all' || p.imageKind === filter).map((p) => {
+              {products.filter((p) => filter === 'all' || p.imageKind === filter).sort((a, b) => Number(hasPhotos(b)) - Number(hasPhotos(a))).map((p) => {
                 const on = picked.includes(p.handle);
                 const disabled = !on && full;
                 return (
                   <button key={p.id} onClick={() => toggle(p.handle)} disabled={disabled} aria-pressed={on} className={`group text-left transition-opacity ${disabled ? 'opacity-35' : ''}`} data-testid={`button-stack-pick-${p.handle}`}>
                     <div className={`shimmer relative aspect-[4/5] border ${on ? 'border-foreground' : 'hairline'}`}>
-                      <div className="lift h-full"><JewelArt kind={p.imageKind} finish={p.finish} variant={p.id} /></div>
+                      <div className="lift h-full"><ProductMedia p={p} /></div>
                       <span className={`absolute right-3 top-3 grid h-7 w-7 place-items-center border text-[11px] ${on ? 'is-selected' : 'hairline bg-background/90'}`}>
                         {on ? picked.indexOf(p.handle) + 1 : ''}
                       </span>
@@ -91,7 +92,7 @@ export default function StackStudio() {
                   <div key={i} className="relative aspect-[4/5] border hairline">
                     {p ? (
                       <div className="fade-in h-full">
-                        <JewelArt kind={p.imageKind} finish={p.finish} tone="dark" variant={i} />
+                        <ProductMedia p={p} tone="dark" variant={i} />
                         <button onClick={() => toggle(p.handle)} aria-label={`Remove ${p.name}`} className="absolute right-1 top-1 grid h-6 w-6 place-items-center bg-background" data-testid={`button-stack-remove-${i}`}><X className="h-3 w-3" /></button>
                       </div>
                     ) : (

@@ -13,3 +13,4 @@ export * from './healthStatus';
 export * from './message';
 export * from './newsletterInput';
 export * from './product';
+export * from './productImage';

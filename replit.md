@@ -1,6 +1,6 @@
 # Dazzling Darlings
 
-An editorial jewellery storefront preview for India with ivory, dark ink and dark maroon accents. The preview is not a live shop.
+An editorial jewellery storefront preview for India with a mainly black-and-white theme and small maroon highlights. The preview is not a live shop.
 
 ## Run & Operate
 
@@ -42,7 +42,7 @@ The owner positions the brand as affordable luxury for women aged 18–35 in Ind
 
 ## User preferences
 
-The user initially requested restrained add-on effects. They subsequently explicitly requested red or dark maroon accents, a rotating mandala-art frame around real jewellery imagery with a moving highlight line in the hero, and a “Why Choose Us” section at the bottom of the homepage. Do not repeat the same product photograph throughout a page or assign it to unrelated products/categories. Preserve accurate product appearance and respect reduced motion.
+The user's latest direction supersedes the earlier maroon/mandala treatment: “maroon colours just for highlights main focus is black and white as theme colour.” Use a modern premium adult woman in stylish clothing wearing artificial jewellery, with three jewellery-focused editorial transition cuts in the hero and a relevant catchy line. Keep “Why Choose Us” at the bottom of the homepage. Do not repeat product photographs throughout a page or create multiple products from alternate views of one piece. Preserve real product appearance, keep AI campaign imagery distinct from actual catalogue photographs, and respect reduced motion.
 
 ## Gotchas
 

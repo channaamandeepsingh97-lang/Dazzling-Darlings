@@ -5,6 +5,16 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface ProductImage {
+  id: string;
+  avif: string;
+  webp: string;
+  alt: string;
+  width: number;
+  height: number;
+  label: string;
+}
+
 export interface Product {
   id: number;
   handle: string;
@@ -17,6 +27,7 @@ export interface Product {
   collections: string[];
   imageKind: string;
   isSample: boolean;
+  images?: ProductImage[];
 }
 
 export interface Collection {

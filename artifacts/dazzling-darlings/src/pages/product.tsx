@@ -3,8 +3,8 @@ import { Link, useParams } from 'wouter';
 import { Heart } from 'lucide-react';
 import { useGetCatalogue } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
-import { OwnerPhoto } from '@/components/owner-photo';
-import { hasPhoto } from '@/lib/media';
+import { Photo } from '@/components/product-media';
+import { imagesOf } from '@/lib/media';
 import { LoadError, ProductCard } from '@/components/product-card';
 import { brandClaims } from '@/config/brand-claims';
 import { inr, useStore } from '@/lib/store';
@@ -52,10 +52,12 @@ export default function ProductPage() {
     if (sizes.length && !size) return setSizeErr(true);
     addToCart({ productId: p.id, handle: p.handle, name: p.name, price: p.price, finish: p.finish, imageKind: p.imageKind, size });
   };
-  const photo = hasPhoto(p.handle);
-  const views = photo ? [{ tone: 'light' as const, variant: 0, label: 'Photograph', zoom: false }, ...VIEWS.slice(0, 2)] : VIEWS;
-  const v = views[Math.min(view, views.length - 1)];
-  const isPhoto = photo && view === 0;
+  const photos = imagesOf(p);
+  const photo = photos.length > 0;
+  const views = photo ? photos.map((im) => ({ tone: 'light' as const, variant: 0, label: im.label, zoom: false })) : VIEWS;
+  const vi = Math.min(view, views.length - 1);
+  const v = views[vi];
+  const img = photo ? photos[vi] : null;
   const details: [string, { confirmed: boolean; value: string }][] = [
     ['Base metal', brandClaims.baseMetal],
     ['Plating', brandClaims.platingType],
@@ -66,20 +68,28 @@ export default function ProductPage() {
 
   return (
     <div ref={ref}>
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pt-10 md:grid-cols-[80px_1fr_1fr] md:gap-12 md:px-10 md:pt-14">
-        <div className="order-2 flex gap-3 md:order-1 md:flex-col">
-          {views.map((x, i) => (
-            <button key={i} onClick={() => setView(i)} aria-label={`View ${x.label}`} aria-pressed={view === i} className={`w-16 border transition-opacity md:w-full ${view === i ? 'border-[var(--maroon)]' : 'hairline opacity-60 hover:opacity-100'}`} data-testid={`button-view-${i}`}>
-              {photo ? <span className="eyebrow block px-1 py-3 text-center text-[8.5px]">{x.label}</span> : <div className="aspect-[4/5]"><JewelArt kind={p.imageKind} finish={p.finish} tone={x.tone} variant={x.variant} /></div>}
-            </button>
-          ))}
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pt-10 md:grid-cols-[120px_1fr_1fr] md:gap-12 md:px-10 md:pt-14">
+        <div className="order-2 md:order-1">
+          {views.length > 1 && (
+            <ol className="flex gap-2 overflow-x-auto md:flex-col md:gap-0 md:border-t hairline" aria-label={photo ? 'Photographs of this piece' : 'Illustrative studies'}>
+              {views.map((x, i) => (
+                <li key={i}>
+                  <button onClick={() => setView(i)} aria-label={`Show ${photo ? 'photograph' : 'study'} ${i + 1} of ${views.length}: ${x.label}`} aria-pressed={vi === i} className={`group flex w-full items-baseline gap-2 border px-3 py-3 text-left transition-colors md:border-0 md:border-b md:px-0 ${vi === i ? 'border-foreground md:border-[var(--hair)]' : 'hairline text-muted-foreground hover:text-foreground'}`} data-testid={`button-view-${i}`}>
+                    <span className={`font-display text-xl tabular-nums ${vi === i ? 'text-[var(--maroon)]' : ''}`}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className="eyebrow min-w-0 whitespace-normal text-[8.5px]">{x.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+          {photo && <p className="eyebrow mt-3 hidden text-[8.5px] text-muted-foreground md:block">{photos.length} {photos.length === 1 ? 'photograph' : 'photographs'} · one piece</p>}
         </div>
         <div className="order-1 md:order-2">
-          <div className="shimmer relative aspect-[4/5] overflow-hidden border hairline">
-            <div key={view} className="fade-in h-full" style={v.zoom ? { transform: 'scale(1.6)', transformOrigin: '50% 45%' } : undefined}>
-              {isPhoto ? <OwnerPhoto eager /> : <JewelArt kind={p.imageKind} finish={p.finish} tone={v.tone} variant={v.variant} />}
+          <div className="shimmer relative aspect-[4/5] overflow-hidden border hairline bg-[#f1f0ee]">
+            <div key={vi} className="fade-in h-full" style={v.zoom ? { transform: 'scale(1.6)', transformOrigin: '50% 45%' } : undefined}>
+              {img ? <Photo img={img} eager fit="contain" /> : <JewelArt kind={p.imageKind} finish={p.finish} tone={v.tone} variant={v.variant} />}
             </div>
-            <span className={`eyebrow absolute bottom-4 left-4 bg-background/85 px-2 py-1 text-[9px] ${isPhoto ? 'text-[var(--maroon)]' : 'text-muted-foreground'}`}>{isPhoto ? 'Owner photograph · Sample listing' : `${v.label} · Illustration, not product photography`}</span>
+            <span className={`eyebrow absolute bottom-4 left-4 bg-background/90 px-2 py-1 text-[9px] ${img ? 'text-[var(--maroon)]' : 'text-muted-foreground'}`} data-testid="text-media-label">{img ? `Owner photograph ${vi + 1}/${photos.length} · ${img.label}` : `${v.label} · Concept illustration, not product photography`}</span>
           </div>
         </div>
         <div className="order-3 md:sticky md:top-28 md:self-start md:pt-6">

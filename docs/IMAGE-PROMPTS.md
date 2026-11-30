@@ -1,6 +1,10 @@
 # Image library and replacement guide
 
-One owner-supplied on-ear photograph of sculptural gold-tone folded earrings is assigned to the folded-stud design and the Earrings/Studs edit. It is served from durable App Storage in AVIF and WebP. The home hero uses it once; other homepage imagery stays conceptual to avoid repetition. This photo does not verify material, price, availability or performance claims.
+The catalogue uses 21 owner-supplied photographs across 13 unique photographed designs: the original folded-stud design, plus 20 newer photos grouped into 12 designs. Alternate product, on-wrist and detail photographs belong to the same product gallery, not duplicate product listings. The latest batch contains earrings, cuffs, bangles and chain bracelets; no necklace or ring photographs were supplied.
+
+All catalogue photographs are served from durable App Storage in AVIF and WebP without altering the jewellery's appearance. Homepage photo IDs are allocated once across sections to avoid visual repetition.
+
+The hero uses three distinct editorial crops of a generated adult-model campaign master: portrait, ear detail and wrist detail. It is explicitly labelled AI campaign imagery, not catalogue photography. It does not replace or verify real inventory, design accuracy, materials, price, availability or performance claims.
 
 Other illustrations are conceptual placeholders, not photographs of confirmed stock. Replace them with owner-approved images before sales begin. Do not imply an AI-generated image proves a material or performance claim.
 

@@ -21,7 +21,7 @@ paths:
           required: true
           schema:
             type: string
-            enum: [folded-gold-earrings.webp, folded-gold-earrings.avif]
+            pattern: "^[a-z0-9-]+\\.(webp|avif)$"
       responses:
         "200":
           description: Optimized product photograph
@@ -112,6 +112,21 @@ components:
           items: { type: string }
         imageKind: { type: string }
         isSample: { type: boolean }
+        images:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductImage"
+    ProductImage:
+      type: object
+      required: [id, avif, webp, alt, width, height, label]
+      properties:
+        id: { type: string }
+        avif: { type: string }
+        webp: { type: string }
+        alt: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+        label: { type: string }
     Collection:
       type: object
       required: [handle, title, subtitle]

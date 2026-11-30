@@ -1,4 +1,4 @@
-import { pgTable, serial, text, integer, boolean } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, boolean, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import type { z } from "zod/v4";
 
@@ -13,6 +13,10 @@ export const productsTable = pgTable("products", {
   collections: text("collections").array().notNull(),
   imageKind: text("image_kind").notNull(),
   isSample: boolean("is_sample").notNull().default(true),
+  images: jsonb("images").$type<{
+    id: string; avif: string; webp: string; alt: string;
+    width: number; height: number; label: string;
+  }[]>().notNull().default([]),
 });
 export const insertProductSchema = createInsertSchema(productsTable).omit({ id: true });
 export type InsertProduct = z.infer<typeof insertProductSchema>;

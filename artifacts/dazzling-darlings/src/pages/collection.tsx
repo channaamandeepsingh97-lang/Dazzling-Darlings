@@ -1,3 +1,4 @@
+import { hasPhotos } from '@/lib/media';
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearch } from 'wouter';
 import { useGetCatalogue } from '@workspace/api-client-react';
@@ -47,6 +48,7 @@ export default function CollectionPage() {
         p.price <= cap &&
         (!needle || `${p.name} ${p.type} ${p.finish} ${p.description} ${p.imageKind}`.toLowerCase().includes(needle)),
     );
+    if (sort === 'featured') r.sort((a, b) => Number(hasPhotos(b)) - Number(hasPhotos(a)));
     if (sort === 'price-asc') r.sort((a, b) => a.price - b.price);
     if (sort === 'price-desc') r.sort((a, b) => b.price - a.price);
     if (sort === 'name') r.sort((a, b) => a.name.localeCompare(b.name));

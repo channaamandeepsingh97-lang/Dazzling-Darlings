@@ -1,6 +1,6 @@
 # Dazzling Darlings — owner confirmations
 
-This is a **storefront preview, not a live shop**. All 24 catalogue entries and prices are samples. One owner-supplied earring photograph is used for the folded-stud design; other artwork remains conceptual. Checkout is unavailable and every route must remain noindex until launch approval.
+This is a **storefront preview, not a live shop**. Prices remain illustrative. There are 13 owner-photographed designs with 21 photos, plus preserved earlier concept-only sample entries. The hero's three editorial cuts use AI campaign imagery, labelled separately. Photographs do not verify product specifications or stock. Checkout is unavailable and every route must remain noindex until launch approval.
 
 ## Product claims: TODO_CONFIRM
 

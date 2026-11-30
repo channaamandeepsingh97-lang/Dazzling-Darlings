@@ -17,10 +17,20 @@ export const publicMediaStorage = new Storage({
   projectId: "",
 });
 
-export const ownerPhotoObjects = {
+export const ownerPhotoObjects: Readonly<Record<string, string>> = {
   "folded-gold-earrings.webp": "public/owner-catalogue/sculptural-folded-earrings-v1.webp",
   "folded-gold-earrings.avif": "public/owner-catalogue/sculptural-folded-earrings-v1.avif",
-} as const;
+  ...Object.fromEntries(
+    Array.from({ length: 20 }, (_, i) => `owner-wa${String(i + 60).padStart(4, "0")}`)
+      .flatMap((id) => ["webp", "avif"].map((format) =>
+        [`${id}.${format}`, `public/owner-catalogue/${id}-v1.${format}`])),
+  ),
+  ...Object.fromEntries(
+    ["campaign-model", "campaign-ear-detail", "campaign-wrist-detail"]
+      .flatMap((id) => ["webp", "avif"].map((format) =>
+        [`${id}.${format}`, `public/campaign/${id}-v1.${format}`])),
+  ),
+};
 
 export function ownerMediaBucket() {
   const bucketId = process.env.DEFAULT_OBJECT_STORAGE_BUCKET_ID;
