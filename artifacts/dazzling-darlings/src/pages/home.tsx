@@ -63,7 +63,7 @@ export default function Home() {
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-muted-foreground">Photographed by the atelier</p>
-            <h2 className="font-funk mt-4 text-6xl md:text-8xl">The first <em className="hl-red">edit</em></h2>
+            <h2 className="font-funk mt-4 text-6xl md:text-8xl">The first <em className="hl-ink">edit</em></h2>
           </div>
           <Link href="/collections/all" className="link-underline eyebrow hidden pb-1 md:inline" data-testid="link-featured-all">View all</Link>
         </div>
@@ -88,7 +88,7 @@ export default function Home() {
         </div>
         <div className="reveal md:col-span-6 md:col-start-7">
           <p className="eyebrow text-muted-foreground">The atelier</p>
-          <p className="product-title mt-6 text-3xl leading-[1.12] md:text-[2.9rem]">
+          <p className="font-display mt-6 text-3xl font-semibold leading-[1.12] md:text-[2.9rem]">
             We think fine taste should not require a fine-jewellery budget. So we edit hard, keep the line small, and design every piece to be worn <em className="not-italic">more than once.</em>
           </p>
           <Link href="/pages/about" className="link-underline eyebrow mt-10 inline-block pb-1" data-testid="link-about">Read our story</Link>
@@ -99,7 +99,7 @@ export default function Home() {
       {plan.strip.length > 0 && (
         <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10" data-testid="section-worn">
           <div className="reveal mb-12 flex items-end justify-between gap-6 border-b hairline pb-6">
-            <h2 className="font-funk text-6xl leading-[1] md:text-8xl">As <em className="hl-red">worn.</em></h2>
+            <h2 className="font-funk text-6xl leading-[1] md:text-8xl">As <em className="hl-ink">worn.</em></h2>
             <p className="eyebrow max-w-[16rem] text-right text-[9.5px] text-muted-foreground">Owner photographs, from each piece's album</p>
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
@@ -158,7 +158,7 @@ export default function Home() {
         <div className="grid items-end gap-12 md:grid-cols-12">
           <div className="reveal md:col-span-5">
             <p className="eyebrow text-muted-foreground">Stack Studio</p>
-            <h2 className="font-funk mt-4 text-6xl leading-[.95] md:text-8xl">Choose three.<br /><em className="hl-red">See them together.</em></h2>
+            <h2 className="font-funk mt-4 text-6xl leading-[.95] md:text-8xl">Choose three.<br /><em className="hl-ink">See them together.</em></h2>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
               Compose a trio, watch the total update as you go, and save the stack on this device.
             </p>

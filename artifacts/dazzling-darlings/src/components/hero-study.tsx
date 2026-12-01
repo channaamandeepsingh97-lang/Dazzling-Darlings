@@ -101,7 +101,7 @@ export function HeroStudy() {
             <h1 className="font-funk mt-6 text-[3.6rem] leading-[.88] md:text-[6.6rem]">
               <span className="sr-only">Made to be noticed. Styled to be you.</span>
               <span aria-hidden key={`a${cut}`} className="line-in block">{line.a}</span>
-              <em aria-hidden key={`b${cut}`} className="line-in block pl-[14%] not-italic text-[var(--red)]" style={{ animationDelay: '140ms' }}>{line.b}</em>
+              <em aria-hidden key={`b${cut}`} className="line-in block pl-[14%] not-italic text-white" style={{ animationDelay: '140ms' }}>{line.b}</em>
             </h1>
             <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-white/70">
               Statement cuffs, sculpted bangles and earrings with presence, chosen for women who wear their jewellery first and the outfit second.
@@ -118,7 +118,7 @@ export function HeroStudy() {
                 <li key={c.id}>
                   <button type="button" onClick={() => go(i)} aria-current={i === cut ? 'true' : undefined} aria-label={`Show cut ${i + 1}: ${c.label}`} className={`group w-full pt-3 text-left ${i === cut ? 'text-white' : 'text-white/55 hover:text-white/80'}`} data-testid={`button-hero-cut-${i}`}>
                     <span className="relative block h-[3px] w-full overflow-hidden bg-white/20">
-                      <span key={`${cut}-${running}`} className={`absolute inset-0 origin-left ${i === cut ? 'bg-[var(--red)]' : 'bg-white'} ${i === cut ? (running ? 'cut-progress' : 'scale-x-100') : i < cut ? 'scale-x-100 opacity-40' : 'scale-x-0'}`} style={{ animationDuration: `${cutDuration}ms` }} />
+                      <span key={`${cut}-${running}`} className={`absolute inset-0 origin-left bg-white ${i === cut ? '' : 'opacity-70'} ${i === cut ? (running ? 'cut-progress' : 'scale-x-100') : i < cut ? 'scale-x-100 opacity-40' : 'scale-x-0'}`} style={{ animationDuration: `${cutDuration}ms` }} />
                     </span>
                     <span className="eyebrow mt-3 block text-[9px]">{String(i + 1).padStart(2, '0')} {c.label}</span>
                   </button>
