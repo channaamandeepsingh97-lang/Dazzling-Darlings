@@ -58,7 +58,7 @@ function Header({ location, onMenu, onSearch }: { location: string; onMenu: () =
           <Link href="/collections/all" className="eyebrow hidden text-[10px] md:inline lg:hidden" data-testid="link-nav-shop">Shop</Link>
         </nav>
         <Link href="/" className="text-center leading-none" data-testid="link-home">
-          <span className="font-display block text-[1.55rem] tracking-[.02em] md:text-[2rem]">Dazzling Darlings</span>
+          <span className="font-serif block text-[1.7rem] font-bold tracking-[.01em] md:text-[2.15rem]">Dazzling Darlings</span>
           <span className="eyebrow mt-1 hidden text-[8px] text-muted-foreground md:block">Jewellery atelier · India</span>
         </Link>
         <div className="flex items-center justify-end gap-4 md:gap-6">
@@ -107,7 +107,15 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         <button onClick={onClose} aria-label="Close menu" data-testid="button-close-menu"><X className="h-5 w-5" strokeWidth={1.2} /></button>
       </div>
       <nav className="flex-1 overflow-y-auto px-5 py-8">
-        {[...NAV, { href: '/collections/rings', label: 'Rings' }, { href: '/wishlist', label: 'Wishlist' }, { href: '/account', label: 'Account' }].map((n, i) => (
+        {[
+          ...NAV,
+          { href: '/collections/necklaces', label: 'Necklaces' },
+          { href: '/collections/rings', label: 'Rings' },
+          { href: '/collections/bestsellers', label: 'Best Sellers' },
+          { href: '/collections/new-in', label: 'New Arrivals' },
+          { href: '/wishlist', label: 'Wishlist' },
+          { href: '/account', label: 'Account' },
+        ].map((n, i) => (
           <Link key={n.href} href={n.href} className="fade-in font-display block border-b hairline py-4 text-3xl" style={{ animationDelay: `${i * 50}ms` }} data-testid={`link-mobile-${n.label.toLowerCase().replace(/ /g, '-')}`}>
             {n.label}
           </Link>
@@ -266,7 +274,7 @@ export function Newsletter({ dark = false }: { dark?: boolean }) {
 
 function Footer() {
   const cols = [
-    { t: 'Shop', l: [['/collections/all', 'All pieces'], ['/collections/earrings', 'Earrings'], ['/collections/necklaces', 'Necklaces'], ['/stack-studio', 'Stack Studio'], ['/pages/gifting', 'Gifting']] },
+    { t: 'Shop', l: [['/collections/all', 'All pieces'], ['/collections/earrings', 'Earrings'], ['/collections/necklaces', 'Necklaces'], ['/collections/bracelets', 'Bracelets & bangles'], ['/collections/rings', 'Rings'], ['/collections/bestsellers', 'Best sellers'], ['/collections/new-in', 'New arrivals'], ['/stack-studio', 'Stack Studio'], ['/pages/gifting', 'Gifting']] },
     { t: 'Atelier', l: [['/pages/about', 'About'], ['/journal', 'Journal'], ['/pages/proof', 'Proof'], ['/pages/care', 'Care']] },
     { t: 'Help', l: [['/pages/faq', 'FAQ'], ['/pages/shipping', 'Shipping'], ['/pages/contact', 'Contact'], ['/pages/privacy', 'Privacy'], ['/pages/terms', 'Terms']] },
   ];

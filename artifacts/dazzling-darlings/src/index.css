@@ -626,14 +626,14 @@ main .link-underline:hover { color: var(--ink); }
   --gold: #B89A6A;
   --grey: #746B67;
   --hair: rgba(65, 31, 42, .17);
-  --background: 36 33% 97%;
+  --background: 34 30% 95.5%;
   --foreground: 18 9% 16%;
   --border: 32 13% 82%;
   --input: 32 13% 72%;
-  --card: 36 33% 97%;
+  --card: 34 30% 95.5%;
   --card-foreground: 18 9% 16%;
   --primary: 342 53% 26%;
-  --primary-foreground: 36 33% 97%;
+  --primary-foreground: 34 30% 95.5%;
   --secondary: 34 25% 92%;
   --secondary-foreground: 18 9% 16%;
   --muted: 34 20% 93%;
@@ -664,6 +664,7 @@ main .link-underline:hover { color: var(--maroon); }
 .hl-ink, .hl-wine { color: var(--maroon); font-style: normal; display: inline-block; transform: none; }
 
 /* Campaign remains black, with refined serif lettering and restrained gold details. */
+.hero-street { background: #080707; color: var(--ivory); }
 .hero-street .hero-copy { background: #080707; color: var(--ivory); }
 .hero-street h1.hero-title { font-family: var(--app-font-serif); font-size: clamp(3.25rem, 7vw, 6.1rem); font-weight: 700; letter-spacing: -.025em; line-height: .88; }
 .hero-title-accent { color: var(--champagne) !important; font-style: italic !important; font-weight: 600; }
@@ -672,6 +673,7 @@ main .link-underline:hover { color: var(--maroon); }
 .hero-earrings-cta:hover, .hero-earrings-cta:focus-visible { background: var(--champagne); color: #17110d; }
 .hero-arrow { border-color: var(--champagne); }
 .hero-arrow:hover { background: var(--champagne); border-color: var(--champagne); color: #17110d; }
+.hero-street .cut-progress { background-color: var(--champagne); }
 .street-marquee { background: #080707; color: var(--ivory); border-color: var(--champagne); }
 .street-marquee .font-funk { color: var(--ivory); font-family: var(--app-font-serif); font-weight: 700; font-style: normal; }
 .street-marquee .font-funk > span { color: var(--champagne); }
@@ -701,6 +703,10 @@ main .link-underline:hover { color: var(--maroon); }
 .category-card:hover .category-arrow, .category-card:focus-visible .category-arrow { background: var(--maroon); color: var(--ivory); transform: translateX(3px); }
 .category-card:hover .category-card-media { outline: 1px solid var(--champagne); }
 .explore-editorial { background: #F0EAE3; color: var(--ink); }
+.page-button { display:grid; min-width:2.5rem; min-height:2.5rem; place-items:center; border:1px solid var(--hair); padding:0 .75rem; font-size:.8rem; transition:background .2s,color .2s,border-color .2s; }
+.page-button:hover:not(:disabled), .page-button.is-current { background:var(--maroon); border-color:var(--maroon); color:var(--ivory); }
+.page-button:disabled { opacity:.4; cursor:not-allowed; }
+.page-button:focus-visible, .pcard-quick:focus-visible, .category-card:focus-visible { outline:2px solid var(--champagne); outline-offset:3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .category-card:hover .category-arrow,

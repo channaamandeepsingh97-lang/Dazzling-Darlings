@@ -1,7 +1,7 @@
 kind = "web"
 previewPath = "/"
 title = "Dazzling Darlings"
-description = "A monochrome editorial jewellery boutique for India, with shoppable collections, product details, a personal Stack Studio and cart."
+description = "A premium editorial jewellery storefront for India, with catalogue-led collections, campaign photography, product discovery, a personal Stack Studio and a local bag."
 version = "1.0.0"
 id = "artifacts/dazzling-darlings"
 router = "path"

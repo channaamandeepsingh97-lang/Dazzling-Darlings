@@ -4,13 +4,21 @@ type SeoBreadcrumb = { name: string; path: string };
 type SeoOptions = {
   indexable?: boolean;
   canonicalPath?: string;
-  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[] | null;
   breadcrumbs?: SeoBreadcrumb[];
   pageType?: 'website' | 'product';
   image?: string;
 };
 
-const publicSiteUrl = (import.meta.env.VITE_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '');
+const configuredSiteUrl = (import.meta.env.VITE_PUBLIC_SITE_URL ?? '').trim();
+const publicSiteUrl = (() => {
+  try {
+    const url = new URL(configuredSiteUrl);
+    return url.protocol === 'https:' && url.pathname === '/' && !url.search && !url.hash ? url.origin : '';
+  } catch {
+    return '';
+  }
+})();
 
 export function useSeo(title: string, description: string, options: SeoOptions = {}) {
   const canonicalPath = options.canonicalPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
@@ -18,6 +26,10 @@ export function useSeo(title: string, description: string, options: SeoOptions =
   const breadcrumbsJson = JSON.stringify(options.breadcrumbs ?? []);
   useEffect(() => {
     document.title = `${title} | Dazzling Darlings`;
+    const plainDescription = description.trim().replace(/\s+/g, ' ');
+    const metaDescription = plainDescription.length <= 160
+      ? plainDescription
+      : `${plainDescription.slice(0, 157).replace(/\s+\S*$/, '')}…`;
     const set = (sel: string, attr: string, val: string) => {
       let el = document.head.querySelector(sel) as HTMLMetaElement | null;
       if (!el) {
@@ -28,13 +40,13 @@ export function useSeo(title: string, description: string, options: SeoOptions =
       }
       el.setAttribute('content', val);
     };
-    set('meta[name="description"]', 'name=description', description.slice(0, 320));
+    set('meta[name="description"]', 'name=description', metaDescription);
     set('meta[property="og:title"]', 'property=og:title', document.title);
-    set('meta[property="og:description"]', 'property=og:description', description.slice(0, 320));
+    set('meta[property="og:description"]', 'property=og:description', metaDescription);
     set('meta[property="og:site_name"]', 'property=og:site_name', 'Dazzling Darlings');
     set('meta[property="og:type"]', 'property=og:type', options.pageType === 'product' ? 'product' : 'website');
     set('meta[name="twitter:title"]', 'name=twitter:title', document.title);
-    set('meta[name="twitter:description"]', 'name=twitter:description', description.slice(0, 320));
+    set('meta[name="twitter:description"]', 'name=twitter:description', metaDescription);
     set('meta[name="twitter:card"]', 'name=twitter:card', options.image ? 'summary_large_image' : 'summary');
 
     const normalizedPath = `/${canonicalPath.split('?')[0].split('/').filter(Boolean).join('/')}`;

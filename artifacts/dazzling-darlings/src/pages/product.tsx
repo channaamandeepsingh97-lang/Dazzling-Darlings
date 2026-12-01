@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link, useParams } from 'wouter';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useParams } from 'wouter';
 import { Heart } from 'lucide-react';
 import { useGetCatalogue } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
@@ -17,15 +17,56 @@ const VIEWS = [
   { tone: 'light' as const, variant: 2, label: 'Detail', zoom: true },
 ];
 
+const categoryPath = (type: string) => {
+  const slug = type.toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `/collections/${slug.endsWith('s') ? slug : `${slug}s`}`;
+};
+
 export default function ProductPage() {
   const { handle } = useParams<{ handle: string }>();
+  const [, navigate] = useLocation();
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const { addToCart, toggleWish, isWished } = useStore();
-  const p = data?.products.find((x) => x.handle === canonicalProductHandle(handle ?? ''));
+  const normalizedHandle = canonicalProductHandle(handle ?? '');
+  const p = data?.products.find((x) => x.handle === normalizedHandle);
   const [view, setView] = useState(0);
   const [size, setSize] = useState<string | null>(null);
   const [sizeErr, setSizeErr] = useState(false);
-  useSeo(p ? p.name : isLoading ? 'Loading piece' : 'Piece not found', p ? `${p.name}, ${p.finish.toLowerCase()} ${p.type.toLowerCase()}. ${p.description}`.slice(0, 155) : 'A piece from the Dazzling Darlings preview collection.');
+  useEffect(() => {
+    if (handle && normalizedHandle !== handle) navigate(`/products/${normalizedHandle}`, { replace: true });
+  }, [handle, normalizedHandle, navigate]);
+  const photos = p ? imagesOf(p) : [];
+  const publicOrigin = (import.meta.env.VITE_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '');
+  const structuredProduct = p && !p.isSample && publicOrigin ? {
+    '@type': 'Product',
+    name: p.name,
+    description: p.description,
+    image: photos.map((photo) => new URL(photo.webp, publicOrigin).href),
+    brand: { '@type': 'Brand', name: 'Dazzling Darlings' },
+    offers: {
+      '@type': 'Offer',
+      url: `${publicOrigin}/products/${p.handle}`,
+      priceCurrency: 'INR',
+      price: p.price,
+    },
+  } : undefined;
+  useSeo(
+    p ? p.name : isLoading ? 'Loading piece' : 'Piece not found',
+    p ? `${p.name}, ${p.finish.toLowerCase()} ${p.type.toLowerCase()} in the Dazzling Darlings fashion jewellery edit. ${p.description}` : 'Browse the Dazzling Darlings jewellery catalogue.',
+    {
+      indexable: Boolean(p && !p.isSample),
+      canonicalPath: `/products/${p?.handle ?? normalizedHandle}`,
+      pageType: 'product',
+      image: photos[0]?.webp,
+      structuredData: structuredProduct,
+      breadcrumbs: p ? [
+        { name: 'Home', path: '/' },
+        { name: 'Shop', path: '/collections/all' },
+        { name: p.type, path: categoryPath(p.type) },
+        { name: p.name, path: `/products/${p.handle}` },
+      ] : [],
+    },
+  );
   const sizes = p ? sizesFor(p.imageKind) : [];
   const siblings = useMemo(() => (data && p ? data.products.filter((x) => x.imageKind === p.imageKind && x.id !== p.id) : []), [data, p]);
   const related = useMemo(() => (data && p ? data.products.filter((x) => x.id !== p.id && x.collections.some((c) => p.collections.includes(c))).slice(0, 4) : []), [data, p]);
@@ -53,7 +94,6 @@ export default function ProductPage() {
     if (sizes.length && !size) return setSizeErr(true);
     addToCart({ productId: p.id, handle: p.handle, name: p.name, price: p.price, finish: p.finish, imageKind: p.imageKind, size });
   };
-  const photos = imagesOf(p);
   const photo = photos.length > 0;
   const views = photo ? photos.map((im) => ({ tone: 'light' as const, variant: 0, label: im.label, zoom: false })) : VIEWS;
   const vi = Math.min(view, views.length - 1);

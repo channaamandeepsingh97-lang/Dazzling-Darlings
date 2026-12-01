@@ -23,7 +23,8 @@ export default function Home() {
     return types.flatMap((type) => {
       const product = products.find((p) => p.type === type && hasPhotos(p));
       if (!product) return [];
-      const handle = type.toLowerCase().includes('bracelet') ? 'bracelets' : type.toLowerCase().replace(/s$/, '');
+      const slug = type.toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const handle = slug.endsWith('s') ? slug : `${slug}s`;
       return [{
         type,
         label: type.toLowerCase().includes('bracelet') ? 'Bracelets & Bangles' : type,
@@ -49,7 +50,6 @@ export default function Home() {
     return {
       featured,
       atelier: take(1)[0],
-      strip: take(3),
       stack: take(3),
       explore: products.filter((p) => !featured.some((f) => f.id === p.id)).slice(0, 4),
     };
@@ -58,7 +58,7 @@ export default function Home() {
   useSeo(
     'Artificial jewellery for women',
     'Explore imitation jewellery and fashion jewellery for women, including statement earrings, necklaces, bracelets and bangles from the Dazzling Darlings catalogue.',
-    { indexable: products.length > 0 && products.some((p) => !p.isSample) },
+    { indexable: products.length > 0 && products.every((p) => !p.isSample) },
   );
 
   return (
@@ -83,7 +83,7 @@ export default function Home() {
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-muted-foreground">Photographed by the atelier</p>
-            <h2 className="font-serif mt-4 text-6xl font-bold leading-[.92] text-[var(--maroon)] md:text-8xl">The First <em className="hl-wine">Edit</em></h2>
+            <h2 className="font-serif mt-4 text-6xl font-bold leading-[.92] text-[var(--maroon)] md:text-8xl">THE FIRST <em className="hl-wine">EDIT</em></h2>
           </div>
           <Link href="/collections/all" className="link-underline eyebrow hidden pb-1 md:inline" data-testid="link-featured-all">View all</Link>
         </div>
@@ -108,7 +108,12 @@ export default function Home() {
         </div>
         <div className="reveal md:col-span-6 md:col-start-7">
           <p className="eyebrow text-muted-foreground">The atelier</p>
-          <p className="font-display mt-6 text-3xl font-semibold leading-[1.12] md:text-[2.9rem]">
+          <svg viewBox="0 0 72 72" className="my-5 h-12 w-12 text-[var(--champagne)] md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" focusable="false">
+            <path d="M36 5 56 36 36 67 16 36 36 5Z" />
+            <path d="M16 36h40M26 20l10 16 10-16M26 52l10-16 10 16" />
+            <circle cx="36" cy="36" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+          <p className="atelier-copy font-display mt-6">
             We think fine taste should not require a fine-jewellery budget. So we edit hard, keep the line small, and design every piece to be worn <em className="not-italic">more than once.</em>
           </p>
           <Link href="/pages/about" className="link-underline eyebrow mt-10 inline-block pb-1" data-testid="link-about">Read our story</Link>
@@ -178,27 +183,6 @@ export default function Home() {
           </div>
         )}
       </section>
-
-      {/* Editorial strip: album photographs */}
-      {plan.strip.length > 0 && (
-        <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10" data-testid="section-worn">
-          <div className="reveal mb-12 flex items-end justify-between gap-6 border-b hairline pb-6">
-            <h2 className="font-funk text-6xl leading-[1] md:text-8xl">As <em className="hl-ink">worn.</em></h2>
-            <p className="eyebrow max-w-[16rem] text-right text-[9.5px] text-muted-foreground">Owner photographs, from each piece's album</p>
-          </div>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
-            {plan.strip.map((x, i) => (
-              <Link key={x.img.id} href={`/products/${x.p.handle}`} className={`group reveal block ${['col-span-2 md:col-span-6', 'md:col-span-3 md:mt-24', 'md:col-span-3 md:mt-48'][i]}`} style={{ transitionDelay: `${i * 90}ms` }} data-testid={`link-worn-${x.p.handle}`}>
-                <div className={`shimmer photo-frame overflow-hidden ${i === 0 ? 'aspect-[4/5]' : 'aspect-[3/4]'}`}><div className="lift h-full"><Photo img={x.img} /></div></div>
-                <div className="mt-3 flex items-baseline justify-between gap-3">
-                  <p className="product-title text-lg font-semibold">{x.p.name}</p>
-                  <span className="eyebrow text-[8.5px] text-muted-foreground">{x.img.label}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Stack studio teaser */}
       <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10">

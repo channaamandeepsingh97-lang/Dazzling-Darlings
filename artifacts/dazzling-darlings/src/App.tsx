@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -19,26 +19,41 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 5 
 
 function Router() {
   return (
-    <Shell>
-      <RoutedErrorBoundary>
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/collections"><Redirect to="/collections/all" /></Route>
-          <Route path="/collections/:handle" component={CollectionPage} />
-          <Route path="/products/:handle" component={ProductPage} />
-          <Route path="/stack-studio" component={StackStudio} />
-          <Route path="/journal" component={JournalIndex} />
-          <Route path="/journal/:slug" component={JournalArticle} />
-          <Route path="/pages/:slug" component={InfoPage} />
-          <Route path="/cart" component={CartPage} />
-          <Route path="/checkout" component={CheckoutPage} />
-          <Route path="/account" component={AccountPage} />
-          <Route path="/wishlist" component={WishlistPage} />
-          <Route component={NotFound} />
-        </Switch>
-      </RoutedErrorBoundary>
-    </Shell>
+    <>
+      <CanonicalPathRedirect />
+      <Shell>
+        <RoutedErrorBoundary>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/collections"><Redirect to="/collections/all" /></Route>
+            <Route path="/collections/:handle" component={CollectionPage} />
+            <Route path="/products/:handle" component={ProductPage} />
+            <Route path="/stack-studio" component={StackStudio} />
+            <Route path="/journal" component={JournalIndex} />
+            <Route path="/journal/:slug" component={JournalArticle} />
+            <Route path="/pages/:slug" component={InfoPage} />
+            <Route path="/cart" component={CartPage} />
+            <Route path="/checkout" component={CheckoutPage} />
+            <Route path="/account" component={AccountPage} />
+            <Route path="/wishlist" component={WishlistPage} />
+            <Route component={NotFound} />
+          </Switch>
+        </RoutedErrorBoundary>
+      </Shell>
+    </>
   );
+}
+
+function CanonicalPathRedirect() {
+  const [location, navigate] = useLocation();
+  useEffect(() => {
+    const url = new URL(location, window.location.origin);
+    const normalizedPath = url.pathname === '/index.html'
+      ? '/'
+      : `/${url.pathname.split('/').filter(Boolean).join('/')}`;
+    if (normalizedPath !== url.pathname) navigate(`${normalizedPath}${url.search}${url.hash}`, { replace: true });
+  }, [location, navigate]);
+  return null;
 }
 
 function RoutedErrorBoundary({ children }: { children: ReactNode }) {
