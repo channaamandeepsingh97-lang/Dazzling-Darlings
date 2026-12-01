@@ -31,9 +31,6 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-[100dvh] flex-col bg-background text-foreground">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-foreground focus:p-3 focus:text-background">Skip to content</a>
-      <div className="bg-[var(--ink)] py-2 text-center text-[var(--paper)]" data-testid="text-preview-note">
-        <p className="eyebrow text-[9.5px]">Preview collection · sample prices · checkout coming soon</p>
-      </div>
       <Header location={location} onMenu={() => setMenu(true)} onSearch={() => setSearch(true)} />
       <main id="main" className="flex-1">{children}</main>
       <Footer />
@@ -291,10 +288,6 @@ function Footer() {
             </ul>
           </div>
         ))}
-      </div>
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-white/10 px-5 py-6 text-[11px] text-background/50 md:flex-row md:justify-between md:px-10">
-        <span>Dazzling Darlings · Preview site. Products and prices are samples.</span>
-        <span>Catalogue photographs are the owner's own. Hero campaign imagery is AI-generated. Pieces without photographs show illustrative studies.</span>
       </div>
     </footer>
   );

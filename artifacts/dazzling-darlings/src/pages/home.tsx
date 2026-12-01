@@ -6,6 +6,7 @@ import { ProductCarousel } from '@/components/product-carousel';
 import { Photo } from '@/components/product-media';
 import { GridSkeleton, LoadError, ProductCard } from '@/components/product-card';
 import { Newsletter } from '@/components/shell';
+import { JournalIllustration } from '@/components/journal-illustration';
 import { articles } from '@/lib/content';
 import { useReveal, useSeo } from '@/lib/site';
 import { hasPhotos, imagesOf } from '@/lib/media';
@@ -13,7 +14,7 @@ import { hasPhotos, imagesOf } from '@/lib/media';
 type Pick = { img: ProductImage; p: Product };
 
 export default function Home() {
-  useSeo('Statement jewellery', 'Dazzling Darlings: statement cuffs, bangles and earrings, photographed by the atelier. Preview collection with sample prices.');
+  useSeo('Statement jewellery', 'Dazzling Darlings: statement cuffs, bangles and earrings, photographed by the atelier.');
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const ref = useReveal<HTMLDivElement>([data]);
   const [hover, setHover] = useState(0);
@@ -50,7 +51,7 @@ export default function Home() {
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
               {['Cuffs', 'Bangles', 'Statement earrings', 'Huggies', 'Bracelets', 'Studs', 'Silver tone', 'Gold tone', 'Stacks of three'].map((w) => (
-                <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-[var(--red)]">/</span></span>
+                <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-white">/</span></span>
               ))}
             </div>
           ))}
@@ -87,8 +88,8 @@ export default function Home() {
         </div>
         <div className="reveal md:col-span-6 md:col-start-7">
           <p className="eyebrow text-muted-foreground">The atelier</p>
-          <p className="font-display mt-6 text-3xl font-semibold leading-[1.12] md:text-[2.9rem]">
-            We think fine taste should not require a fine-jewellery budget. So we edit hard, keep the line small, and design every piece to be worn <em>more than once.</em>
+          <p className="product-title mt-6 text-3xl leading-[1.12] md:text-[2.9rem]">
+            We think fine taste should not require a fine-jewellery budget. So we edit hard, keep the line small, and design every piece to be worn <em className="not-italic">more than once.</em>
           </p>
           <Link href="/pages/about" className="link-underline eyebrow mt-10 inline-block pb-1" data-testid="link-about">Read our story</Link>
         </div>
@@ -159,7 +160,7 @@ export default function Home() {
             <p className="eyebrow text-muted-foreground">Stack Studio</p>
             <h2 className="font-funk mt-4 text-6xl leading-[.95] md:text-8xl">Choose three.<br /><em className="hl-red">See them together.</em></h2>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-              Compose a trio, watch the total update as you go, and save the stack on this device. A preview stack saving is shown; final pricing is still being confirmed.
+              Compose a trio, watch the total update as you go, and save the stack on this device.
             </p>
             <Link href="/stack-studio" className="btn-ink mt-10" data-testid="link-stack-teaser">Open the studio</Link>
           </div>
@@ -183,9 +184,8 @@ export default function Home() {
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
           {articles.slice(0, 3).map((a, i) => (
             <Link key={a.slug} href={`/journal/${a.slug}`} className="group reveal block" style={{ transitionDelay: `${i * 80}ms` }} data-testid={`link-article-${a.slug}`}>
-              <div className={`flex aspect-[5/3] flex-col justify-between p-6 transition-colors duration-500 ${i === 0 ? 'bg-ink' : 'border hairline group-hover:border-foreground'}`}>
-                <span className={`font-funk text-7xl ${i === 0 ? 'text-[var(--red)]' : 'text-[var(--ink)]'}`}>{String(i + 1).padStart(2, '0')}</span>
-                <span className={`eyebrow text-[9px] ${i === 0 ? 'text-white/60' : 'text-muted-foreground'}`}>Journal note</span>
+              <div className={`journal-visual flex aspect-[5/3] items-center justify-center overflow-hidden border hairline p-5 transition-colors duration-500 ${i === 1 ? 'bg-white text-black' : 'bg-black text-white'}`}>
+                <JournalIllustration kind={i === 0 ? 'stack' : i === 1 ? 'pearl' : 'necklace'} />
               </div>
               <p className="eyebrow mt-5 text-muted-foreground">{a.kicker}</p>
               <h3 className="font-display mt-2 text-2xl font-semibold leading-tight">{a.title}</h3>
@@ -195,38 +195,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why choose us */}
-      <section className="why-red mt-36" data-testid="section-why"><div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10">
-        <div className="reveal grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <p className="eyebrow text-black/70">Why choose us</p>
-            <h2 className="font-funk mt-4 text-7xl leading-[.9] md:text-8xl">Three honest<br /><em className="not-italic text-[var(--ink)]">reasons.</em></h2>
-          </div>
-          <ol className="grid gap-px bg-[var(--hair)] md:col-span-8 md:grid-cols-2 [&>li:first-child]:md:col-span-2">
+      {/* Explore */}
+      <section className="explore-editorial mt-36" data-testid="section-why">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
+          <p className="eyebrow mb-8 text-muted-foreground">Explore</p>
+          <div className="grid border border-black md:grid-cols-2">
             {[
-              ['Statement designs', 'Expressive earrings, sculpted cuffs and necklaces selected to stand out.', '/collections/all'],
-              ['Style it your way', 'Wear one focal piece or combine shapes and finishes into your own stack.', '/stack-studio'],
-              ['See the details', 'Explore product photographs and available alternate views before choosing.', '/collections/all'],
-            ].map(([t, b, h], i) => (
-              <li key={t} className="why-item p-7 md:p-9">
-                <span className="font-funk block text-7xl leading-none text-black md:text-8xl">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-lilita mt-3 text-2xl text-black">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-black/70">{b}</p>
-                <Link href={h} className="link-underline eyebrow mt-5 inline-block pb-1 text-[9.5px] text-black" data-testid={`link-why-${i}`}>Explore</Link>
-              </li>
+              {
+                title: 'Your Bag, Always Within Reach',
+                body: 'Your favourite pieces and saved selections stay close, making it easy to return and continue exploring.',
+                href: '/wishlist',
+                link: 'Visit your wishlist',
+              },
+              {
+                title: 'Thoughtfully Chosen. Clearly Presented.',
+                body: 'Find product descriptions and photographs together, with the available details shown for each piece.',
+                href: '/collections/all',
+                link: 'Browse the edit',
+              },
+            ].map((item, i) => (
+              <article key={item.title} className={`explore-card flex min-h-[280px] flex-col items-start p-7 md:min-h-[340px] md:p-12 ${i === 0 ? 'bg-black text-white' : 'border-t border-black bg-white text-black md:border-l md:border-t-0'}`}>
+                <p className="eyebrow opacity-65">{i === 0 ? 'Saved for you' : 'The collection'}</p>
+                <h2 className="product-title mt-10 max-w-lg text-3xl leading-[1.04] md:mt-auto md:pt-14 md:text-4xl">{item.title}</h2>
+                <p className="mt-4 max-w-lg text-sm leading-relaxed opacity-75">{item.body}</p>
+                <Link href={item.href} className="link-underline eyebrow mt-7 inline-block border-b border-current pb-2 text-[9px]" data-testid={`link-why-${i}`}>{item.link}</Link>
+              </article>
             ))}
-          </ol>
+          </div>
         </div>
-      </div></section>
+      </section>
 
-      {/* Honesty + newsletter */}
-      <section className="mx-auto grid max-w-[1440px] gap-px border-b hairline bg-[var(--hair)] md:grid-cols-2">
-        <div className="reveal bg-background px-5 py-16 md:px-12">
-          <p className="eyebrow text-muted-foreground">In good faith</p>
-          <p className="font-display mt-5 text-3xl leading-snug md:text-4xl">This is a preview. Prices are samples, catalogue photographs are owner-supplied, the opening campaign is AI-generated imagery, and checkout opens once payments are ready.</p>
-          <Link href="/pages/proof" className="link-underline eyebrow mt-8 inline-block pb-1" data-testid="link-proof">What we will verify</Link>
-        </div>
-        <div className="reveal bg-background px-5 py-16 md:px-12">
+      {/* Newsletter */}
+      <section className="mx-auto mt-24 w-full max-w-[1440px] border-t hairline px-5 py-20 md:px-10 md:py-28">
+        <div className="reveal mx-auto max-w-xl">
           <p className="eyebrow text-muted-foreground">First to know</p>
           <p className="font-display mt-5 text-3xl md:text-4xl">Hear when the atelier opens.</p>
           <div className="mt-8 max-w-md"><Newsletter /></div>

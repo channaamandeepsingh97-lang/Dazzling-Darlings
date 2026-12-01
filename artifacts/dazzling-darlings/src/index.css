@@ -523,12 +523,12 @@ main .link-underline:hover { color: var(--red); }
 }
 .hero-street h1.font-funk { font-size: clamp(3.25rem, 7.5vw, 6.6rem); letter-spacing: .012em; }
 .hero-street .line-in { animation-duration: .85s; }
-.hero-street .hero-copy { background: var(--white); color: var(--ink); }
+.hero-street .hero-copy { background: #000000; color: #FFFFFF; }
 .hero-street .hero-copy [data-testid="link-hero-stack"],
 .hero-street .hero-copy [data-testid="link-hero-stack"]:hover {
-  background: var(--white);
-  color: var(--ink);
-  border-color: var(--ink);
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
 }
 @keyframes diagWipe {
   from { clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); }
@@ -546,7 +546,7 @@ main .link-underline:hover { color: var(--red); }
 .hero-arrow:hover { background: var(--red); border-color: var(--red); transform: translateX(-2px); }
 
 /* marquee */
-.street-marquee { background: var(--ink); color: var(--white); border-top: 3px solid var(--red); }
+.street-marquee { background: #000000; color: #FFFFFF; border-top: 1px solid #FFFFFF; }
 .street-marquee .font-funk { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-style: normal; letter-spacing: .02em; }
 
 /* product cards */
@@ -590,10 +590,11 @@ main .link-underline:hover { color: var(--red); }
 .idx-row:hover .font-display { color: var(--red); }
 
 /* Why choose us: white background, black copy. */
-.why-red { background: var(--white); color: var(--ink); position: relative; overflow: hidden; }
-.why-item { background: var(--white); position: relative; }
-.why-red .link-underline:hover { color: var(--ink); }
-.why-red h2 em { color: var(--ink); }
+.journal-visual svg { display: block; width: min(100%, 360px); height: 100%; max-height: 190px; }
+.explore-editorial { background: #FFFFFF; color: #000000; }
+.explore-card { transition: background-color .25s, color .25s; }
+.explore-card:first-child .link-underline:hover { color: #FFFFFF; }
+.explore-card:last-child .link-underline:hover { color: #000000; }
 
 /* Keep the wordmark clear of menu and shopping controls on narrow screens. */
 @media (max-width: 767px) {

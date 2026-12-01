@@ -107,7 +107,7 @@ export default function ProductPage() {
             <div className="flex flex-wrap gap-2">
               <span className="border border-foreground px-4 py-2 text-xs">{p.finish}</span>
               {siblings.filter((s) => s.finish !== p.finish).slice(0, 2).map((s) => (
-                <Link key={s.id} href={`/products/${s.handle}`} className="border hairline px-4 py-2 text-xs transition-colors hover:border-foreground" data-testid={`link-variant-${s.handle}`}>{s.finish} · {s.name}</Link>
+                <Link key={s.id} href={`/products/${s.handle}`} className="border hairline px-4 py-2 text-xs transition-colors hover:border-foreground" data-testid={`link-variant-${s.handle}`}>{s.finish} · <span className="product-title">{s.name}</span></Link>
               ))}
             </div>
           </div>
