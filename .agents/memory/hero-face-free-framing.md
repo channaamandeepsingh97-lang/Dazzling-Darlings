@@ -1,10 +1,10 @@
 ---
-name: Hero face-free framing
-description: Intentional face-free art direction while retaining the existing campaign women and photographs
+name: Campaign hero framing
+description: The approved face-visible generated earring portrait on slide one and face-free framing on slides two and three
 ---
 
-The user wants the women's faces outside the hero image frame while keeping the original women and source photographs.
+The user approved a generated, face-visible red-jacket portrait for Campaign 01 slide 01, with the gold earring as the focal point. Keep slides 02 and 03 face-free; preserve their existing models and source photographs.
 
-**Why:** This is intentional art direction. After being told that cropping the first portrait's face would also remove its adjacent earrings, the user reiterated: “Please cut outs the face of women wherever warning don't change women just follow instructions accordingly.”
+**Why:** The user's later, explicit direction asked to replace slide 01's jewellery-free torso image with a new editorial earring portrait. This supersedes the earlier face-free crop only for that slide.
 
-**How to apply:** Use hero-scoped container cropping and image positioning only. Do not restore faces as a framing fix or generate/substitute a different woman or photograph without approval. Leave the header, text, other sections, catalogue and SEO untouched.
+**How to apply:** Keep the generated face-visible portrait and its earring framing on slide 01. Do not apply that direction to slides 02 and 03, whose approved face-free crops and original models remain unchanged.
