@@ -1,29 +1,42 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'wouter';
+import { ArrowRight } from 'lucide-react';
 import { useGetCatalogue, type Product, type ProductImage } from '@workspace/api-client-react';
 import { HeroStudy } from '@/components/hero-study';
 import { ProductCarousel } from '@/components/product-carousel';
 import { Photo } from '@/components/product-media';
 import { GridSkeleton, LoadError, ProductCard } from '@/components/product-card';
 import { Newsletter } from '@/components/shell';
-import { JournalIllustration } from '@/components/journal-illustration';
-import { articles } from '@/lib/content';
 import { useReveal, useSeo } from '@/lib/site';
 import { hasPhotos, imagesOf } from '@/lib/media';
 
 type Pick = { img: ProductImage; p: Product };
 
 export default function Home() {
-  useSeo('Statement jewellery', 'Dazzling Darlings: statement cuffs, bangles and earrings, photographed by the atelier.');
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const ref = useReveal<HTMLDivElement>([data]);
-  const [hover, setHover] = useState(0);
-  const collections = data?.collections ?? [];
-  // Every photo on this page is used once: featured primaries first, then distinct album photos for editorial sections.
+  const products = data?.products ?? [];
+  const curatedBestSellers = products.filter((p) => p.collections.includes('bestsellers')).slice(0, 8);
+  const newArrivals = products.filter((p) => p.collections.includes('new-in')).slice(0, 8);
+  const categories = useMemo(() => {
+    const types = Array.from(new Set(products.map((p) => p.type))).sort((a, b) => a.localeCompare(b));
+    return types.flatMap((type) => {
+      const product = products.find((p) => p.type === type && hasPhotos(p));
+      if (!product) return [];
+      const handle = type.toLowerCase().includes('bracelet') ? 'bracelets' : type.toLowerCase().replace(/s$/, '');
+      return [{
+        type,
+        label: type.toLowerCase().includes('bracelet') ? 'Bracelets & Bangles' : type,
+        handle,
+        image: imagesOf(product)[0],
+        count: products.filter((p) => p.type === type).length,
+      }];
+    });
+  }, [data]);
+  // Use owner-supplied catalogue images for every editorial image on the homepage.
   const plan = useMemo(() => {
-    const all = data?.products ?? [];
-    const photo = all.filter((p) => hasPhotos(p));
-    const featured = [...photo, ...all.filter((p) => !hasPhotos(p))].slice(0, 8);
+    const photo = products.filter((p) => hasPhotos(p));
+    const featured = [...photo, ...products.filter((p) => !hasPhotos(p))].slice(0, 8);
     const used = new Set(featured.filter(hasPhotos).map((p) => imagesOf(p)[0].id));
     const secondary: Pick[] = [];
     const spare: Pick[] = [];
@@ -33,13 +46,20 @@ export default function Home() {
     }));
     const pool = [...secondary, ...spare];
     const take = (n: number) => pool.splice(0, n);
-    return { featured, atelier: take(1)[0], strip: take(3), stack: take(3), rest: pool };
+    return {
+      featured,
+      atelier: take(1)[0],
+      strip: take(3),
+      stack: take(3),
+      explore: products.filter((p) => !featured.some((f) => f.id === p.id)).slice(0, 4),
+    };
   }, [data]);
   const { featured } = plan;
-  const hoverPick: Pick | undefined = useMemo(() => {
-    const c = collections[hover];
-    return plan.rest.find((x) => c && x.p.collections.includes(c.handle)) ?? plan.rest[hover % (plan.rest.length || 1)];
-  }, [collections, hover, plan]);
+  useSeo(
+    'Artificial jewellery for women',
+    'Explore imitation jewellery and fashion jewellery for women, including statement earrings, necklaces, bracelets and bangles from the Dazzling Darlings catalogue.',
+    { indexable: products.length > 0 && products.some((p) => !p.isSample) },
+  );
 
   return (
     <div ref={ref}>
@@ -63,7 +83,7 @@ export default function Home() {
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-muted-foreground">Photographed by the atelier</p>
-            <h2 className="font-funk mt-4 text-6xl md:text-8xl">The first <em className="hl-ink">edit</em></h2>
+            <h2 className="font-serif mt-4 text-6xl font-bold leading-[.92] text-[var(--maroon)] md:text-8xl">The First <em className="hl-wine">Edit</em></h2>
           </div>
           <Link href="/collections/all" className="link-underline eyebrow hidden pb-1 md:inline" data-testid="link-featured-all">View all</Link>
         </div>
@@ -95,6 +115,70 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="best-sellers-title">
+        <div className="reveal mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow text-muted-foreground">Chosen for the edit</p>
+            <h2 id="best-sellers-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">Best Sellers</h2>
+          </div>
+          <Link href="/collections/bestsellers" className="link-underline eyebrow pb-1" data-testid="link-best-sellers-all">View all</Link>
+        </div>
+        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : curatedBestSellers.length === 0 ? (
+          <p className="border-t hairline py-8 text-sm text-muted-foreground">The atelier has not curated this edit yet.</p>
+        ) : (
+          <ProductCarousel label="Best sellers">
+            {curatedBestSellers.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
+          </ProductCarousel>
+        )}
+      </section>
+
+      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="new-arrivals-title">
+        <div className="reveal mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow text-muted-foreground">Recently added to the edit</p>
+            <h2 id="new-arrivals-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">New Arrivals</h2>
+          </div>
+          <Link href="/collections/new-in" className="link-underline eyebrow pb-1" data-testid="link-new-arrivals-all">View all</Link>
+        </div>
+        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : newArrivals.length === 0 ? (
+          <p className="border-t hairline py-8 text-sm text-muted-foreground">There are no pieces in the new-in edit yet.</p>
+        ) : (
+          <ProductCarousel label="New arrivals">
+            {newArrivals.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
+          </ProductCarousel>
+        )}
+      </section>
+
+      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="category-title">
+        <div className="reveal mb-10 flex items-end justify-between gap-6 border-b hairline pb-6">
+          <div>
+            <p className="eyebrow text-muted-foreground">Find your kind of detail</p>
+            <h2 id="category-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">Shop by Category</h2>
+          </div>
+          <Link href="/collections/all" className="link-underline eyebrow pb-1" data-testid="link-category-all">All pieces</Link>
+        </div>
+        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : (
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {categories.map((category, i) => (
+              <Link
+                key={category.type}
+                href={`/collections/${category.handle}`}
+                className="category-card group reveal block"
+                style={{ transitionDelay: `${i * 70}ms` }}
+                data-testid={`link-category-${category.handle}`}
+              >
+                <div className="category-card-media shimmer relative aspect-[4/5] overflow-hidden">
+                  <div className="lift h-full"><Photo img={category.image} /></div>
+                  <span className="category-count eyebrow absolute bottom-3 left-3 px-2 py-1">{category.count} pieces</span>
+                  <span className="category-arrow absolute bottom-3 right-3 grid h-10 w-10 place-items-center"><ArrowRight className="h-4 w-4" /></span>
+                </div>
+                <h3 className="product-title mt-4 text-2xl font-bold leading-tight md:text-3xl">{category.label}</h3>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Editorial strip: album photographs */}
       {plan.strip.length > 0 && (
         <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10" data-testid="section-worn">
@@ -115,43 +199,6 @@ export default function Home() {
           </div>
         </section>
       )}
-
-      {/* Collection index */}
-      <section className="on-dark bg-ink mt-36">
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:grid-cols-[1fr_1fr] md:px-10">
-          <div>
-            <p className="eyebrow text-background/50">Index of edits</p>
-            <h2 className="font-funk mt-4 text-6xl md:text-7xl">Every collection</h2>
-            {isLoading ? (
-              <div className="mt-10 space-y-4">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-8 w-2/3 bg-white/5" />)}</div>
-            ) : (
-              <ol className="mt-10">
-                {collections.map((c, i) => (
-                  <li key={c.handle} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)}>
-                    <Link href={`/collections/${c.handle}`} className="idx-row group flex items-baseline gap-5 border-b border-white/10 py-3.5" data-testid={`link-collection-${c.handle}`}>
-                      <span className="w-7 text-[10px] tabular-nums text-background/40">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="font-display text-2xl font-semibold transition-transform duration-500 group-hover:translate-x-2 md:text-[1.75rem]">{c.title}</span>
-                      <span className="ml-auto hidden text-xs text-background/45 md:inline">{c.subtitle}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
-          <div className="hidden md:block">
-            <div className="sticky top-32">
-              {hoverPick ? (
-                <div key={hoverPick.img.id} className="fade-in">
-                  <div className="clip-diag aspect-[4/5] overflow-hidden bg-white/5"><Photo img={hoverPick.img} /></div>
-                  <p className="eyebrow mt-4 text-background/50">{hoverPick.p.name} · Owner photograph</p>
-                </div>
-              ) : (
-                <div className="grid aspect-[4/5] place-items-center border border-white/10"><p className="font-display text-4xl italic text-background/40">{collections[hover]?.title}</p></div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Stack studio teaser */}
       <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10">
@@ -175,53 +222,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Journal */}
-      <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10">
-        <div className="reveal mb-12 flex items-end justify-between border-b hairline pb-6">
-          <h2 className="font-funk text-6xl md:text-7xl">From the journal</h2>
-          <Link href="/journal" className="link-underline eyebrow pb-1" data-testid="link-journal-all">All notes</Link>
-        </div>
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
-          {articles.slice(0, 3).map((a, i) => (
-            <Link key={a.slug} href={`/journal/${a.slug}`} className="group reveal block" style={{ transitionDelay: `${i * 80}ms` }} data-testid={`link-article-${a.slug}`}>
-              <div className={`journal-visual flex aspect-[5/3] items-center justify-center overflow-hidden border hairline p-5 transition-colors duration-500 ${i === 1 ? 'bg-white text-black' : 'bg-black text-white'}`}>
-                <JournalIllustration kind={i === 0 ? 'stack' : i === 1 ? 'pearl' : 'necklace'} />
-              </div>
-              <p className="eyebrow mt-5 text-muted-foreground">{a.kicker}</p>
-              <h3 className="font-display mt-2 text-2xl font-semibold leading-tight">{a.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{a.dek}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Explore */}
-      <section className="explore-editorial mt-36" data-testid="section-why">
+      <section className="explore-editorial mt-36" data-testid="section-explore-collection">
         <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
-          <p className="eyebrow mb-8 text-muted-foreground">Explore</p>
-          <div className="grid border border-black md:grid-cols-2">
-            {[
-              {
-                title: 'Your Bag, Always Within Reach',
-                body: 'Your favourite pieces and saved selections stay close, making it easy to return and continue exploring.',
-                href: '/wishlist',
-                link: 'Visit your wishlist',
-              },
-              {
-                title: 'Thoughtfully Chosen. Clearly Presented.',
-                body: 'Find product descriptions and photographs together, with the available details shown for each piece.',
-                href: '/collections/all',
-                link: 'Browse the edit',
-              },
-            ].map((item, i) => (
-              <article key={item.title} className={`explore-card flex min-h-[280px] flex-col items-start p-7 md:min-h-[340px] md:p-12 ${i === 0 ? 'bg-black text-white' : 'border-t border-black bg-white text-black md:border-l md:border-t-0'}`}>
-                <p className="eyebrow opacity-65">{i === 0 ? 'Saved for you' : 'The collection'}</p>
-                <h2 className="product-title mt-10 max-w-lg text-3xl leading-[1.04] md:mt-auto md:pt-14 md:text-4xl">{item.title}</h2>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed opacity-75">{item.body}</p>
-                <Link href={item.href} className="link-underline eyebrow mt-7 inline-block border-b border-current pb-2 text-[9px]" data-testid={`link-why-${i}`}>{item.link}</Link>
-              </article>
-            ))}
+          <div className="reveal mb-12 flex items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow mb-4 text-muted-foreground">Discover every detail</p>
+              <h2 className="font-serif text-5xl font-bold leading-[.95] md:text-7xl">Explore Our Collection</h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Browse the catalogue of fashion jewellery for women, with search, category, finish, price and sorting filters.
+              </p>
+            </div>
+            <Link href="/collections/all" className="btn-ink hidden shrink-0 md:inline-flex" data-testid="link-explore-all">Explore all pieces <ArrowRight className="h-4 w-4" /></Link>
           </div>
+          {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : plan.explore.length > 0 ? (
+            <>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-6">
+                {plan.explore.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
+              </div>
+              <Link href="/collections/all" className="btn-ink mt-10 w-full md:hidden" data-testid="link-explore-all-mobile">Explore all pieces <ArrowRight className="h-4 w-4" /></Link>
+            </>
+          ) : (
+            <p className="border-t hairline py-8 text-sm text-muted-foreground">The complete catalogue is being arranged.</p>
+          )}
         </div>
       </section>
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /** Purely visual scroll-snap carousel. Children are rendered once (no cloned slides). */
-export function ProductCarousel({ children }: { children: ReactNode }) {
+export function ProductCarousel({ children, label = 'Featured pieces' }: { children: ReactNode; label?: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const [progress, setProgress] = useState(0);
@@ -30,7 +30,7 @@ export function ProductCarousel({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="pc" role="region" aria-roledescription="carousel" aria-label="Featured pieces">
+    <div className="pc" role="region" aria-roledescription="carousel" aria-label={label}>
       <div ref={track} onScroll={sync} className="pc-track" tabIndex={0} data-testid="carousel-featured">
         {children}
       </div>

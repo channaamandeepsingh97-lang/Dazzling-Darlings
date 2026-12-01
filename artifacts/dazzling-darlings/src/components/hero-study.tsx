@@ -98,10 +98,10 @@ export function HeroStudy() {
 
           <div>
             <p key={`k${cut}`} className="hero-tag line-in">{line.k}</p>
-            <h1 className="font-funk mt-6 text-[3.6rem] leading-[.88] md:text-[6.6rem]">
+            <h1 className="hero-title font-serif mt-6 text-[3.6rem] leading-[.88] md:text-[6.6rem]">
               <span className="sr-only">Made to be noticed. Styled to be you.</span>
               <span aria-hidden key={`a${cut}`} className="line-in block">{line.a}</span>
-              <em aria-hidden key={`b${cut}`} className="line-in block pl-[14%] not-italic text-white" style={{ animationDelay: '140ms' }}>{line.b}</em>
+              <em aria-hidden key={`b${cut}`} className="hero-title-accent line-in block pl-[14%]" style={{ animationDelay: '140ms' }}>{line.b}</em>
             </h1>
             <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-white/70">
               Statement cuffs, sculpted bangles and earrings with presence, chosen for women who wear their jewellery first and the outfit second.

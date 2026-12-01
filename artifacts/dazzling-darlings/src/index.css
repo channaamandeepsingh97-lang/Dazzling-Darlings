@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -612,4 +612,98 @@ main .link-underline:hover { color: var(--ink); }
   .cut-edge { display: none; }
   .pc-track { scroll-behavior: auto; }
   .pcard:hover .pcard-media { transform: none; }
+}
+
+/* Premium editorial palette and shared product typography. */
+:root {
+  --maroon: #641F32;
+  --maroon-deep: #421522;
+  --ivory: #F7F4F0;
+  --ink: #292422;
+  --paper: #F7F4F0;
+  --white: #FFFDFC;
+  --champagne: #B89A6A;
+  --gold: #B89A6A;
+  --grey: #746B67;
+  --hair: rgba(65, 31, 42, .17);
+  --background: 36 33% 97%;
+  --foreground: 18 9% 16%;
+  --border: 32 13% 82%;
+  --input: 32 13% 72%;
+  --card: 36 33% 97%;
+  --card-foreground: 18 9% 16%;
+  --primary: 342 53% 26%;
+  --primary-foreground: 36 33% 97%;
+  --secondary: 34 25% 92%;
+  --secondary-foreground: 18 9% 16%;
+  --muted: 34 20% 93%;
+  --muted-foreground: 20 6% 43%;
+  --accent: 38 30% 84%;
+  --accent-foreground: 342 53% 26%;
+  --ring: 342 53% 26%;
+  --app-font-display: 'Cormorant Garamond', Georgia, serif;
+}
+
+body { background: var(--paper); color: var(--ink); }
+::selection { background: var(--maroon); color: var(--ivory); }
+.is-selected { border-color: var(--maroon) !important; background: var(--maroon); color: var(--ivory); }
+.btn-ink { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.btn-ink:hover:not(:disabled) { background: var(--ivory); border-color: var(--maroon); color: var(--maroon); }
+.btn-red { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.btn-red:hover { background: transparent; border-color: var(--ivory); color: var(--ivory); }
+.btn-line { border-color: currentColor; }
+.btn-line:hover:not(:disabled) { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.on-dark .btn-line:hover:not(:disabled) { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
+.field:focus { border-bottom-color: var(--maroon); }
+main .link-underline:hover { color: var(--maroon); }
+.on-dark .link-underline:hover { color: var(--champagne); }
+.bg-ink, .bg-maroon { background: var(--ink); color: var(--paper); }
+.font-display { font-family: var(--app-font-sans); font-weight: 500; letter-spacing: -.025em; }
+.font-funk { font-family: var(--app-font-serif); font-weight: 700; font-style: normal; letter-spacing: -.025em; line-height: .96; }
+.font-display em, .font-funk em { font-style: normal; }
+.hl-ink, .hl-wine { color: var(--maroon); font-style: normal; display: inline-block; transform: none; }
+
+/* Campaign remains black, with refined serif lettering and restrained gold details. */
+.hero-street .hero-copy { background: #080707; color: var(--ivory); }
+.hero-street h1.hero-title { font-family: var(--app-font-serif); font-size: clamp(3.25rem, 7vw, 6.1rem); font-weight: 700; letter-spacing: -.025em; line-height: .88; }
+.hero-title-accent { color: var(--champagne) !important; font-style: italic !important; font-weight: 600; }
+.hero-tag { background: var(--maroon); color: var(--ivory); transform: none; }
+.hero-earrings-cta { border-color: var(--champagne); background: rgb(8 7 7 / .32); }
+.hero-earrings-cta:hover, .hero-earrings-cta:focus-visible { background: var(--champagne); color: #17110d; }
+.hero-arrow { border-color: var(--champagne); }
+.hero-arrow:hover { background: var(--champagne); border-color: var(--champagne); color: #17110d; }
+.street-marquee { background: #080707; color: var(--ivory); border-color: var(--champagne); }
+.street-marquee .font-funk { color: var(--ivory); font-family: var(--app-font-serif); font-weight: 700; font-style: normal; }
+.street-marquee .font-funk > span { color: var(--champagne); }
+
+/* Atelier copy and product/category cards. */
+.atelier-copy { max-width: 40rem; color: var(--ink); font-size: clamp(1.35rem, 2.2vw, 2.05rem); font-weight: 400; line-height: 1.4; letter-spacing: -.02em; }
+.pcard-media { background: #EEE9E3; border: 1px solid rgba(100,31,50,.2); }
+.pcard:hover .pcard-media { outline: 1px solid var(--champagne); transform: translateY(-3px); }
+.pcard-badge { background: var(--maroon); color: var(--ivory); }
+.pcard-go { background: var(--maroon); color: var(--ivory); }
+.pcard-name, .product-title, [data-testid="text-product-name"], [data-testid="text-collection-title"], .idx-row .font-display {
+  font-family: var(--app-font-serif);
+  font-weight: 700;
+  letter-spacing: -.018em;
+}
+.pcard-price { background: var(--maroon); color: var(--ivory); }
+.pcard-wish { color: var(--maroon); border-color: var(--maroon); background: var(--white); }
+.pcard-wish.is-wished { background: var(--maroon); color: var(--ivory); border-color: var(--maroon); }
+.pcard-quick { background: var(--white); border: 1px solid rgba(100,31,50,.32); color: var(--maroon); transition: background .2s, color .2s, transform .2s; }
+.pcard-quick:hover, .pcard-quick:focus-visible { background: var(--maroon); color: var(--ivory); transform: translateY(-2px); }
+.pc-btn { border-color: var(--maroon); color: var(--maroon); background: var(--white); }
+.pc-btn:hover:not(:disabled) { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.pc-track:focus-visible { outline-color: var(--champagne); }
+.category-card-media { background: #EEE9E3; border: 1px solid rgba(100,31,50,.2); }
+.category-count { background: var(--maroon); color: var(--ivory); }
+.category-arrow { background: var(--ivory); color: var(--maroon); transition: background .2s, color .2s, transform .3s; }
+.category-card:hover .category-arrow, .category-card:focus-visible .category-arrow { background: var(--maroon); color: var(--ivory); transform: translateX(3px); }
+.category-card:hover .category-card-media { outline: 1px solid var(--champagne); }
+.explore-editorial { background: #F0EAE3; color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card:hover .category-arrow,
+  .category-card:focus-visible .category-arrow,
+  .pcard-quick:hover { transform: none; }
 }

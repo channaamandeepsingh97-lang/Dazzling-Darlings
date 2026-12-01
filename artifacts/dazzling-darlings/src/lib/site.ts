@@ -1,6 +1,21 @@
 import { useEffect, useRef } from 'react';
 
-export function useSeo(title: string, description: string) {
+type SeoBreadcrumb = { name: string; path: string };
+type SeoOptions = {
+  indexable?: boolean;
+  canonicalPath?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  breadcrumbs?: SeoBreadcrumb[];
+  pageType?: 'website' | 'product';
+  image?: string;
+};
+
+const publicSiteUrl = (import.meta.env.VITE_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '');
+
+export function useSeo(title: string, description: string, options: SeoOptions = {}) {
+  const canonicalPath = options.canonicalPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
+  const schemaJson = JSON.stringify(options.structuredData ?? null);
+  const breadcrumbsJson = JSON.stringify(options.breadcrumbs ?? []);
   useEffect(() => {
     document.title = `${title} | Dazzling Darlings`;
     const set = (sel: string, attr: string, val: string) => {
@@ -13,11 +28,82 @@ export function useSeo(title: string, description: string) {
       }
       el.setAttribute('content', val);
     };
-    set('meta[name="description"]', 'name=description', description);
+    set('meta[name="description"]', 'name=description', description.slice(0, 320));
     set('meta[property="og:title"]', 'property=og:title', document.title);
-    set('meta[property="og:description"]', 'property=og:description', description);
-    set('meta[name="robots"]', 'name=robots', 'noindex, nofollow');
-  }, [title, description]);
+    set('meta[property="og:description"]', 'property=og:description', description.slice(0, 320));
+    set('meta[property="og:site_name"]', 'property=og:site_name', 'Dazzling Darlings');
+    set('meta[property="og:type"]', 'property=og:type', options.pageType === 'product' ? 'product' : 'website');
+    set('meta[name="twitter:title"]', 'name=twitter:title', document.title);
+    set('meta[name="twitter:description"]', 'name=twitter:description', description.slice(0, 320));
+    set('meta[name="twitter:card"]', 'name=twitter:card', options.image ? 'summary_large_image' : 'summary');
+
+    const normalizedPath = `/${canonicalPath.split('?')[0].split('/').filter(Boolean).join('/')}`;
+    const canonical = publicSiteUrl ? `${publicSiteUrl}${normalizedPath === '/' ? '/' : normalizedPath}` : '';
+    let link = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (canonical) {
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'canonical';
+        document.head.appendChild(link);
+      }
+      link.href = canonical;
+      set('meta[property="og:url"]', 'property=og:url', canonical);
+    } else {
+      link?.remove();
+      document.head.querySelector('meta[property="og:url"]')?.remove();
+    }
+    if (options.image && publicSiteUrl) set('meta[property="og:image"]', 'property=og:image', new URL(options.image, publicSiteUrl).href);
+
+    const canIndex = import.meta.env.PROD
+      && Boolean(publicSiteUrl)
+      && import.meta.env.VITE_SEO_INDEXABLE === 'true'
+      && options.indexable === true;
+    set('meta[name="robots"]', 'name=robots', canIndex ? 'index, follow' : 'noindex, nofollow');
+
+    document.getElementById('dd-seo-structured-data')?.remove();
+    if (canIndex) {
+      const graph: Record<string, unknown>[] = [
+        {
+          '@type': 'Organization',
+          '@id': `${publicSiteUrl}/#organization`,
+          name: 'Dazzling Darlings',
+          url: publicSiteUrl,
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${publicSiteUrl}/#website`,
+          name: 'Dazzling Darlings',
+          url: publicSiteUrl,
+          publisher: { '@id': `${publicSiteUrl}/#organization` },
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${publicSiteUrl}/collections/all?q={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
+        },
+      ];
+      const schema = JSON.parse(schemaJson) as Record<string, unknown> | Record<string, unknown>[] | null;
+      if (Array.isArray(schema)) graph.push(...schema);
+      else if (schema) graph.push(schema);
+      const breadcrumbs = JSON.parse(breadcrumbsJson) as SeoBreadcrumb[];
+      if (breadcrumbs.length > 1) {
+        graph.push({
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbs.map((crumb, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: crumb.name,
+            item: `${publicSiteUrl}${crumb.path.startsWith('/') ? crumb.path : `/${crumb.path}`}`,
+          })),
+        });
+      }
+      const script = document.createElement('script');
+      script.id = 'dd-seo-structured-data';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+      document.head.appendChild(script);
+    }
+  }, [title, description, canonicalPath, schemaJson, breadcrumbsJson, options.indexable, options.pageType, options.image]);
 }
 
 /** Adds `is-in` to `.reveal` children when they enter the viewport. */
