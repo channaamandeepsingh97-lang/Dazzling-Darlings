@@ -5,7 +5,7 @@ import { CAMPAIGN } from '@/lib/media';
 
 const CUT_MS = 6800;
 const LINES = [
-  { k: 'Cut 01 · The look', a: 'Made to be', b: 'noticed.' },
+  { k: 'Cut 01 · The Gold Edit', a: 'Made to be', b: 'noticed.' },
   { k: 'Cut 02 · The ear', a: 'Styled to', b: 'be you.' },
   { k: 'Cut 03 · The wrist', a: 'Worn bold,', b: 'worn daily.' },
 ];
@@ -28,6 +28,7 @@ export function HeroStudy() {
   const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const running = !paused && !reduced;
+  const cutDuration = cut === 0 ? 8000 : CUT_MS;
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const go = (n: number) => {
@@ -40,9 +41,9 @@ export function HeroStudy() {
 
   useEffect(() => {
     if (!running) return;
-    const t = window.setTimeout(() => go(cut + 1), CUT_MS);
+    const t = window.setTimeout(() => go(cut + 1), cutDuration);
     return () => window.clearTimeout(t);
-  }, [cut, running]);
+  }, [cut, running, cutDuration]);
 
   const line = LINES[cut];
   return (
@@ -62,22 +63,30 @@ export function HeroStudy() {
           }}
         >
           {CAMPAIGN.map((c, i) => (
-            <figure key={c.id} className={`cut absolute inset-0 ${i === cut ? 'is-on' : ''} ${i === prev && i !== cut ? 'is-prev' : ''} ${reduced || prev === null ? 'is-still' : ''}`} aria-hidden={i !== cut} role="group" aria-roledescription="slide" aria-label={`${i + 1} of 3: ${c.label}`}>
+            <figure key={c.id} className={`cut absolute inset-0 ${i === 0 ? `cut-gold-edit ${running ? '' : 'is-zoom-paused'}` : ''} ${i === cut ? 'is-on' : ''} ${i === prev && i !== cut ? 'is-prev' : ''} ${reduced || prev === null ? 'is-still' : ''}`} aria-hidden={i !== cut} role="group" aria-roledescription="slide" aria-label={`${i + 1} of 3: ${c.label}`}>
               <picture className="block h-full w-full">
-                <source srcSet={c.avif} type="image/avif" />
-                <img src={c.webp} alt={i === cut ? c.alt : ''} width={c.w} height={c.h} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} className="cut-img h-full w-full object-cover" style={{ objectPosition: c.pos }} data-testid={`img-${c.id}`} />
+                {c.avif && <source srcSet={c.avif} type="image/avif" />}
+                <img src={c.webp} alt={i === cut ? c.alt : ''} width={c.w} height={c.h} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'low'} className="cut-img h-full w-full object-cover" style={{ objectPosition: c.pos }} data-testid={`img-${c.id}`} />
               </picture>
-              {i === cut && !reduced && prev !== null && <span key={`edge${cut}`} className="cut-edge" aria-hidden />}
+              {i === 0 && <>
+                <p className="eyebrow pointer-events-none absolute left-6 top-6 z-10 bg-black/30 px-2 py-1 text-[8.5px] text-white">DAZZLING DARLINGS · CAMPAIGN 01</p>
+                <Link href="/collections/earrings" tabIndex={i === cut ? 0 : -1} className="hero-earrings-cta absolute bottom-20 left-6 z-20" data-testid="link-hero-earrings">Shop Earrings <ArrowRight className="h-3 w-3" strokeWidth={1.5} /></Link>
+              </>}
+              {i === cut && cut !== 0 && !reduced && prev !== null && <span key={`edge${cut}`} className="cut-edge" aria-hidden />}
             </figure>
           ))}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[var(--ink)]/70 to-transparent" />
-          <span className="pointer-events-none absolute left-4 top-4 z-10 h-5 w-5 border-l-2 border-t-2 border-white/80" />
-          <span className="pointer-events-none absolute right-4 top-4 z-10 h-5 w-5 border-r-2 border-t-2 border-white/80" />
+          <span className={`pointer-events-none absolute left-4 top-4 z-10 h-5 w-5 border-white/80 ${cut === 0 ? 'border-l border-t' : 'border-l-2 border-t-2'}`} />
+          <span className={`pointer-events-none absolute right-4 top-4 z-10 h-5 w-5 border-white/80 ${cut === 0 ? 'border-r border-t' : 'border-r-2 border-t-2'}`} />
+          {cut === 0 && <>
+            <span className="pointer-events-none absolute bottom-4 left-4 z-10 h-5 w-5 border-b border-l border-white/80" />
+            <span className="pointer-events-none absolute bottom-4 right-4 z-10 h-5 w-5 border-b border-r border-white/80" />
+          </>}
           <div className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-2 md:flex">
             <button type="button" onClick={() => go(cut - 1)} aria-label="Previous campaign cut" className="hero-arrow" data-testid="button-hero-prev"><ChevronLeft className="h-4 w-4" /></button>
             <button type="button" onClick={() => go(cut + 1)} aria-label="Next campaign cut" className="hero-arrow" data-testid="button-hero-next"><ChevronRight className="h-4 w-4" /></button>
           </div>
-          <p className="eyebrow absolute bottom-4 left-4 z-10 bg-[var(--ink)]/80 px-2 py-1 text-[8.5px] text-white/80" data-testid="text-ai-note">AI campaign imagery · not catalogue photography</p>
+          <p className={`eyebrow absolute z-10 bg-[var(--ink)]/80 px-2 py-1 text-[8.5px] text-white/80 ${cut === 0 ? 'bottom-6 left-6 right-6 w-fit' : 'bottom-4 left-4'}`} data-testid="text-ai-note">AI campaign imagery · not catalogue photography</p>
         </div>
 
         {/* Copy */}
@@ -109,7 +118,7 @@ export function HeroStudy() {
                 <li key={c.id}>
                   <button type="button" onClick={() => go(i)} aria-current={i === cut ? 'true' : undefined} aria-label={`Show cut ${i + 1}: ${c.label}`} className={`group w-full pt-3 text-left ${i === cut ? 'text-black' : 'text-black/55 hover:text-black/80'}`} data-testid={`button-hero-cut-${i}`}>
                     <span className="relative block h-[3px] w-full overflow-hidden bg-black/15">
-                      <span key={`${cut}-${running}`} className={`absolute inset-0 origin-left ${i === cut ? 'bg-[var(--red)]' : 'bg-black'} ${i === cut ? (running ? 'cut-progress' : 'scale-x-100') : i < cut ? 'scale-x-100 opacity-40' : 'scale-x-0'}`} style={{ animationDuration: `${CUT_MS}ms` }} />
+                      <span key={`${cut}-${running}`} className={`absolute inset-0 origin-left ${i === cut ? 'bg-[var(--red)]' : 'bg-black'} ${i === cut ? (running ? 'cut-progress' : 'scale-x-100') : i < cut ? 'scale-x-100 opacity-40' : 'scale-x-0'}`} style={{ animationDuration: `${cutDuration}ms` }} />
                     </span>
                     <span className="eyebrow mt-3 block text-[9px]">{String(i + 1).padStart(2, '0')} {c.label}</span>
                   </button>

@@ -493,16 +493,22 @@ main .link-underline:hover { color: var(--red); }
 .hero-street .cut-img { transform: translateY(var(--campaign-crop-y, 0%)) scale(1.02); transition: transform 7s cubic-bezier(.2,.6,.2,1); filter: contrast(1.05); }
 .hero-street .cut.is-on .cut-img { transform: translateY(var(--campaign-crop-y, 0%)) scale(1); }
 .hero-street .cut.is-still .cut-img { transform: translateY(var(--campaign-crop-y, 0%)); }
-/* Presentation-only crops. Keep source URLs, sequence, dimensions and alt text intact.
-   Auto height + a proportional minimum keep the crop tied to the image, not the
-   viewport shape. object-fit preserves proportions even when the box is taller.
-   Keep faces outside every cut, using the original photographs and models. */
+/* Cut 01: the approved portrait replaces the old torso crop.
+   Other cuts retain their existing photographs and face-free framing. */
 .hero-street [data-testid="img-campaign-model"] {
-  --campaign-crop-y: -33%;
-  height: auto;
-  min-height: 320%;
-  object-position: 58% 0% !important;
+  --campaign-crop-y: 0%;
+  height: 100%;
+  min-height: 0;
+  transform-origin: 50% 32%;
+  transition: none;
 }
+.hero-street .cut.cut-gold-edit.is-on { animation: goldCampaignFade .65s ease-out both; clip-path: none; }
+.hero-street .cut-gold-edit.is-on .cut-img { animation: goldCampaignZoom 8s linear both; }
+.hero-street .cut-gold-edit.is-zoom-paused .cut-img { animation-play-state: paused; }
+.hero-earrings-cta { display: inline-flex; align-items: center; gap: .65rem; min-height: 40px; padding: .65rem 1rem; border: 1px solid white; background: rgb(0 0 0 / .2); color: white; font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; transition: background .2s, color .2s; }
+.hero-earrings-cta:hover, .hero-earrings-cta:focus-visible { background: white; color: black; }
+@keyframes goldCampaignFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes goldCampaignZoom { from { transform: scale(1); } to { transform: scale(1.05); } }
 .hero-street [data-testid="img-campaign-ear-detail"] {
   --campaign-crop-y: -27%;
   height: auto;
@@ -598,6 +604,7 @@ main .link-underline:hover { color: var(--red); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-street .cut-gold-edit.is-on .cut-img { animation: none; }
   .hero-street .cut.is-on { animation: none !important; }
   .hero-street .cut-img { transform: translateY(var(--campaign-crop-y, 0%)) !important; }
   .cut-edge { display: none; }
