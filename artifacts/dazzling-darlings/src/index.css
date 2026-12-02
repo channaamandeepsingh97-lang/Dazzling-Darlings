@@ -759,7 +759,27 @@ main .link-underline:hover { color: var(--maroon); }
 .category-tile:focus-visible .category-name::after { width: 100%; }
 .category-tile:focus-visible { outline: 2px solid #6B1A33; outline-offset: 4px; }
 .category-tile-overlay { background: linear-gradient(0deg, rgb(28 12 18 / .78), transparent 65%); }
-.home-reviews-section { padding-block: 4rem; }
+.home-reviews-section {
+  width: 100%;
+  background: #000;
+  color: #FBF8F2;
+  padding-block: 4rem;
+}
+.home-reviews-inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+.home-reviews-section h2 { color: #FBF8F2; }
+.home-reviews-section .eyebrow { color: #BDB5AF; }
+.home-reviews-section .reviews-heading { border-color: rgba(251, 248, 242, .24); }
+.home-reviews-section [data-testid="text-review-aggregate"] > span:first-child,
+.home-reviews-section [data-testid="text-review-aggregate"] > span:last-child { color: #FBF8F2; }
+.home-reviews-section .review-cta:hover:not(:disabled) { color: #FBF8F2; }
+.home-reviews-section [data-testid="status-reviews-error"] { border-color: rgba(251, 248, 242, .3); }
+.home-reviews-section .review-card,
+.home-reviews-section .review-form-panel { color: #332522; }
+.home-reviews-section .review-carousel .eyebrow { color: #6B1A33; }
 .review-card, .review-form-panel, .admin-review-card {
   background: #FBF8F2;
   border: 1px solid rgba(107, 26, 51, .18);
@@ -825,9 +845,31 @@ main .link-underline:hover { color: var(--maroon); }
 .home-category-section .eyebrow,
 .home-reviews-section .eyebrow,
 .home-edit-section .eyebrow { letter-spacing: .24em; }
+.home-faq-section h2,
+.home-stall-section h2 {
+  color: #6B1A33;
+  font-family: var(--app-font-serif);
+}
+.home-faq-item summary::-webkit-details-marker { display: none; }
+.home-faq-chevron { transition: transform .2s ease; }
+.home-faq-item[open] .home-faq-chevron { transform: rotate(180deg); }
+.home-faq-item summary:focus-visible {
+  outline: 2px solid #6B1A33;
+  outline-offset: 4px;
+}
+.home-stall-section {
+  background: #F7F1E8;
+  color: #332522;
+}
+.stall-photo-placeholder {
+  border: 1px dashed rgba(107, 26, 51, .28);
+  background: #EEE5DA;
+  color: #6B1A33;
+}
 @media (max-width: 767px) {
   .home-category-section { padding-block: 2.25rem; }
   .home-review-form { margin-top: 2rem; }
+  .home-reviews-inner { padding-inline: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .category-tile .category-image,

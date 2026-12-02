@@ -3,6 +3,7 @@ import { Link, useParams } from 'wouter';
 import { useSendContact } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
 import { brandClaims } from '@/config/brand-claims';
+import { faqItems } from '@/config/faq-items';
 import { useSeo } from '@/lib/site';
 import NotFound from '@/pages/not-found';
 
@@ -40,21 +41,13 @@ const PAGES: Record<string, Page> = {
     desc: 'Answers about the Dazzling Darlings preview, prices, checkout and care.',
     body: (
       <dl className="not-prose divide-y divide-[var(--hair)] border-y hairline">
-        {[
-          ['Can I place an order today?', 'Not yet. Checkout opens once payments are set up. You can build a bag and wishlist now; both are saved on this device.'],
-          ['Are the prices final?', 'No. Every price on this preview is a sample and may change before launch.'],
-          ['Are these photographs of the actual pieces?', 'No. Images are original illustrated studies until the atelier uploads its own photography.'],
-          ['What metal and finish are the pieces?', 'Materials, plating and finish details are being confirmed and will be published on each product page.'],
-          ['Do you ship across India? Is cash on delivery available?', 'Shipping regions, timelines and payment options are not yet confirmed. See our Shipping page for updates.'],
-          ['What is your returns policy?', 'Our returns policy is being finalised and will be published before checkout opens.'],
-          ['How do I reach you?', 'Use the contact page; we read every message.'],
-        ].map(([q, a]) => (
-          <div key={q} className="py-6">
-            <dt className="font-display text-2xl">{q}</dt>
-            <dd className="mt-2 text-muted-foreground">{a}</dd>
+          {faqItems.map(({ question, answer }) => (
+          <div key={question} className="py-6">
+            <dt className="font-display text-2xl">{question}</dt>
+            <dd className="mt-2 text-muted-foreground">{answer}</dd>
           </div>
-        ))}
-      </dl>
+          ))}
+        </dl>
     ),
   },
   care: {

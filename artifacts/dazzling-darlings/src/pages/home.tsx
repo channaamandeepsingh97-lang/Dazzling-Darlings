@@ -7,6 +7,8 @@ import { ProductCarousel } from '@/components/product-carousel';
 import { Photo } from '@/components/product-media';
 import { GridSkeleton, LoadError, ProductCard } from '@/components/product-card';
 import { ReviewsSection } from '@/components/reviews';
+import { HomeFaqsSection } from '@/components/home-faqs';
+import { StallSection } from '@/components/stall-section';
 import { Newsletter } from '@/components/shell';
 import { useReveal, useSeo } from '@/lib/site';
 import { hasPhotos, imagesOf } from '@/lib/media';
@@ -34,19 +36,14 @@ export default function Home() {
     const photo = products.filter((p) => hasPhotos(p));
     const featured = [...photo, ...products.filter((p) => !hasPhotos(p))].slice(0, 8);
     const used = new Set(featured.filter(hasPhotos).map((p) => imagesOf(p)[0].id));
-    const secondary: Pick[] = [];
     const spare: Pick[] = [];
-    photo.forEach((p) => imagesOf(p).forEach((img, i) => {
+    photo.forEach((p) => imagesOf(p).forEach((img) => {
       if (used.has(img.id)) return;
-      (i > 0 ? secondary : spare).push({ img, p });
+      spare.push({ img, p });
     }));
-    const pool = [...secondary, ...spare];
-    const take = (n: number) => pool.splice(0, n);
     return {
       featured,
-      atelier: take(1)[0],
-      stack: take(3),
-      explore: products.filter((p) => !featured.some((f) => f.id === p.id)).slice(0, 4),
+      atelier: spare[0],
     };
   }, [data]);
   const { featured } = plan;
@@ -209,52 +206,9 @@ export default function Home() {
         onRetry={() => { void reviewQuery.refetch(); }}
       />
 
-      {/* Stack studio teaser */}
-      <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10">
-        <div className="grid items-end gap-12 md:grid-cols-12">
-          <div className="reveal md:col-span-5">
-            <p className="eyebrow text-muted-foreground">Stack Studio</p>
-            <h2 className="font-funk mt-4 text-6xl leading-[.95] md:text-8xl">Choose three.<br /><em className="hl-ink">See them together.</em></h2>
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-              Compose a trio, watch the total update as you go, and save the stack on this device.
-            </p>
-            <Link href="/stack-studio" className="btn-ink mt-10" data-testid="link-stack-teaser">Open the studio</Link>
-          </div>
-          <div className="reveal grid grid-cols-3 gap-3 md:col-span-6 md:col-start-7">
-            {plan.stack.map((x, i) => (
-              <Link key={x.img.id} href={`/products/${x.p.handle}`} className="group block" style={{ marginTop: `${i * 40}px` }} data-testid={`link-stack-photo-${i}`}>
-                <div className="shimmer photo-frame aspect-[4/5] overflow-hidden"><div className="lift h-full"><Photo img={x.img} /></div></div>
-                <p className="eyebrow mt-2 text-[9px] text-muted-foreground">{String(i + 1).padStart(2, '0')} / 03 · <span className="product-title">{x.p.name}</span></p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeFaqsSection />
 
-      <section className="explore-editorial mt-36" data-testid="section-explore-collection">
-        <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
-          <div className="reveal mb-12 flex items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow mb-4 text-muted-foreground">Discover every detail</p>
-              <h2 className="font-serif text-5xl font-bold leading-[.95] md:text-7xl">Explore Our Collection</h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Browse the catalogue of fashion jewellery for women, with search, category, finish, price and sorting filters.
-              </p>
-            </div>
-            <Link href="/collections/all" className="btn-ink hidden shrink-0 md:inline-flex" data-testid="link-explore-all">Explore all pieces <ArrowRight className="h-4 w-4" /></Link>
-          </div>
-          {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : plan.explore.length > 0 ? (
-            <>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-6">
-                {plan.explore.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
-              </div>
-              <Link href="/collections/all" className="btn-ink mt-10 w-full md:hidden" data-testid="link-explore-all-mobile">Explore all pieces <ArrowRight className="h-4 w-4" /></Link>
-            </>
-          ) : (
-            <p className="border-t hairline py-8 text-sm text-muted-foreground">The complete catalogue is being arranged.</p>
-          )}
-        </div>
-      </section>
+      <StallSection />
 
       {/* Newsletter */}
       <section className="mx-auto mt-24 w-full max-w-[1440px] border-t hairline px-5 py-20 md:px-10 md:py-28">
