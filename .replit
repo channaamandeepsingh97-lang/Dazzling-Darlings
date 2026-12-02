@@ -26,3 +26,15 @@ channel = "stable-25_05"
 
 [userenv.shared]
 REVIEW_ADMIN_EMAILS = "channaamandeepsingh97@gmail.com"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 24883
+externalPort = 3000
