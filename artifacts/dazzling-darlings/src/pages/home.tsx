@@ -38,7 +38,7 @@ export default function Home() {
     const used = new Set(featured.filter(hasPhotos).map((p) => imagesOf(p)[0].id));
     const spare: Pick[] = [];
     photo.forEach((p) => imagesOf(p).forEach((img) => {
-      if (used.has(img.id)) return;
+      if (used.has(img.id) || img.id === 'owner-wa0063') return;
       spare.push({ img, p });
     }));
     return {
@@ -115,30 +115,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Atelier statement */}
-      <section className="mx-auto mt-36 grid max-w-[1440px] items-center gap-12 px-5 md:grid-cols-12 md:px-10">
-        <div className="reveal md:col-span-5">
-          {plan.atelier ? (
-            <Link href={`/products/${plan.atelier.p.handle}`} className="group block" data-testid="link-atelier-photo">
-              <div className="shimmer photo-frame clip-diag aspect-[4/5] overflow-hidden"><div className="lift h-full"><Photo img={plan.atelier.img} /></div></div>
-              <p className="eyebrow mt-3 text-[9px] text-muted-foreground">{plan.atelier.p.name} · {plan.atelier.img.label}</p>
-            </Link>
-          ) : <div className="skeleton aspect-[4/5]" />}
-        </div>
-        <div className="reveal md:col-span-6 md:col-start-7">
-          <p className="eyebrow text-muted-foreground">The atelier</p>
-          <svg viewBox="0 0 72 72" className="my-5 h-12 w-12 text-[var(--champagne)] md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" focusable="false">
-            <path d="M36 5 56 36 36 67 16 36 36 5Z" />
-            <path d="M16 36h40M26 20l10 16 10-16M26 52l10-16 10 16" />
-            <circle cx="36" cy="36" r="2.2" fill="currentColor" stroke="none" />
-          </svg>
-          <p className="atelier-copy font-display mt-6">
-            We think fine taste should not require a fine-jewellery budget. So we edit hard, keep the line small, and design every piece to be worn <em className="not-italic">more than once.</em>
-          </p>
-          <Link href="/pages/about" className="link-underline eyebrow mt-10 inline-block pb-1" data-testid="link-about">Read our story</Link>
-        </div>
-      </section>
-
       <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="best-sellers-title">
         <div className="reveal mb-10 flex items-end justify-between gap-6">
           <div>
@@ -162,13 +138,13 @@ export default function Home() {
           <h2 id="category-title" className="mt-3 text-5xl leading-none md:text-7xl">SHOP BY CATEGORY</h2>
         </div>
         {isLoading ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" aria-label="Loading categories">
-            {[0, 1, 2, 3].map((item) => <div key={item} className="skeleton aspect-[4/5]" />)}
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6" aria-label="Loading categories">
+            {[0, 1, 2].map((item) => <div key={item} className="skeleton aspect-[4/5]" />)}
           </div>
         ) : isError ? (
           <LoadError onRetry={() => refetch()} />
         ) : (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
             {categoryTiles.map((category, i) => (
               <Link
                 key={category.handle}
@@ -196,6 +172,30 @@ export default function Home() {
             ))}
           </div>
         )}
+      </section>
+
+      {/* Our story follows the category edit. */}
+      <section className="mx-auto mt-36 grid max-w-[1440px] items-center gap-12 px-5 md:grid-cols-12 md:px-10">
+        <div className="reveal md:col-span-5">
+          {plan.atelier ? (
+            <Link href={`/products/${plan.atelier.p.handle}`} className="group block" data-testid="link-atelier-photo">
+              <div className="shimmer photo-frame clip-diag aspect-[4/5] overflow-hidden"><div className="lift h-full"><Photo img={plan.atelier.img} /></div></div>
+              <p className="eyebrow mt-3 text-[9px] text-muted-foreground">{plan.atelier.p.name} · {plan.atelier.img.label}</p>
+            </Link>
+          ) : <div className="skeleton aspect-[4/5]" />}
+        </div>
+        <div className="reveal md:col-span-6 md:col-start-7">
+          <p className="eyebrow text-muted-foreground">The atelier</p>
+          <svg viewBox="0 0 72 72" className="my-5 h-12 w-12 text-[var(--champagne)] md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" focusable="false">
+            <path d="M36 5 56 36 36 67 16 36 36 5Z" />
+            <path d="M16 36h40M26 20l10 16 10-16M26 52l10-16 10 16" />
+            <circle cx="36" cy="36" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+          <p className="atelier-copy font-display mt-6">
+            We think fine taste should not require a fine-jewellery budget. So we edit hard, keep the line small, and design every piece to be worn <em className="not-italic">more than once.</em>
+          </p>
+          <Link href="/pages/about" className="link-underline eyebrow mt-10 inline-block pb-1" data-testid="link-about">Read our story</Link>
+        </div>
       </section>
 
       <ReviewsSection

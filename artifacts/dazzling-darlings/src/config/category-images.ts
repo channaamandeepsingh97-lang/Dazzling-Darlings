@@ -16,12 +16,6 @@ export const categoryImageChoices: CategoryImageChoice[] = [
     alt: 'Close-up of the folded studs from the Dazzling Darlings catalogue',
   },
   {
-    label: 'Bracelets',
-    handle: 'bracelets',
-    imageId: 'owner-wa0063',
-    alt: 'Owner-supplied photograph of a beaded bracelet worn on the wrist',
-  },
-  {
     label: 'Necklaces',
     handle: 'necklaces',
     placeholder: '/category-necklaces.svg',
