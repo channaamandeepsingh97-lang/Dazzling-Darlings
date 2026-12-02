@@ -111,10 +111,10 @@ const PAGES: Record<string, Page> = {
     desc: 'How to choose jewellery as a gift from Dazzling Darlings.',
     body: (
       <>
-        <p>When you are unsure of size, choose earrings or a necklace. Studs suit almost every wardrobe; a fine pendant can be worn daily. A stack of three makes a considered set, and the Stack Studio lets you compose one before deciding.</p>
+        <p>When you are unsure of size, choose earrings or a necklace. Studs suit almost every wardrobe; a fine pendant can be worn daily. Pair pieces by letting one finish lead and another add a quieter detail.</p>
         <p>Gift wrapping and personal notes are being planned. We will describe them here once confirmed.</p>
         <div className="not-prose flex flex-wrap gap-3">
-          <Link href="/stack-studio" className="btn-ink" data-testid="link-gifting-stack">Compose a gift stack</Link>
+          <Link href="/collections/all" className="btn-ink" data-testid="link-gifting-shop">Browse the edit</Link>
           <Link href="/journal/a-gift-that-fits" className="btn-line" data-testid="link-gifting-journal">Read the gifting note</Link>
         </div>
       </>

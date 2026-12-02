@@ -603,7 +603,7 @@ main .link-underline:hover { color: var(--ink); }
 @media (max-width: 767px) {
   header > div { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; padding-inline: 16px; }
   header [data-testid="link-home"] { min-width: 0; justify-self: start; }
-  header [data-testid="link-home"] > .font-display { font-size: clamp(16px, 4.6vw, 21px); letter-spacing: -.035em; white-space: nowrap; }
+  header [data-testid="link-home"] > .brand-wordmark { font-size: clamp(15px, 4.3vw, 18px); letter-spacing: .025em; white-space: nowrap; }
   header > div > div:last-child { gap: 12px; }
 }
 
@@ -780,6 +780,16 @@ main .link-underline:hover { color: var(--maroon); }
 .home-reviews-section .review-card,
 .home-reviews-section .review-form-panel { color: #332522; }
 .home-reviews-section .review-carousel .eyebrow { color: #6B1A33; }
+.home-reviews-section .review-cta[data-testid="button-write-review"] {
+  border-color: #FBF8F2;
+  background: #FBF8F2;
+  color: #6B1A33;
+}
+.home-reviews-section .review-cta[data-testid="button-write-review"]:hover:not(:disabled) {
+  border-color: #FBF8F2;
+  background: transparent;
+  color: #FBF8F2;
+}
 .review-card, .review-form-panel, .admin-review-card {
   background: #FBF8F2;
   border: 1px solid rgba(107, 26, 51, .18);
@@ -830,6 +840,15 @@ main .link-underline:hover { color: var(--maroon); }
 }
 .review-cta:hover:not(:disabled) { background: transparent; color: #6B1A33; }
 .review-cta:disabled { cursor: not-allowed; opacity: .5; }
+.brand-wordmark {
+  font-family: 'Bodoni Moda', var(--app-font-serif);
+  font-weight: 600;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .brand-wordmark { letter-spacing: .055em; }
+}
 .reviews-admin, .auth-brand-screen {
   min-height: 100dvh;
   background: #F7F1E8;

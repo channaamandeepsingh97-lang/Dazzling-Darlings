@@ -78,6 +78,18 @@ export function JewelArt({ kind, finish, tone = 'light', variant = 0, className,
             <circle cx="200" cy="334" r="12" fill={metal} />
           </g>
         );
+      case 'handchain':
+        return (
+          <g>
+            <path d="M124 470 C105 421 103 374 108 326 L119 181 C121 154 159 153 161 183 L164 279 L174 127 C176 97 215 99 216 130 L217 273 L233 145 C237 116 274 122 273 153 L265 286 L286 189 C292 162 328 174 321 204 L302 337 C296 385 274 431 251 470" fill="none" stroke="rgba(95,72,59,.35)" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M111 367 C151 381 255 382 300 366" fill="none" stroke={metal} strokeWidth="9" />
+            <path d="M111 367 C151 381 255 382 300 366" fill="none" stroke={`url(#${gs})`} strokeWidth="2" opacity=".75" />
+            <path d="M204 378 C204 342 199 323 190 302 C184 287 179 270 181 248" fill="none" stroke={metal} strokeWidth="4" />
+            <circle cx="181" cy="241" r="15" fill="none" stroke={metal} strokeWidth="5" />
+            <circle cx="181" cy="241" r="7" fill="none" stroke={metal} strokeWidth="2" />
+            <circle cx="204" cy="378" r="6" fill={metal} />
+          </g>
+        );
       case 'studs':
         return (
           <g>

@@ -108,7 +108,6 @@ export function HeroStudy() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/collections/all" className="btn-red" data-testid="link-hero-shop">Shop the edit <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} /></Link>
-              <Link href="/stack-studio" className="btn-line" data-testid="link-hero-stack">Build a stack</Link>
             </div>
           </div>
 

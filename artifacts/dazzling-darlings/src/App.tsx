@@ -12,7 +12,6 @@ import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
 import CollectionPage from '@/pages/collection';
 import ProductPage from '@/pages/product';
-import StackStudio from '@/pages/stack-studio';
 import { JournalArticle, JournalIndex } from '@/pages/journal';
 import InfoPage from '@/pages/info';
 import AdminReviewsPage from '@/pages/admin-reviews';
@@ -114,7 +113,6 @@ function StorefrontRouter() {
             <Route path="/collections"><Redirect to="/collections/all" /></Route>
             <Route path="/collections/:handle" component={CollectionPage} />
             <Route path="/products/:handle" component={ProductPage} />
-            <Route path="/stack-studio" component={StackStudio} />
             <Route path="/journal" component={JournalIndex} />
             <Route path="/journal/:slug" component={JournalArticle} />
             <Route path="/pages/:slug" component={InfoPage} />

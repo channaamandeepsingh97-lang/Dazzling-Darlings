@@ -28,6 +28,17 @@ export function StallSection() {
             </article>
           ))}
         </div>
+        <figure className="mx-auto mt-16 max-w-[920px]">
+          <img
+            src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/stall-events/dazzling-darlings-at-the-stall.webp`}
+            alt="Dazzling Darlings stall display with its logo cloth and handwritten notes"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[5/4] w-full object-cover"
+            data-testid="img-dazzling-darlings-stall"
+          />
+          <figcaption className="eyebrow border-b border-[rgba(107,26,51,.18)] py-4 text-muted-foreground">Dazzling Darlings · At the stall</figcaption>
+        </figure>
       </div>
     </section>
   );

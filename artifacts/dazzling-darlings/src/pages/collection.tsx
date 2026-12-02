@@ -49,8 +49,9 @@ export default function CollectionPage() {
     const inCol = all.filter((p) => p.collections.includes(handle));
     return inCol.length ? inCol : all.filter((p) => singular(p.type) === singular(handle) || p.imageKind === singular(handle));
   }, [data, handle]);
-  const known = handle === 'all' || !!collection || base.length > 0;
-  const title = handle === 'all' ? 'Explore Our Collection' : collection?.title ?? handle.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+  const handchainsCollection = handle === 'handchains' || handle === 'handchain';
+  const known = handle === 'all' || handchainsCollection || !!collection || base.length > 0;
+  const title = handle === 'all' ? 'Explore Our Collection' : handchainsCollection ? 'Handchains' : collection?.title ?? handle.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
 
   const types = useMemo(() => Array.from(new Set(base.map((p) => p.type))).sort(), [base]);
   const ceiling = useMemo(() => Math.max(0, ...base.map((p) => p.price)), [base]);
@@ -173,8 +174,8 @@ export default function CollectionPage() {
 
       {isLoading ? <GridSkeleton /> : isError ? <LoadError onRetry={() => refetch()} /> : items.length === 0 ? (
         <div className="border hairline py-24 text-center" data-testid="status-empty">
-          <p className="font-display text-4xl">Nothing quite matches.</p>
-          <p className="mt-3 text-sm text-muted-foreground">Loosen a filter, or start again.</p>
+          <p className="font-display text-4xl">{handchainsCollection ? 'The handchain edit is being arranged.' : 'Nothing quite matches.'}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{handchainsCollection ? 'Please check back when new pieces arrive.' : 'Loosen a filter, or start again.'}</p>
           <button onClick={reset} className="btn-line mt-8" data-testid="button-empty-reset">Clear filters</button>
         </div>
       ) : (

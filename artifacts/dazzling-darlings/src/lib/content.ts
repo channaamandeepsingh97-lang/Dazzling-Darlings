@@ -11,7 +11,7 @@ export const articles: Article[] = [
     body: [
       'Two pieces can look like a coincidence. Three begin to look like a decision. It is the oldest trick in composition, borrowed from painters and florists, and it works just as well at the earlobe or the wrist.',
       'Start with an anchor: the piece you would wear alone. Add a second that repeats one quality of the first, a shape, a finish, a scale, and a third that quietly disagrees. A sculptural hoop, a fine stud, and a single pearl drop. A chain, a pendant, and something with texture.',
-      'Mixing gold and silver tones is not a mistake when it is done on purpose. Let one finish lead and the other punctuate. The Stack Studio exists precisely for this kind of trial, so you can see a trio together before committing to any of it.',
+      'Mixing gold and silver tones is not a mistake when it is done on purpose. Let one finish lead and the other punctuate: a sculptural hoop, a fine stud, and a single pearl drop.',
     ],
   },
   {

@@ -1,19 +1,20 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Heart, Menu, Minus, Plus, Search, ShoppingBag, User, X } from 'lucide-react';
+import { ChevronDown, Heart, Menu, Minus, Plus, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useSubscribeNewsletter } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
 import { HandleMedia } from '@/components/product-media';
 import { inr, stackSaving, useStore } from '@/lib/store';
 import { brandClaims } from '@/config/brand-claims';
 
-const NAV = [
-  { href: '/collections/all', label: 'Shop all' },
-  { href: '/collections/earrings', label: 'Earrings' },
-  { href: '/collections/bracelets', label: 'Bracelets' },
-  { href: '/stack-studio', label: 'Stack Studio' },
-  { href: '/journal', label: 'Journal' },
+const SHOP_CATEGORIES = [
+  { href: '/collections/earrings', label: 'Earrings', kind: 'studs', note: 'The finishing touch' },
+  { href: '/collections/necklaces', label: 'Necklaces', kind: 'necklace', note: 'Close to the heart' },
+  { href: '/collections/bracelets', label: 'Bracelets', kind: 'bracelet', note: 'Made to move' },
+  { href: '/collections/rings', label: 'Rings', kind: 'ring', note: 'A little detail' },
+  { href: '/collections/handchains', label: 'Handchains', kind: 'handchain', note: 'From wrist to hand' },
 ];
+const SECONDARY_NAV = [{ href: '/journal', label: 'Journal' }];
 
 export function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
@@ -50,7 +51,52 @@ function Header({ location, onMenu, onSearch }: { location: string; onMenu: () =
           <button className="md:hidden" onClick={onMenu} aria-label="Open menu" data-testid="button-menu">
             <Menu className="h-5 w-5" strokeWidth={1.2} />
           </button>
-          {NAV.map((n) => (
+          <div className="group relative hidden lg:block">
+            <Link
+              href="/collections/all"
+              aria-haspopup="true"
+              aria-controls="shop-all-mega-menu"
+              className="link-underline eyebrow inline-flex items-center gap-1 pb-1 text-[10px]"
+              data-testid="link-nav-shop-all"
+            >
+              Shop all <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+            </Link>
+            <div
+              id="shop-all-mega-menu"
+              className="invisible pointer-events-none absolute left-0 top-full z-50 w-[min(92vw,960px)] border border-[rgba(107,26,51,.18)] bg-[#FBF8F2] p-5 opacity-0 shadow-[0_18px_48px_rgba(35,19,18,.14)] transition duration-200 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100 md:p-7"
+            >
+              <div className="mb-5 flex items-end justify-between gap-5 border-b border-[rgba(107,26,51,.16)] pb-4">
+                <div>
+                  <p className="eyebrow text-[9px] text-[#6B1A33]">Find your detail</p>
+                  <p className="mt-2 font-serif text-2xl text-[#332522]">The jewellery edit</p>
+                </div>
+                <Link href="/collections/all" className="link-underline eyebrow pb-1 text-[9px] text-[#6B1A33]" data-testid="link-mega-all-pieces">View all pieces</Link>
+              </div>
+              <nav className="grid grid-cols-5 gap-3" aria-label="Shop categories">
+                {SHOP_CATEGORIES.map((category, index) => (
+                  <Link
+                    key={category.href}
+                    href={category.href}
+                    className="group/category block min-w-0"
+                    data-testid={`link-mega-category-${category.label.toLowerCase()}`}
+                  >
+                    <div className="aspect-[4/3] overflow-hidden bg-[#F1F1EF] transition-colors group-hover/category:bg-[#eee5db]">
+                      <JewelArt
+                        kind={category.kind}
+                        finish="Gold tone"
+                        label={`${category.label} jewellery illustration`}
+                        className="h-full w-full transition-transform duration-500 group-hover/category:scale-105"
+                      />
+                    </div>
+                    <span className="mt-3 block font-serif text-lg leading-tight text-[#6B1A33]">{category.label}</span>
+                    <span className="mt-1 block text-[9px] uppercase tracking-[.13em] text-[#756963]">{category.note}</span>
+                    <span className="sr-only">, category {index + 1} of {SHOP_CATEGORIES.length}</span>
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </div>
+          {SECONDARY_NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={location === n.href ? 'page' : undefined} className="link-underline eyebrow hidden pb-1 text-[10px] lg:inline" data-testid={`link-nav-${n.label.toLowerCase().replace(/ /g, '-')}`}>
               {n.label}
             </Link>
@@ -58,7 +104,7 @@ function Header({ location, onMenu, onSearch }: { location: string; onMenu: () =
           <Link href="/collections/all" className="eyebrow hidden text-[10px] md:inline lg:hidden" data-testid="link-nav-shop">Shop</Link>
         </nav>
         <Link href="/" className="text-center leading-none" data-testid="link-home">
-          <span className="font-serif block text-[1.7rem] font-bold tracking-[.01em] md:text-[2.15rem]">Dazzling Darlings</span>
+          <span className="brand-wordmark block text-[1.2rem] md:text-[1.6rem]">Dazzling Darlings</span>
           <span className="eyebrow mt-1 hidden text-[8px] text-muted-foreground md:block">Jewellery atelier · India</span>
         </Link>
         <div className="flex items-center justify-end gap-4 md:gap-6">
@@ -107,12 +153,22 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         <button onClick={onClose} aria-label="Close menu" data-testid="button-close-menu"><X className="h-5 w-5" strokeWidth={1.2} /></button>
       </div>
       <nav className="flex-1 overflow-y-auto px-5 py-8">
+        <details className="group/mobile-shop border-b hairline">
+          <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-display text-3xl" data-testid="button-mobile-shop-categories">
+            Shop all
+            <ChevronDown className="h-5 w-5 transition-transform group-open/mobile-shop:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="pb-4 pl-3">
+            <Link href="/collections/all" className="block border-t hairline py-3 text-sm text-muted-foreground" data-testid="link-mobile-all-pieces">All pieces</Link>
+            {SHOP_CATEGORIES.map((category) => (
+              <Link key={category.href} href={category.href} className="flex items-center justify-between border-t hairline py-3 font-serif text-xl" data-testid={`link-mobile-category-${category.label.toLowerCase()}`}>
+                {category.label}<span className="text-xs text-muted-foreground" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+        </details>
         {[
-          ...NAV,
-          { href: '/collections/necklaces', label: 'Necklaces' },
-          { href: '/collections/rings', label: 'Rings' },
-          { href: '/collections/bestsellers', label: 'Best Sellers' },
-          { href: '/collections/new-in', label: 'New Arrivals' },
+          ...SECONDARY_NAV,
           { href: '/wishlist', label: 'Wishlist' },
           { href: '/account', label: 'Account' },
         ].map((n, i) => (
@@ -274,7 +330,7 @@ export function Newsletter({ dark = false }: { dark?: boolean }) {
 
 function Footer() {
   const cols = [
-    { t: 'Shop', l: [['/collections/all', 'All pieces'], ['/collections/earrings', 'Earrings'], ['/collections/necklaces', 'Necklaces'], ['/collections/bracelets', 'Bracelets & bangles'], ['/collections/rings', 'Rings'], ['/collections/bestsellers', 'Best sellers'], ['/collections/new-in', 'New arrivals'], ['/stack-studio', 'Stack Studio'], ['/pages/gifting', 'Gifting']] },
+    { t: 'Shop', l: [['/collections/all', 'All pieces'], ['/collections/earrings', 'Earrings'], ['/collections/necklaces', 'Necklaces'], ['/collections/bracelets', 'Bracelets'], ['/collections/rings', 'Rings'], ['/collections/handchains', 'Handchains'], ['/pages/gifting', 'Gifting']] },
     { t: 'Atelier', l: [['/pages/about', 'About'], ['/journal', 'Journal'], ['/pages/proof', 'Proof'], ['/pages/care', 'Care']] },
     { t: 'Help', l: [['/pages/faq', 'FAQ'], ['/pages/shipping', 'Shipping'], ['/pages/contact', 'Contact'], ['/pages/privacy', 'Privacy'], ['/pages/terms', 'Terms']] },
   ];

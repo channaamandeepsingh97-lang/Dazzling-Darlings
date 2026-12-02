@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
-import { useGetApprovedReviews, useGetCatalogue, type ApprovedReview, type Product, type ProductImage } from '@workspace/api-client-react';
+import { useGetApprovedReviews, useGetCatalogue, type ApprovedReview } from '@workspace/api-client-react';
 import { HeroStudy } from '@/components/hero-study';
 import { ProductCarousel } from '@/components/product-carousel';
 import { Photo } from '@/components/product-media';
@@ -13,8 +13,6 @@ import { Newsletter } from '@/components/shell';
 import { useReveal, useSeo } from '@/lib/site';
 import { hasPhotos, imagesOf } from '@/lib/media';
 import { categoryImageChoices } from '@/config/category-images';
-
-type Pick = { img: ProductImage; p: Product };
 
 export default function Home() {
   const { data, isLoading, isError, refetch } = useGetCatalogue();
@@ -31,22 +29,10 @@ export default function Home() {
       : product ? imagesOf(product)[0] : undefined;
     return { ...choice, image, product };
   }), [data]);
-  // Use owner-supplied catalogue images for every editorial image on the homepage.
-  const plan = useMemo(() => {
-    const photo = products.filter((p) => hasPhotos(p));
-    const featured = [...photo, ...products.filter((p) => !hasPhotos(p))].slice(0, 8);
-    const used = new Set(featured.filter(hasPhotos).map((p) => imagesOf(p)[0].id));
-    const spare: Pick[] = [];
-    photo.forEach((p) => imagesOf(p).forEach((img) => {
-      if (used.has(img.id) || img.id === 'owner-wa0063') return;
-      spare.push({ img, p });
-    }));
-    return {
-      featured,
-      atelier: spare[0],
-    };
+  const featured = useMemo(() => {
+    const photographed = products.filter((product) => hasPhotos(product));
+    return [...photographed, ...products.filter((product) => !hasPhotos(product))].slice(0, 8);
   }, [data]);
-  const { featured } = plan;
   const approvedReviews = reviewQuery.data ?? [];
   const reviewStructuredData: (Record<string, unknown>)[] | undefined = approvedReviews.length > 0
     ? [
@@ -85,7 +71,7 @@ export default function Home() {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
-              {['Cuffs', 'Bangles', 'Statement earrings', 'Huggies', 'Bracelets', 'Studs', 'Silver tone', 'Gold tone', 'Stacks of three'].map((w) => (
+              {['“Dazzling Darlings”', '“A little dazzle, a lot of you”'].map((w) => (
                 <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-white">/</span></span>
               ))}
             </div>
@@ -160,12 +146,20 @@ export default function Home() {
       {/* Our story follows the category edit. */}
       <section className="mx-auto mt-36 grid max-w-[1440px] items-center gap-12 px-5 md:grid-cols-12 md:px-10">
         <div className="reveal md:col-span-5">
-          {plan.atelier ? (
-            <Link href={`/products/${plan.atelier.p.handle}`} className="group block" data-testid="link-atelier-photo">
-              <div className="shimmer photo-frame clip-diag aspect-[4/5] overflow-hidden"><div className="lift h-full"><Photo img={plan.atelier.img} /></div></div>
-              <p className="eyebrow mt-3 text-[9px] text-muted-foreground">{plan.atelier.p.name} · {plan.atelier.img.label}</p>
-            </Link>
-          ) : <div className="skeleton aspect-[4/5]" />}
+          <Link href="/pages/about" className="group block" data-testid="link-atelier-photo">
+            <div className="shimmer photo-frame clip-diag aspect-[4/5] overflow-hidden">
+              <img
+                src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/atelier-portrait.webp`}
+                alt="Portrait of a woman wearing a gold pendant"
+                width="915"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+                className="lift h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+              />
+            </div>
+            <p className="eyebrow mt-3 text-[9px] text-muted-foreground">Dazzling Darlings · The atelier</p>
+          </Link>
         </div>
         <div className="reveal md:col-span-6 md:col-start-7">
           <p className="eyebrow text-muted-foreground">The atelier</p>
