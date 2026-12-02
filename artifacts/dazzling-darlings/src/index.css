@@ -861,11 +861,6 @@ main .link-underline:hover { color: var(--maroon); }
   background: #F7F1E8;
   color: #332522;
 }
-.stall-photo-placeholder {
-  border: 1px dashed rgba(107, 26, 51, .28);
-  background: #EEE5DA;
-  color: #6B1A33;
-}
 @media (max-width: 767px) {
   .home-category-section { padding-block: 2.25rem; }
   .home-review-form { margin-top: 2rem; }

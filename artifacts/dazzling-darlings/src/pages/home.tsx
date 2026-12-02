@@ -115,23 +115,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="best-sellers-title">
-        <div className="reveal mb-10 flex items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow text-muted-foreground">Chosen for the edit</p>
-            <h2 id="best-sellers-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">Best Sellers</h2>
-          </div>
-          <Link href="/collections/bestsellers" className="link-underline eyebrow pb-1" data-testid="link-best-sellers-all">View all</Link>
-        </div>
-        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : curatedBestSellers.length === 0 ? (
-          <p className="border-t hairline py-8 text-sm text-muted-foreground">The atelier has not curated this edit yet.</p>
-        ) : (
-          <ProductCarousel label="Best sellers">
-            {curatedBestSellers.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
-          </ProductCarousel>
-        )}
-      </section>
-
       <section className="home-category-section mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="category-title">
         <div className="reveal mb-8 border-b border-[rgba(107,26,51,.2)] pb-6">
           <p className="eyebrow text-muted-foreground">Explore by style</p>
@@ -196,6 +179,23 @@ export default function Home() {
           </p>
           <Link href="/pages/about" className="link-underline eyebrow mt-10 inline-block pb-1" data-testid="link-about">Read our story</Link>
         </div>
+      </section>
+
+      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="best-sellers-title">
+        <div className="reveal mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow text-muted-foreground">Chosen for the edit</p>
+            <h2 id="best-sellers-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">Best Sellers</h2>
+          </div>
+          <Link href="/collections/bestsellers" className="link-underline eyebrow pb-1" data-testid="link-best-sellers-all">View all</Link>
+        </div>
+        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : curatedBestSellers.length === 0 ? (
+          <p className="border-t hairline py-8 text-sm text-muted-foreground">The atelier has not curated this edit yet.</p>
+        ) : (
+          <ProductCarousel label="Best sellers">
+            {curatedBestSellers.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
+          </ProductCarousel>
+        )}
       </section>
 
       <ReviewsSection
