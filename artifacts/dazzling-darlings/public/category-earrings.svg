@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustrated gold earrings">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d19f"/>
+      <stop offset=".5" stop-color="#9a744c"/>
+      <stop offset="1" stop-color="#d6bb89"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf2"/>
+      <stop offset="1" stop-color="#d9c8b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#e9ded0"/>
+  <path d="M0 470c140-42 300-36 600 12v118H0z" fill="#d4c1ae"/>
+  <circle cx="300" cy="286" r="206" fill="none" stroke="#fffaf4" stroke-opacity=".45" stroke-width="2"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="12">
+    <path d="M206 180v30m0 0c-36 0-62 28-62 66v60c0 42 29 72 62 72s62-30 62-72v-60c0-38-26-66-62-66Z"/>
+    <path d="M394 180v30m0 0c-36 0-62 28-62 66v60c0 42 29 72 62 72s62-30 62-72v-60c0-38-26-66-62-66Z"/>
+  </g>
+  <path d="m206 340-31 50 31 52 31-52zm188 0-31 50 31 52 31-52z" fill="url(#stone)" stroke="#a98454" stroke-width="5"/>
+  <path d="m206 340 31 50-31 52m188-52 31-50-31 102" fill="none" stroke="#b18c5f" stroke-width="3" opacity=".75"/>
+</svg>

@@ -889,9 +889,10 @@ main .link-underline:hover { color: var(--maroon); }
 .home-edit-section .eyebrow { letter-spacing: .24em; }
 .home-faq-section h2,
 .home-stall-section h2 {
-  color: #6B1A33;
+  color: #111111;
   font-family: var(--app-font-serif);
 }
+.home-edit-section h2 { color: #111111; }
 .home-faq-item summary::-webkit-details-marker { display: none; }
 .home-faq-chevron { transition: transform .2s ease; }
 .home-faq-item[open] .home-faq-chevron { transform: rotate(180deg); }

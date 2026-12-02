@@ -12,19 +12,25 @@ export const categoryImageChoices: CategoryImageChoice[] = [
   {
     label: 'Earrings',
     handle: 'earrings',
-    productHandle: 'the-folded-studs',
-    alt: 'Close-up of the folded studs from the Dazzling Darlings catalogue',
+    placeholder: '/category-earrings.svg',
+    alt: 'Gold illustrated earrings on a warm ivory background',
   },
   {
     label: 'Necklaces',
     handle: 'necklaces',
     placeholder: '/category-necklaces.svg',
-    alt: 'Illustrated necklace placeholder in a warm editorial palette',
+    alt: 'Illustrated necklace in a warm editorial palette',
   },
   {
     label: 'Rings',
     handle: 'rings',
     placeholder: '/category-rings.svg',
-    alt: 'Illustrated ring placeholder in a warm editorial palette',
+    alt: 'Illustrated ring in a warm editorial palette',
+  },
+  {
+    label: 'Bracelets',
+    handle: 'bracelets',
+    placeholder: '/category-bracelets.svg',
+    alt: 'Illustrated gold bracelet in a warm editorial palette',
   },
 ];

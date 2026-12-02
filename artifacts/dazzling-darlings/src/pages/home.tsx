@@ -108,12 +108,12 @@ export default function Home() {
         </div>
         {isLoading ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6" aria-label="Loading categories">
-            {[0, 1, 2].map((item) => <div key={item} className="skeleton aspect-[4/5]" />)}
+            {[0, 1, 2, 3].map((item) => <div key={item} className="skeleton aspect-square" />)}
           </div>
         ) : isError ? (
           <LoadError onRetry={() => refetch()} />
         ) : (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {categoryTiles.map((category, i) => (
               <Link
                 key={category.handle}
@@ -123,7 +123,7 @@ export default function Home() {
                 data-testid={`link-category-${category.handle}`}
                 aria-label={`${category.label}: Shop now`}
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#e9ded0]">
+                <div className="relative aspect-square overflow-hidden bg-[#e9ded0]">
                   {category.image ? (
                     <Photo img={{ ...category.image, alt: category.alt }} className="category-image" />
                   ) : category.placeholder ? (
