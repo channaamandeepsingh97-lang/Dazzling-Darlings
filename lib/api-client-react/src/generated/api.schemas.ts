@@ -68,6 +68,97 @@ export interface Message {
   message: string;
 }
 
+export interface ReviewInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  name: string;
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  city: string;
+  /**
+     * @minimum 1
+     * @maximum 5
+     */
+  rating: number;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  productHandle: string;
+  /**
+     * @minLength 20
+     * @maxLength 1500
+     */
+  reviewText: string;
+  consent: true;
+}
+
+export type ReviewSubmissionStatus = typeof ReviewSubmissionStatus[keyof typeof ReviewSubmissionStatus];
+
+
+export const ReviewSubmissionStatus = {
+  pending: 'pending',
+} as const;
+
+export interface ReviewSubmission {
+  id: number;
+  status: ReviewSubmissionStatus;
+  message: string;
+}
+
+export interface ApprovedReview {
+  id: number;
+  productHandle: string;
+  productName: string;
+  name: string;
+  city: string;
+  /**
+     * @minimum 1
+     * @maximum 5
+     */
+  rating: number;
+  title: string;
+  reviewText: string;
+  verifiedBuyer: boolean;
+  createdAt: string;
+}
+
+export type AdminReviewStatus = typeof AdminReviewStatus[keyof typeof AdminReviewStatus];
+
+
+export const AdminReviewStatus = {
+  pending: 'pending',
+  approved: 'approved',
+  rejected: 'rejected',
+} as const;
+
+export type AdminReview = ApprovedReview & ({
+  status: AdminReviewStatus;
+  /** @nullable */
+  verifiedOrderReference: string | null;
+});
+
+export type ReviewModerationInputStatus = typeof ReviewModerationInputStatus[keyof typeof ReviewModerationInputStatus];
+
+
+export const ReviewModerationInputStatus = {
+  approved: 'approved',
+  rejected: 'rejected',
+} as const;
+
+export interface ReviewModerationInput {
+  status: ReviewModerationInputStatus;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  verifiedOrderReference?: string | null;
+}
+
 export interface HealthStatus {
   status: string;
 }

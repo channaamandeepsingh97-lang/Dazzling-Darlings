@@ -1,39 +1,34 @@
 import { useMemo } from 'react';
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
-import { useGetCatalogue, type Product, type ProductImage } from '@workspace/api-client-react';
+import { useGetApprovedReviews, useGetCatalogue, type ApprovedReview, type Product, type ProductImage } from '@workspace/api-client-react';
 import { HeroStudy } from '@/components/hero-study';
 import { ProductCarousel } from '@/components/product-carousel';
 import { Photo } from '@/components/product-media';
 import { GridSkeleton, LoadError, ProductCard } from '@/components/product-card';
+import { ReviewsSection } from '@/components/reviews';
 import { Newsletter } from '@/components/shell';
 import { useReveal, useSeo } from '@/lib/site';
 import { hasPhotos, imagesOf } from '@/lib/media';
+import { categoryImageChoices } from '@/config/category-images';
 
 type Pick = { img: ProductImage; p: Product };
 
 export default function Home() {
   const { data, isLoading, isError, refetch } = useGetCatalogue();
+  const reviewQuery = useGetApprovedReviews();
   const ref = useReveal<HTMLDivElement>([data]);
   const products = data?.products ?? [];
   const curatedBestSellers = products.filter((p) => p.collections.includes('bestsellers')).slice(0, 8);
-  const newArrivals = products.filter((p) => p.collections.includes('new-in')).slice(0, 8);
-  const categories = useMemo(() => {
-    const types = Array.from(new Set(products.map((p) => p.type))).sort((a, b) => a.localeCompare(b));
-    return types.flatMap((type) => {
-      const product = products.find((p) => p.type === type && hasPhotos(p));
-      if (!product) return [];
-      const slug = type.toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const handle = slug.endsWith('s') ? slug : `${slug}s`;
-      return [{
-        type,
-        label: type.toLowerCase().includes('bracelet') ? 'Bracelets & Bangles' : type,
-        handle,
-        image: imagesOf(product)[0],
-        count: products.filter((p) => p.type === type).length,
-      }];
-    });
-  }, [data]);
+  const categoryTiles = useMemo(() => categoryImageChoices.map((choice) => {
+    const product = choice.productHandle
+      ? products.find((item) => item.handle === choice.productHandle)
+      : products.find((item) => imagesOf(item).some((image) => image.id === choice.imageId));
+    const image = choice.imageId
+      ? products.flatMap((item) => imagesOf(item)).find((item) => item.id === choice.imageId)
+      : product ? imagesOf(product)[0] : undefined;
+    return { ...choice, image, product };
+  }), [data]);
   // Use owner-supplied catalogue images for every editorial image on the homepage.
   const plan = useMemo(() => {
     const photo = products.filter((p) => hasPhotos(p));
@@ -55,10 +50,33 @@ export default function Home() {
     };
   }, [data]);
   const { featured } = plan;
+  const approvedReviews = reviewQuery.data ?? [];
+  const reviewStructuredData: (Record<string, unknown>)[] | undefined = approvedReviews.length > 0
+    ? [
+        {
+          '@type': 'AggregateRating',
+          ratingValue: (approvedReviews.reduce((sum, review) => sum + review.rating, 0) / approvedReviews.length).toFixed(1),
+          reviewCount: approvedReviews.length,
+          itemReviewed: { '@type': 'Organization', name: 'Dazzling Darlings' },
+        },
+        ...approvedReviews.map((review: ApprovedReview) => ({
+          '@type': 'Review',
+          name: review.title,
+          reviewBody: review.reviewText,
+          datePublished: review.createdAt,
+          reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 },
+          author: { '@type': 'Person', name: review.name },
+          itemReviewed: { '@type': 'Product', name: review.productName },
+        })),
+      ]
+    : undefined;
   useSeo(
     'Artificial jewellery for women',
     'Explore imitation jewellery and fashion jewellery for women, including statement earrings, necklaces, bracelets and bangles from the Dazzling Darlings catalogue.',
-    { indexable: products.length > 0 && products.every((p) => !p.isSample) },
+    {
+      indexable: products.length > 0 && products.every((p) => !p.isSample),
+      structuredData: reviewStructuredData,
+    },
   );
 
   return (
@@ -79,21 +97,25 @@ export default function Home() {
       </div>
 
       {/* Featured */}
-      <section className="mx-auto max-w-[1440px] px-5 pt-28 md:px-10">
+      <section className="home-edit-section mx-auto max-w-[1440px] px-5 pt-28 md:px-10">
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-muted-foreground">Photographed by the atelier</p>
-            <h2 className="font-serif mt-4 text-6xl font-bold leading-[.92] text-[var(--maroon)] md:text-8xl">THE FIRST <em className="hl-wine">EDIT</em></h2>
+            <p className="eyebrow text-muted-foreground">Recently added to the edit</p>
+            <h2 className="font-serif mt-4 text-5xl font-bold leading-[.92] md:text-8xl">NEW ARRIVALS</h2>
           </div>
-          <Link href="/collections/all" className="link-underline eyebrow hidden pb-1 md:inline" data-testid="link-featured-all">View all</Link>
         </div>
         {isLoading ? <GridSkeleton /> : isError ? <LoadError onRetry={() => refetch()} /> : featured.length === 0 ? (
           <p className="font-display text-3xl text-muted-foreground">The edit is being arranged. Please return shortly.</p>
         ) : (
           <ProductCarousel>
-            {featured.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
+            {featured.map((p, i) => <ProductCard key={p.id} p={p} index={i} productBadge="NEW" />)}
           </ProductCarousel>
         )}
+        <div className="mt-8 flex justify-end">
+          <Link href="/collections/new-in?sort=newest" className="link-underline text-xs font-medium uppercase tracking-[.16em] text-[#6B1A33]" data-testid="link-featured-all">
+            View all new arrivals <ArrowRight className="ml-2 inline h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       {/* Atelier statement */}
@@ -137,52 +159,55 @@ export default function Home() {
         )}
       </section>
 
-      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="new-arrivals-title">
-        <div className="reveal mb-10 flex items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow text-muted-foreground">Recently added to the edit</p>
-            <h2 id="new-arrivals-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">New Arrivals</h2>
-          </div>
-          <Link href="/collections/new-in" className="link-underline eyebrow pb-1" data-testid="link-new-arrivals-all">View all</Link>
+      <section className="home-category-section mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="category-title">
+        <div className="reveal mb-8 border-b border-[rgba(107,26,51,.2)] pb-6">
+          <p className="eyebrow text-muted-foreground">Explore by style</p>
+          <h2 id="category-title" className="mt-3 text-5xl leading-none md:text-7xl">SHOP BY CATEGORY</h2>
         </div>
-        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : newArrivals.length === 0 ? (
-          <p className="border-t hairline py-8 text-sm text-muted-foreground">There are no pieces in the new-in edit yet.</p>
+        {isLoading ? (
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" aria-label="Loading categories">
+            {[0, 1, 2, 3].map((item) => <div key={item} className="skeleton aspect-[4/5]" />)}
+          </div>
+        ) : isError ? (
+          <LoadError onRetry={() => refetch()} />
         ) : (
-          <ProductCarousel label="New arrivals">
-            {newArrivals.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
-          </ProductCarousel>
-        )}
-      </section>
-
-      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="category-title">
-        <div className="reveal mb-10 flex items-end justify-between gap-6 border-b hairline pb-6">
-          <div>
-            <p className="eyebrow text-muted-foreground">Find your kind of detail</p>
-            <h2 id="category-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">Shop by Category</h2>
-          </div>
-          <Link href="/collections/all" className="link-underline eyebrow pb-1" data-testid="link-category-all">All pieces</Link>
-        </div>
-        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {categories.map((category, i) => (
+            {categoryTiles.map((category, i) => (
               <Link
-                key={category.type}
+                key={category.handle}
                 href={`/collections/${category.handle}`}
-                className="category-card group reveal block"
+                className="category-tile group reveal relative block overflow-hidden"
                 style={{ transitionDelay: `${i * 70}ms` }}
                 data-testid={`link-category-${category.handle}`}
+                aria-label={`${category.label}: Shop now`}
               >
-                <div className="category-card-media shimmer relative aspect-[4/5] overflow-hidden">
-                  <div className="lift h-full"><Photo img={category.image} /></div>
-                  <span className="category-count eyebrow absolute bottom-3 left-3 px-2 py-1">{category.count} pieces</span>
-                  <span className="category-arrow absolute bottom-3 right-3 grid h-10 w-10 place-items-center"><ArrowRight className="h-4 w-4" /></span>
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#e9ded0]">
+                  {category.image ? (
+                    <Photo img={{ ...category.image, alt: category.alt }} className="category-image" />
+                  ) : category.placeholder ? (
+                    <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${category.placeholder}`} alt={category.alt} loading="lazy" decoding="async" className="category-image h-full w-full object-cover" />
+                  ) : (
+                    <div className="category-image grid h-full place-items-center bg-[#e9ded0] px-4 text-center font-serif text-2xl text-[#6B1A33]" role="img" aria-label={category.alt}>{category.label}</div>
+                  )}
+                  <div className="category-tile-overlay absolute inset-0" aria-hidden="true" />
+                  <div className="absolute bottom-0 left-0 right-0 p-4 text-[#fffaf4] md:p-6">
+                    <h3 className="category-name font-serif text-3xl leading-none md:text-4xl">{category.label}</h3>
+                    <span className="mt-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[.18em]">Shop now <ArrowRight className="h-3.5 w-3.5" /></span>
+                  </div>
                 </div>
-                <h3 className="product-title mt-4 text-2xl font-bold leading-tight md:text-3xl">{category.label}</h3>
               </Link>
             ))}
           </div>
         )}
       </section>
+
+      <ReviewsSection
+        reviews={reviewQuery.data}
+        products={products}
+        isLoading={reviewQuery.isLoading}
+        isError={reviewQuery.isError}
+        onRetry={() => { void reviewQuery.refetch(); }}
+      />
 
       {/* Stack studio teaser */}
       <section className="mx-auto mt-36 max-w-[1440px] px-5 md:px-10">

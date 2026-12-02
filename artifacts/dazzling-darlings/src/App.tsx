@@ -1,4 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
+import { ClerkProvider, SignIn, SignUp } from '@clerk/react';
+import { publishableKeyFromHost } from '@clerk/react/internal';
+import { shadcn } from '@clerk/themes';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -12,12 +15,95 @@ import ProductPage from '@/pages/product';
 import StackStudio from '@/pages/stack-studio';
 import { JournalArticle, JournalIndex } from '@/pages/journal';
 import InfoPage from '@/pages/info';
+import AdminReviewsPage from '@/pages/admin-reviews';
 import { AccountPage, CartPage, CheckoutPage, WishlistPage } from '@/pages/commerce';
 import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 5 * 60 * 1000, retry: 1 } } });
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const clerkPubKey = publishableKeyFromHost(window.location.hostname, import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
+const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
+const clerkAppearance = {
+  theme: shadcn,
+  cssLayerName: 'clerk',
+  options: {
+    logoPlacement: 'inside' as const,
+    logoLinkUrl: basePath || '/',
+    logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
+  },
+  variables: {
+    colorPrimary: '#6B1A33',
+    colorForeground: '#332522',
+    colorMutedForeground: '#6E625C',
+    colorDanger: '#9D2A3E',
+    colorBackground: '#FBF8F2',
+    colorInput: '#FFFCF7',
+    colorInputForeground: '#332522',
+    colorNeutral: '#332522',
+    fontFamily: "'Space Grotesk', system-ui, sans-serif",
+    borderRadius: '0px',
+  },
+  elements: {
+    rootBox: 'w-full flex justify-center',
+    cardBox: 'w-[440px] max-w-full overflow-hidden !bg-[#fbf8f2] border border-[#decfc1]',
+    card: '!shadow-none !border-0 !bg-transparent !rounded-none',
+    footer: '!shadow-none !border-0 !bg-transparent !rounded-none',
+    headerTitle: '!text-[#6b1a33] !font-serif',
+    headerSubtitle: '!text-[#5e514b]',
+    socialButtonsBlockButtonText: '!text-[#332522]',
+    formFieldLabel: '!text-[#332522]',
+    footerActionLink: '!text-[#6b1a33] hover:!text-[#421522]',
+    footerActionText: '!text-[#5e514b]',
+    dividerText: '!text-[#6e625c]',
+    identityPreviewEditButton: '!text-[#6b1a33]',
+    formFieldSuccessText: '!text-[#315b41]',
+    alertText: '!text-[#7f1e32]',
+    logoBox: 'mb-2',
+    logoImage: 'max-h-14',
+    socialButtonsBlockButton: '!border-[#d9cbbd] !bg-[#fffdf9] hover:!bg-[#f1e8dc]',
+    formButtonPrimary: '!bg-[#6b1a33] hover:!bg-[#421522] !text-[#fffaf4]',
+    formFieldInput: '!border-[#d9cbbd] !bg-[#fffdf9] !text-[#332522]',
+    footerAction: '!bg-transparent',
+    dividerLine: '!bg-[#d9cbbd]',
+    alert: '!border-[#9d2a3e]',
+    otpCodeFieldInput: '!border-[#d9cbbd] !bg-[#fffdf9] !text-[#332522]',
+    formFieldRow: 'mb-4',
+    main: 'bg-transparent',
+  },
+};
 
-function Router() {
+function AuthBrand({ children, kind }: { children: ReactNode; kind: 'signin' | 'signup' }) {
+  return (
+    <main className="auth-brand-screen flex min-h-[100dvh] flex-col items-center justify-center px-4 py-10">
+      <div className="mb-8 w-full max-w-[440px]">
+        <img src={`${basePath}/logo.svg`} alt="Dazzling Darlings" className="h-16 w-auto max-w-full" />
+        <p className="eyebrow mt-5 text-[#6B1A33]">{kind === 'signin' ? 'Welcome back to the atelier' : 'A considered edit, made personal'}</p>
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#5e514b]">
+          {kind === 'signin' ? 'Sign in to continue to your Dazzling Darlings account.' : 'Create an account to keep your favourite pieces close.'}
+        </p>
+      </div>
+      {children}
+    </main>
+  );
+}
+
+function SignInPage() {
+  return (
+    <AuthBrand kind="signin">
+      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
+    </AuthBrand>
+  );
+}
+
+function SignUpPage() {
+  return (
+    <AuthBrand kind="signup">
+      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
+    </AuthBrand>
+  );
+}
+
+function StorefrontRouter() {
   return (
     <>
       <CanonicalPathRedirect />
@@ -44,6 +130,17 @@ function Router() {
   );
 }
 
+function Router() {
+  return (
+    <Switch>
+      <Route path="/sign-in/*?" component={SignInPage} />
+      <Route path="/sign-up/*?" component={SignUpPage} />
+      <Route path="/admin/reviews" component={AdminReviewsPage} />
+      <Route component={StorefrontRouter} />
+    </Switch>
+  );
+}
+
 function CanonicalPathRedirect() {
   const [location, navigate] = useLocation();
   useEffect(() => {
@@ -66,9 +163,11 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <StoreProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-            <Router />
-          </WouterRouter>
+          <ClerkProvider publishableKey={clerkPubKey} proxyUrl={clerkProxyUrl} appearance={clerkAppearance}>
+            <WouterRouter base={basePath}>
+              <Router />
+            </WouterRouter>
+          </ClerkProvider>
         </StoreProvider>
         <Toaster />
       </TooltipProvider>

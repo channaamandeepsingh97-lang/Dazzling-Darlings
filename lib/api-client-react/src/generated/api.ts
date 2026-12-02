@@ -25,11 +25,16 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AdminReview,
+  ApprovedReview,
   Catalogue,
   ContactInput,
   HealthStatus,
   Message,
-  NewsletterInput
+  NewsletterInput,
+  ReviewInput,
+  ReviewModerationInput,
+  ReviewSubmission
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -435,6 +440,387 @@ export const useSendContact = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getSendContactMutationOptions(options), queryClient);
+    }
+
+export const getGetApprovedReviewsUrl = () => {
+
+
+
+
+  return `/api/reviews`
+}
+
+/**
+ * @summary List approved customer reviews
+ */
+export const getApprovedReviews = async ( options?: Parameters<typeof customFetch>[1]): Promise<ApprovedReview[]> => {
+
+  return customFetch<ApprovedReview[]>(getGetApprovedReviewsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetApprovedReviewsQueryKey = () => {
+    return [
+    `/api/reviews`
+    ] as const;
+    }
+
+
+export const getGetApprovedReviewsQueryOptions = <TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApprovedReviewsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApprovedReviews>>> = ({ signal }) => getApprovedReviews({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApprovedReviewsQueryResult = NonNullable<Awaited<ReturnType<typeof getApprovedReviews>>>
+export type GetApprovedReviewsQueryError = ErrorType<unknown>
+
+
+export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApprovedReviews>>,
+          TError,
+          Awaited<ReturnType<typeof getApprovedReviews>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApprovedReviews>>,
+          TError,
+          Awaited<ReturnType<typeof getApprovedReviews>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List approved customer reviews
+ */
+
+export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApprovedReviewsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSubmitReviewUrl = () => {
+
+
+
+
+  return `/api/reviews`
+}
+
+/**
+ * @summary Submit a review for moderation
+ */
+export const submitReview = async (reviewInput: ReviewInput, options?: Parameters<typeof customFetch>[1]): Promise<ReviewSubmission> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<ReviewSubmission>(getSubmitReviewUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(reviewInput)
+  }
+);}
+
+
+
+
+
+export const getSubmitReviewMutationKey = () => ['submitReview'] as const;
+
+export const getSubmitReviewMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitReview>>, TError,SubmitReviewMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitReview>>, TError,SubmitReviewMutationVariables, TContext> => {
+
+const mutationKey = getSubmitReviewMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitReview>>, SubmitReviewMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitReview(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitReviewMutationResult = NonNullable<Awaited<ReturnType<typeof submitReview>>>
+    export type SubmitReviewMutationBody = BodyType<ReviewInput>
+    export type SubmitReviewMutationError = ErrorType<void>
+    export type SubmitReviewMutationVariables = {data: BodyType<ReviewInput>}
+
+    /**
+ * @summary Submit a review for moderation
+ */
+export const useSubmitReview = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitReview>>, TError,SubmitReviewMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitReview>>,
+        TError,
+        SubmitReviewMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitReviewMutationOptions(options), queryClient);
+    }
+
+export const getGetPendingReviewsUrl = () => {
+
+
+
+
+  return `/api/reviews/admin/pending`
+}
+
+/**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
+ * @summary List pending reviews for the signed-in owner
+ */
+export const getPendingReviews = async ( options?: Parameters<typeof customFetch>[1]): Promise<AdminReview[]> => {
+
+  return customFetch<AdminReview[]>(getGetPendingReviewsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPendingReviewsQueryKey = () => {
+    return [
+    `/api/reviews/admin/pending`
+    ] as const;
+    }
+
+
+export const getGetPendingReviewsQueryOptions = <TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPendingReviewsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPendingReviews>>> = ({ signal }) => getPendingReviews({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPendingReviewsQueryResult = NonNullable<Awaited<ReturnType<typeof getPendingReviews>>>
+export type GetPendingReviewsQueryError = ErrorType<void>
+
+
+export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPendingReviews>>,
+          TError,
+          Awaited<ReturnType<typeof getPendingReviews>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPendingReviews>>,
+          TError,
+          Awaited<ReturnType<typeof getPendingReviews>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List pending reviews for the signed-in owner
+ */
+
+export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPendingReviewsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getModerateReviewUrl = (id: number,) => {
+
+
+
+
+  return `/api/reviews/admin/${id}`
+}
+
+/**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist. A verified-buyer badge is shown only when a real order reference is supplied by the owner.
+ * @summary Approve or reject a pending review
+ */
+export const moderateReview = async (id: number,
+    reviewModerationInput: ReviewModerationInput, options?: Parameters<typeof customFetch>[1]): Promise<AdminReview> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<AdminReview>(getModerateReviewUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(reviewModerationInput)
+  }
+);}
+
+
+
+
+
+export const getModerateReviewMutationKey = () => ['moderateReview'] as const;
+
+export const getModerateReviewMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof moderateReview>>, TError,ModerateReviewMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof moderateReview>>, TError,ModerateReviewMutationVariables, TContext> => {
+
+const mutationKey = getModerateReviewMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof moderateReview>>, ModerateReviewMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  moderateReview(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ModerateReviewMutationResult = NonNullable<Awaited<ReturnType<typeof moderateReview>>>
+    export type ModerateReviewMutationBody = BodyType<ReviewModerationInput>
+    export type ModerateReviewMutationError = ErrorType<void>
+    export type ModerateReviewMutationVariables = {id: number;data: BodyType<ReviewModerationInput>}
+
+    /**
+ * @summary Approve or reject a pending review
+ */
+export const useModerateReview = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof moderateReview>>, TError,ModerateReviewMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof moderateReview>>,
+        TError,
+        ModerateReviewMutationVariables,
+        TContext
+      > => {
+      return useMutation(getModerateReviewMutationOptions(options), queryClient);
     }
 
 export const getHealthCheckUrl = () => {

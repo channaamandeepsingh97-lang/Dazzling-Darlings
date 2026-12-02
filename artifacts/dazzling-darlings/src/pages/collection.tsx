@@ -18,20 +18,22 @@ export default function CollectionPage() {
   const [, navigate] = useLocation();
   const search = useSearch();
   const initialQ = new URLSearchParams(search).get('q') ?? '';
+  const initialSort = new URLSearchParams(search).get('sort') ?? 'featured';
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const [q, setQ] = useState(initialQ);
   const [lastSearch, setLastSearch] = useState(search);
-  if (search !== lastSearch) {
-    setLastSearch(search);
-    setQ(initialQ);
-  }
   const [type, setType] = useState('all');
   const [finish, setFinish] = useState('all');
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [sort, setSort] = useState('featured');
+  const [sort, setSort] = useState(initialSort);
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
+  if (search !== lastSearch) {
+    setLastSearch(search);
+    setQ(initialQ);
+    setSort(initialSort);
+  }
 
   const collection = data?.collections.find((c) => c.handle === handle);
   const matchingCategory = data?.products.find((p) => singular(p.type) === singular(handle));
@@ -68,8 +70,12 @@ export default function CollectionPage() {
     if (sort === 'price-asc') r.sort((a, b) => a.price - b.price);
     if (sort === 'price-desc') r.sort((a, b) => b.price - a.price);
     if (sort === 'name') r.sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'newest') {
+      const order = data?.products ?? [];
+      r.sort((a, b) => order.indexOf(b) - order.indexOf(a));
+    }
     return r;
-  }, [base, q, type, finish, minPrice, cap, sort]);
+  }, [base, q, type, finish, minPrice, cap, sort, data]);
   const ref = useReveal<HTMLDivElement>([items]);
   useEffect(() => { setPage(1); setShowAll(false); }, [q, type, finish, minPrice, maxPrice, sort, handle]);
   const pageCount = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
@@ -153,6 +159,7 @@ export default function CollectionPage() {
         </label>
         <select value={sort} onChange={(e) => setSort(e.target.value)} className="field" aria-label="Sort" data-testid="select-sort">
           <option value="featured">Featured</option>
+          <option value="newest">Newest</option>
           <option value="price-asc">Price, low to high</option>
           <option value="price-desc">Price, high to low</option>
           <option value="name">Name, A to Z</option>

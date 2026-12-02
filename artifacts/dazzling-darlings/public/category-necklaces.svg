@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Illustrated necklace">
+  <rect width="600" height="750" fill="#e9ded0"/>
+  <path d="M0 570c118-32 234-25 356 5s184 26 244 7v168H0z" fill="#d4c1ae"/>
+  <path d="M120 120c22 203 95 352 180 416 86-64 158-213 180-416" fill="none" stroke="#8b624b" stroke-width="8"/>
+  <path d="M300 486v80" stroke="#8b624b" stroke-width="8"/>
+  <path d="m300 553 35 37-35 50-35-50z" fill="#6b1a33"/>
+  <circle cx="300" cy="590" r="10" fill="#c5a279"/>
+  <text x="300" y="690" text-anchor="middle" fill="#6b1a33" font-family="Georgia,serif" font-size="22" letter-spacing="5">NECKLACES</text>
+</svg>

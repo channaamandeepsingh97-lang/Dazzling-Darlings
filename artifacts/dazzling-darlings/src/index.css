@@ -1,5 +1,7 @@
+@layer theme, base, clerk, components, utilities;
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
+@import '@clerk/themes/shadcn.css';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
 
@@ -712,4 +714,122 @@ main .link-underline:hover { color: var(--maroon); }
   .category-card:hover .category-arrow,
   .category-card:focus-visible .category-arrow,
   .pcard-quick:hover { transform: none; }
+}
+
+/* Warm editorial surfaces for the three requested storefront edits and auth/admin. */
+.home-edit-section,
+.home-category-section,
+.home-reviews-section {
+  --edit-wine: #6B1A33;
+  --edit-cream: #F7F1E8;
+  color: #332522;
+}
+.home-edit-section h2,
+.home-category-section h2,
+.home-reviews-section h2,
+.home-review-form h3 {
+  color: var(--edit-wine);
+  font-family: var(--app-font-serif);
+}
+.pcard-new-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #6B1A33;
+  background: #FBF8F2;
+  color: #6B1A33;
+  padding: .35rem .6rem;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.home-category-section { background: var(--edit-cream); padding-block: 3rem; }
+.category-tile .category-image { transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+.category-tile:hover .category-image,
+.category-tile:focus-visible .category-image { transform: scale(1.035); }
+.category-tile .category-name::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1px;
+  margin-top: .35rem;
+  background: #6B1A33;
+  transition: width .35s ease;
+}
+.category-tile:hover .category-name::after,
+.category-tile:focus-visible .category-name::after { width: 100%; }
+.category-tile:focus-visible { outline: 2px solid #6B1A33; outline-offset: 4px; }
+.category-tile-overlay { background: linear-gradient(0deg, rgb(28 12 18 / .78), transparent 65%); }
+.home-reviews-section { padding-block: 4rem; }
+.review-card, .review-form-panel, .admin-review-card {
+  background: #FBF8F2;
+  border: 1px solid rgba(107, 26, 51, .18);
+}
+.review-stars { color: #8B5D2A; letter-spacing: .12em; }
+.review-carousel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: .75rem;
+  -webkit-overflow-scrolling: touch;
+}
+.review-carousel-card {
+  flex: 0 0 min(86vw, 360px);
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .review-carousel-card { flex-basis: calc((100% - 2rem) / 3); }
+}
+.review-field {
+  width: 100%;
+  min-height: 2.8rem;
+  border: 1px solid rgba(107, 26, 51, .27);
+  background: #fffdf9;
+  padding: .7rem .8rem;
+  color: #332522;
+}
+.review-field:focus { outline: 2px solid #6B1A33; outline-offset: 2px; }
+.review-star-button { color: #8B5D2A; }
+.review-star-button:focus-visible { outline: 2px solid #6B1A33; outline-offset: 2px; }
+.review-cta {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border: 1px solid #6B1A33;
+  background: #6B1A33;
+  color: #fffaf4;
+  padding: .75rem 1.35rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: background .2s, color .2s;
+}
+.review-cta:hover:not(:disabled) { background: transparent; color: #6B1A33; }
+.review-cta:disabled { cursor: not-allowed; opacity: .5; }
+.reviews-admin, .auth-brand-screen {
+  min-height: 100dvh;
+  background: #F7F1E8;
+  color: #332522;
+}
+.reviews-admin h1, .auth-brand-screen h1 {
+  color: #6B1A33;
+  font-family: var(--app-font-serif);
+}
+.auth-brand-screen {
+  background-image: radial-gradient(ellipse at 80% 10%, rgba(197, 162, 121, .18), transparent 42%);
+}
+.home-category-section .eyebrow,
+.home-reviews-section .eyebrow,
+.home-edit-section .eyebrow { letter-spacing: .24em; }
+@media (max-width: 767px) {
+  .home-category-section { padding-block: 2.25rem; }
+  .home-review-form { margin-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-tile .category-image,
+  .category-tile .category-name::after { transition: none; }
 }

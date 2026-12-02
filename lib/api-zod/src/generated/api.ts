@@ -97,6 +97,127 @@ export const SendContactResponse = zod.object({
 
 
 /**
+ * @summary List approved customer reviews
+ */
+export const getApprovedReviewsResponseRatingMax = 5;
+
+
+
+export const GetApprovedReviewsResponseItem = zod.object({
+  "id": zod.int(),
+  "productHandle": zod.string(),
+  "productName": zod.string(),
+  "name": zod.string(),
+  "city": zod.string(),
+  "rating": zod.int().min(1).max(getApprovedReviewsResponseRatingMax),
+  "title": zod.string(),
+  "reviewText": zod.string(),
+  "verifiedBuyer": zod.boolean(),
+  "createdAt": zod.coerce.date()
+})
+export const GetApprovedReviewsResponse = zod.array(GetApprovedReviewsResponseItem)
+
+
+/**
+ * @summary Submit a review for moderation
+ */
+export const submitReviewBodyNameMax = 60;
+
+export const submitReviewBodyCityMax = 80;
+
+export const submitReviewBodyRatingMax = 5;
+
+export const submitReviewBodyProductHandleMax = 120;
+
+export const submitReviewBodyReviewTextMin = 20;
+export const submitReviewBodyReviewTextMax = 1500;
+
+
+
+export const SubmitReviewBody = zod.object({
+  "name": zod.string().min(1).max(submitReviewBodyNameMax),
+  "city": zod.string().min(1).max(submitReviewBodyCityMax),
+  "rating": zod.int().min(1).max(submitReviewBodyRatingMax),
+  "productHandle": zod.string().min(1).max(submitReviewBodyProductHandleMax),
+  "reviewText": zod.string().min(submitReviewBodyReviewTextMin).max(submitReviewBodyReviewTextMax),
+  "consent": zod.literal(true)
+})
+
+export const SubmitReviewResponse = zod.object({
+  "id": zod.int(),
+  "status": zod.enum(['pending']),
+  "message": zod.string()
+})
+
+
+/**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
+ * @summary List pending reviews for the signed-in owner
+ */
+export const getPendingReviewsResponseOneRatingMax = 5;
+
+
+
+export const GetPendingReviewsResponseItem = zod.object({
+  "id": zod.int(),
+  "productHandle": zod.string(),
+  "productName": zod.string(),
+  "name": zod.string(),
+  "city": zod.string(),
+  "rating": zod.int().min(1).max(getPendingReviewsResponseOneRatingMax),
+  "title": zod.string(),
+  "reviewText": zod.string(),
+  "verifiedBuyer": zod.boolean(),
+  "createdAt": zod.coerce.date()
+}).and(zod.object({
+  "status": zod.enum(['pending', 'approved', 'rejected']),
+  "verifiedOrderReference": zod.string().nullable()
+}))
+export const GetPendingReviewsResponse = zod.array(GetPendingReviewsResponseItem)
+
+
+/**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist. A verified-buyer badge is shown only when a real order reference is supplied by the owner.
+ * @summary Approve or reject a pending review
+ */
+
+
+
+export const ModerateReviewParams = zod.object({
+  "id": zod.coerce.number().int().min(1)
+})
+
+export const moderateReviewBodyVerifiedOrderReferenceMax = 120;
+
+
+
+export const ModerateReviewBody = zod.object({
+  "status": zod.enum(['approved', 'rejected']),
+  "verifiedOrderReference": zod.string().max(moderateReviewBodyVerifiedOrderReferenceMax).nullish()
+})
+
+export const moderateReviewResponseOneRatingMax = 5;
+
+
+
+export const ModerateReviewResponse = zod.object({
+  "id": zod.int(),
+  "productHandle": zod.string(),
+  "productName": zod.string(),
+  "name": zod.string(),
+  "city": zod.string(),
+  "rating": zod.int().min(1).max(moderateReviewResponseOneRatingMax),
+  "title": zod.string(),
+  "reviewText": zod.string(),
+  "verifiedBuyer": zod.boolean(),
+  "createdAt": zod.coerce.date()
+}).and(zod.object({
+  "status": zod.enum(['pending', 'approved', 'rejected']),
+  "verifiedOrderReference": zod.string().nullable()
+}))
+
+
+/**
  * Returns server health status
  * @summary Health check
  */

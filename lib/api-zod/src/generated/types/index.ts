@@ -6,6 +6,9 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './adminReview';
+export * from './adminReviewStatus';
+export * from './approvedReview';
 export * from './catalogue';
 export * from './collection';
 export * from './contactInput';
@@ -14,3 +17,8 @@ export * from './message';
 export * from './newsletterInput';
 export * from './product';
 export * from './productImage';
+export * from './reviewInput';
+export * from './reviewModerationInput';
+export * from './reviewModerationInputStatus';
+export * from './reviewSubmission';
+export * from './reviewSubmissionStatus';

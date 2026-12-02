@@ -7,7 +7,7 @@ import { hasPhotos } from '@/lib/media';
 import { inr, useStore } from '@/lib/store';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
-export function ProductCard({ p, index = 0, tone = 'light' }: { p: Product; index?: number; tone?: 'light' | 'dark' }) {
+export function ProductCard({ p, index = 0, tone = 'light', productBadge }: { p: Product; index?: number; tone?: 'light' | 'dark'; productBadge?: string }) {
   const { isWished, toggleWish } = useStore();
   const [quickOpen, setQuickOpen] = useState(false);
   const wished = isWished(p.handle);
@@ -19,6 +19,7 @@ export function ProductCard({ p, index = 0, tone = 'light' }: { p: Product; inde
           <div className="lift h-full w-full">
             <ProductMedia p={p} tone={tone} />
           </div>
+          {productBadge && <span className="pcard-new-badge eyebrow absolute left-3 top-3 px-2 py-1">{productBadge}</span>}
           <span className="pcard-badge eyebrow absolute bottom-3 left-3 px-2 py-1 text-[8.5px]">{photo ? 'Photograph' : 'Concept study'} · {p.isSample ? 'Sample price' : 'Atelier price'}</span>
           <span className="pcard-go absolute bottom-3 right-3 grid h-9 w-9 place-items-center" aria-hidden><ArrowUpRight className="h-4 w-4" strokeWidth={2} /></span>
         </div>

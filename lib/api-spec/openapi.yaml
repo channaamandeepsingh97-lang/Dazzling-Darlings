@@ -81,6 +81,94 @@ paths:
                 $ref: "#/components/schemas/Message"
         "400":
           description: Invalid input
+  /reviews:
+    get:
+      operationId: getApprovedReviews
+      summary: List approved customer reviews
+      responses:
+        "200":
+          description: Approved reviews only
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApprovedReview"
+    post:
+      operationId: submitReview
+      summary: Submit a review for moderation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewInput"
+      responses:
+        "201":
+          description: Review saved as pending
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewSubmission"
+        "400":
+          description: Invalid review
+        "404":
+          description: Product not found
+  /reviews/admin/pending:
+    get:
+      operationId: getPendingReviews
+      summary: List pending reviews for the signed-in owner
+      description: Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
+      responses:
+        "200":
+          description: Pending reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdminReview"
+        "401":
+          description: Sign-in required
+        "403":
+          description: Signed-in user is not an owner
+        "503":
+          description: Review-admin email allowlist is not configured
+  /reviews/admin/{id}:
+    patch:
+      operationId: moderateReview
+      summary: Approve or reject a pending review
+      description: Requires a signed-in Clerk user whose verified email is on the review-admin allowlist. A verified-buyer badge is shown only when a real order reference is supplied by the owner.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewModerationInput"
+      responses:
+        "200":
+          description: Review moderation saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminReview"
+        "400":
+          description: Invalid moderation action
+        "401":
+          description: Sign-in required
+        "403":
+          description: Signed-in user is not an owner
+        "404":
+          description: Pending review not found
+        "503":
+          description: Review-admin email allowlist is not configured
   /healthz:
     get:
       operationId: healthCheck
@@ -164,6 +252,51 @@ components:
       required: [message]
       properties:
         message: { type: string }
+    ReviewInput:
+      type: object
+      required: [name, city, rating, productHandle, reviewText, consent]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 60 }
+        city: { type: string, minLength: 1, maxLength: 80 }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        productHandle: { type: string, minLength: 1, maxLength: 120 }
+        reviewText: { type: string, minLength: 20, maxLength: 1500 }
+        consent: { type: boolean, enum: [true] }
+    ReviewSubmission:
+      type: object
+      required: [id, status, message]
+      properties:
+        id: { type: integer }
+        status: { type: string, enum: [pending] }
+        message: { type: string }
+    ApprovedReview:
+      type: object
+      required: [id, productHandle, productName, name, city, rating, title, reviewText, verifiedBuyer, createdAt]
+      properties:
+        id: { type: integer }
+        productHandle: { type: string }
+        productName: { type: string }
+        name: { type: string }
+        city: { type: string }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        title: { type: string }
+        reviewText: { type: string }
+        verifiedBuyer: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    AdminReview:
+      allOf:
+        - $ref: "#/components/schemas/ApprovedReview"
+        - type: object
+          required: [status, verifiedOrderReference]
+          properties:
+            status: { type: string, enum: [pending, approved, rejected] }
+            verifiedOrderReference: { type: ["string", "null"] }
+    ReviewModerationInput:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [approved, rejected] }
+        verifiedOrderReference: { type: ["string", "null"], maxLength: 120 }
     HealthStatus:
       type: object
       properties:

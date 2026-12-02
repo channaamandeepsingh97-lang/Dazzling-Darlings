@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Illustrated ring">
+  <rect width="600" height="750" fill="#e8d9cb"/>
+  <circle cx="300" cy="358" r="164" fill="none" stroke="#95704f" stroke-width="23"/>
+  <circle cx="300" cy="358" r="130" fill="none" stroke="#c5a279" stroke-width="6"/>
+  <path d="M257 174 300 116l43 58-15 53h-56z" fill="#6b1a33"/>
+  <path d="m300 118 14 55h-28z" fill="#c9ad89"/>
+  <path d="M0 588c158-43 315-29 600 6v156H0z" fill="#d3beaa"/>
+  <text x="300" y="690" text-anchor="middle" fill="#6b1a33" font-family="Georgia,serif" font-size="22" letter-spacing="5">RINGS</text>
+</svg>

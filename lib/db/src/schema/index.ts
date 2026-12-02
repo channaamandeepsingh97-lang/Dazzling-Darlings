@@ -21,3 +21,4 @@ export * from "./products";
 export * from "./collections";
 export * from "./newsletter";
 export * from "./enquiries";
+export * from "./reviews";
