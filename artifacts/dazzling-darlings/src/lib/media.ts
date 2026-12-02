@@ -7,7 +7,8 @@ export const mediaUrl = (u: string) => (u.startsWith('/') && base && !u.startsWi
 
 export const imagesOf = (p?: Pick<Product, 'images'> | null): ProductImage[] => {
   const seen = new Set<string>();
-  return (p?.images ?? []).filter((i) => (seen.has(i.id) ? false : (seen.add(i.id), true)));
+  // The owner asked that the old wrist-and-book photograph no longer appear anywhere on the site.
+  return (p?.images ?? []).filter((i) => i.id !== 'owner-wa0063' && (seen.has(i.id) ? false : (seen.add(i.id), true)));
 };
 export const hasPhotos = (p?: Pick<Product, 'images'> | null) => imagesOf(p).length > 0;
 

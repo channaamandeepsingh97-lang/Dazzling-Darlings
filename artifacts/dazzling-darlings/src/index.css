@@ -781,14 +781,18 @@ main .link-underline:hover { color: var(--maroon); }
 .home-reviews-section .review-form-panel { color: #332522; }
 .home-reviews-section .review-carousel .eyebrow { color: #6B1A33; }
 .home-reviews-section .review-cta[data-testid="button-write-review"] {
-  border-color: #FBF8F2;
-  background: #FBF8F2;
+  border-color: rgba(251, 248, 242, .9);
+  border-radius: 3px;
+  background: #fff;
   color: #6B1A33;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  padding-inline: 1.5rem;
 }
 .home-reviews-section .review-cta[data-testid="button-write-review"]:hover:not(:disabled) {
   border-color: #FBF8F2;
   background: transparent;
   color: #FBF8F2;
+  box-shadow: none;
 }
 .review-card, .review-form-panel, .admin-review-card {
   background: #FBF8F2;
@@ -836,8 +840,27 @@ main .link-underline:hover { color: var(--maroon); }
   font-weight: 600;
   letter-spacing: .18em;
   text-transform: uppercase;
-  transition: background .2s, color .2s;
+  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
 }
+.shop-mega-panel {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(.5rem);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+.shop-mega:hover .shop-mega-panel,
+.shop-mega:focus-within .shop-mega-panel,
+.shop-mega.is-open .shop-mega-panel {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+}
+.shop-mega:hover .shop-mega-chevron,
+.shop-mega:focus-within .shop-mega-chevron,
+.shop-mega.is-open .shop-mega-chevron { transform: rotate(180deg); }
+.category-mega-card:focus-visible { outline: 2px solid #6B1A33; outline-offset: 3px; }
 .review-cta:hover:not(:disabled) { background: transparent; color: #6B1A33; }
 .review-cta:disabled { cursor: not-allowed; opacity: .5; }
 .brand-wordmark {

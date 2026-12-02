@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ChevronDown, Heart, Menu, Minus, Plus, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useSubscribeNewsletter } from '@workspace/api-client-react';
@@ -44,26 +44,56 @@ export function Shell({ children }: { children: ReactNode }) {
 
 function Header({ location, onMenu, onSearch }: { location: string; onMenu: () => void; onSearch: () => void }) {
   const { count, wishlist, setCartOpen } = useStore();
+  const shopMenuRef = useRef<HTMLDivElement>(null);
+  const [shopMenuPinned, setShopMenuPinned] = useState(false);
+  const [shopMenuHovered, setShopMenuHovered] = useState(false);
+  const [shopMenuFocused, setShopMenuFocused] = useState(false);
+  const shopMenuVisible = shopMenuPinned || shopMenuHovered || shopMenuFocused;
+
+  useEffect(() => {
+    setShopMenuPinned(false);
+  }, [location]);
+
+  useEffect(() => {
+    if (!shopMenuPinned) return;
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (!shopMenuRef.current?.contains(event.target as Node)) setShopMenuPinned(false);
+    };
+    document.addEventListener('pointerdown', closeOnOutsidePress);
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePress);
+  }, [shopMenuPinned]);
+
   return (
     <header className="sticky top-0 z-40 border-b hairline bg-background/95 backdrop-blur-sm">
       <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:h-20 md:px-10">
         <nav className="flex items-center gap-7" aria-label="Primary">
-          <button className="md:hidden" onClick={onMenu} aria-label="Open menu" data-testid="button-menu">
+          <button className="lg:hidden" onClick={onMenu} aria-label="Open menu" data-testid="button-menu">
             <Menu className="h-5 w-5" strokeWidth={1.2} />
           </button>
-          <div className="group relative hidden lg:block">
-            <Link
-              href="/collections/all"
+          <div
+            ref={shopMenuRef}
+            className={`shop-mega relative hidden lg:block ${shopMenuPinned ? 'is-open' : ''}`}
+            onMouseEnter={() => setShopMenuHovered(true)}
+            onMouseLeave={() => setShopMenuHovered(false)}
+            onFocusCapture={() => setShopMenuFocused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setShopMenuFocused(false);
+            }}
+          >
+            <button
+              type="button"
               aria-haspopup="true"
               aria-controls="shop-all-mega-menu"
+              aria-expanded={shopMenuVisible}
+              onClick={() => setShopMenuPinned((open) => !open)}
               className="link-underline eyebrow inline-flex items-center gap-1 pb-1 text-[10px]"
-              data-testid="link-nav-shop-all"
+              data-testid="button-nav-shop-all"
             >
-              Shop all <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
-            </Link>
+              Shop all <ChevronDown className="shop-mega-chevron h-3 w-3 transition-transform" aria-hidden="true" />
+            </button>
             <div
               id="shop-all-mega-menu"
-              className="invisible pointer-events-none absolute left-0 top-full z-50 w-[min(92vw,960px)] border border-[rgba(107,26,51,.18)] bg-[#FBF8F2] p-5 opacity-0 shadow-[0_18px_48px_rgba(35,19,18,.14)] transition duration-200 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100 md:p-7"
+              className="shop-mega-panel absolute left-0 top-full z-50 w-[min(92vw,960px)] border border-[rgba(107,26,51,.18)] bg-[#FBF8F2] p-5 shadow-[0_18px_48px_rgba(35,19,18,.14)] md:p-7"
             >
               <div className="mb-5 flex items-end justify-between gap-5 border-b border-[rgba(107,26,51,.16)] pb-4">
                 <div>
@@ -77,10 +107,10 @@ function Header({ location, onMenu, onSearch }: { location: string; onMenu: () =
                   <Link
                     key={category.href}
                     href={category.href}
-                    className="group/category block min-w-0"
+                    className="category-mega-card group/category block min-w-0"
                     data-testid={`link-mega-category-${category.label.toLowerCase()}`}
                   >
-                    <div className="aspect-[4/3] overflow-hidden bg-[#F1F1EF] transition-colors group-hover/category:bg-[#eee5db]">
+                    <div className="aspect-[4/5] overflow-hidden bg-[#F1F1EF] transition-colors group-hover/category:bg-[#eee5db]">
                       <JewelArt
                         kind={category.kind}
                         finish="Gold tone"
@@ -101,7 +131,6 @@ function Header({ location, onMenu, onSearch }: { location: string; onMenu: () =
               {n.label}
             </Link>
           ))}
-          <Link href="/collections/all" className="eyebrow hidden text-[10px] md:inline lg:hidden" data-testid="link-nav-shop">Shop</Link>
         </nav>
         <Link href="/" className="text-center leading-none" data-testid="link-home">
           <span className="brand-wordmark block text-[1.2rem] md:text-[1.6rem]">Dazzling Darlings</span>

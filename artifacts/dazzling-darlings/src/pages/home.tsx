@@ -71,7 +71,7 @@ export default function Home() {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
-              {['“Dazzling Darlings”', '“A little dazzle, a lot of you”'].map((w) => (
+              {['DAZZLING DARLINGS', '“Where Every Sparkle Tells Your Story.”'].map((w) => (
                 <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-white">/</span></span>
               ))}
             </div>
