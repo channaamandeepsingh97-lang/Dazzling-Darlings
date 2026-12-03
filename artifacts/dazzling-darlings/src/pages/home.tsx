@@ -84,7 +84,7 @@ export default function Home() {
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-muted-foreground">Recently added to the edit</p>
-            <h2 className="font-serif mt-4 text-3xl font-medium lowercase leading-tight tracking-[.04em] md:text-4xl">new arrivals</h2>
+            <h2 className="font-serif mt-4 text-3xl font-medium leading-tight tracking-[.04em] md:text-4xl">New Arrivals</h2>
           </div>
         </div>
         {isLoading ? <GridSkeleton /> : isError ? <LoadError onRetry={() => refetch()} /> : featured.length === 0 ? (
