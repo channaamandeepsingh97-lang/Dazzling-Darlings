@@ -9,7 +9,8 @@ export function StallSection() {
         <div className="reveal mb-12">
           <p className="eyebrow text-muted-foreground">Find us in person</p>
           <h2 id="stall-title" className="font-serif mt-4 text-5xl font-bold leading-[.95] md:text-7xl">
-            <span className="text-black">IT'S DAZZLING</span>
+            <span className="text-black">Dazzling</span>{' '}
+            <span className="text-[#6B1A33]">IRL</span>
           </h2>
         </div>
         <div className="event-feature reveal relative isolate overflow-hidden rounded-2xl border border-[rgba(107,26,51,.18)] bg-[#fffdf9] px-6 py-7 shadow-sm md:px-10 md:py-9">

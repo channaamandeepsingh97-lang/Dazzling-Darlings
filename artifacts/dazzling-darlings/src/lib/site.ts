@@ -25,7 +25,7 @@ export function useSeo(title: string, description: string, options: SeoOptions =
   const schemaJson = JSON.stringify(options.structuredData ?? null);
   const breadcrumbsJson = JSON.stringify(options.breadcrumbs ?? []);
   useEffect(() => {
-    document.title = `${title} | It's Dazzling`;
+    document.title = `${title} | Dazzling Darlings`;
     const plainDescription = description.trim().replace(/\s+/g, ' ');
     const metaDescription = plainDescription.length <= 160
       ? plainDescription
@@ -43,7 +43,7 @@ export function useSeo(title: string, description: string, options: SeoOptions =
     set('meta[name="description"]', 'name=description', metaDescription);
     set('meta[property="og:title"]', 'property=og:title', document.title);
     set('meta[property="og:description"]', 'property=og:description', metaDescription);
-    set('meta[property="og:site_name"]', 'property=og:site_name', "It's Dazzling");
+    set('meta[property="og:site_name"]', 'property=og:site_name', 'Dazzling Darlings');
     set('meta[property="og:type"]', 'property=og:type', options.pageType === 'product' ? 'product' : 'website');
     set('meta[name="twitter:title"]', 'name=twitter:title', document.title);
     set('meta[name="twitter:description"]', 'name=twitter:description', metaDescription);
@@ -78,13 +78,13 @@ export function useSeo(title: string, description: string, options: SeoOptions =
         {
           '@type': 'Organization',
           '@id': `${publicSiteUrl}/#organization`,
-          name: "It's Dazzling",
+          name: 'Dazzling Darlings',
           url: publicSiteUrl,
         },
         {
           '@type': 'WebSite',
           '@id': `${publicSiteUrl}/#website`,
-          name: "It's Dazzling",
+          name: 'Dazzling Darlings',
           url: publicSiteUrl,
           publisher: { '@id': `${publicSiteUrl}/#organization` },
           potentialAction: {

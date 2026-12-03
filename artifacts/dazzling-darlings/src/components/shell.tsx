@@ -133,7 +133,7 @@ function Header({ location, onMenu, onSearch }: { location: string; onMenu: () =
           ))}
         </nav>
         <Link href="/" className="text-center leading-none" data-testid="link-home">
-          <span className="brand-wordmark block text-[1.2rem] md:text-[1.6rem]">IT'S DAZZLING</span>
+          <span className="brand-wordmark block text-[1.2rem] md:text-[1.6rem]">Dazzling Darlings</span>
           <span className="eyebrow mt-1 hidden text-[8px] text-muted-foreground md:block">Jewellery atelier · India</span>
         </Link>
         <div className="flex items-center justify-end gap-4 md:gap-6">

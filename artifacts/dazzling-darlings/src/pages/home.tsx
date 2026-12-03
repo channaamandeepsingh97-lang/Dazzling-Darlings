@@ -40,7 +40,7 @@ export default function Home() {
           '@type': 'AggregateRating',
           ratingValue: (approvedReviews.reduce((sum, review) => sum + review.rating, 0) / approvedReviews.length).toFixed(1),
           reviewCount: approvedReviews.length,
-          itemReviewed: { '@type': 'Organization', name: "It's Dazzling" },
+          itemReviewed: { '@type': 'Organization', name: 'Dazzling Darlings' },
         },
         ...approvedReviews.map((review: ApprovedReview) => ({
           '@type': 'Review',
@@ -71,7 +71,7 @@ export default function Home() {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
-              {["IT'S DAZZLING", '“Where Every Sparkle Tells Your Story.”'].map((w) => (
+              {['DAZZLING DARLINGS', '“Where Every Sparkle Tells Your Story.”'].map((w) => (
                 <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-white">/</span></span>
               ))}
             </div>

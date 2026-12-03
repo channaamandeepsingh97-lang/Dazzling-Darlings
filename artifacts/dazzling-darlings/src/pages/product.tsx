@@ -42,7 +42,7 @@ export default function ProductPage() {
     name: p.name,
     description: p.description,
     image: photos.map((photo) => new URL(photo.webp, publicOrigin).href),
-    brand: { '@type': 'Brand', name: "It's Dazzling" },
+    brand: { '@type': 'Brand', name: 'Dazzling Darlings' },
     offers: {
       '@type': 'Offer',
       url: `${publicOrigin}/products/${p.handle}`,

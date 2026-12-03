@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 84" role="img" aria-label="It's Dazzling">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 84" role="img" aria-label="Dazzling Darlings">
   <rect width="380" height="84" fill="#F7F1E8"/>
   <path d="M22 42 42 12l20 30-20 30z" fill="none" stroke="#6B1A33" stroke-width="2"/>
   <path d="M29 42h26M42 20v44" stroke="#6B1A33" stroke-width="1.5"/>
   <circle cx="42" cy="42" r="4" fill="#C5A279"/>
-  <text x="76" y="48" fill="#111111" font-family="Georgia,serif" font-size="29" font-weight="700" letter-spacing=".3">IT'S DAZZLING</text>
+  <text x="76" y="48" fill="#111111" font-family="Georgia,serif" font-size="29" font-weight="700" letter-spacing=".3">Dazzling Darlings</text>
 </svg>

@@ -75,10 +75,10 @@ function AuthBrand({ children, kind }: { children: ReactNode; kind: 'signin' | '
   return (
     <main className="auth-brand-screen flex min-h-[100dvh] flex-col items-center justify-center px-4 py-10">
       <div className="mb-8 w-full max-w-[440px]">
-        <img src={`${basePath}/logo.svg`} alt="IT'S DAZZLING" className="h-16 w-auto max-w-full" />
+        <img src={`${basePath}/logo.svg`} alt="Dazzling Darlings" className="h-16 w-auto max-w-full" />
         <p className="eyebrow mt-5 text-[#6B1A33]">{kind === 'signin' ? 'Welcome back to the atelier' : 'A considered edit, made personal'}</p>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#5e514b]">
-          {kind === 'signin' ? "Sign in to continue to your IT'S DAZZLING account." : 'Create an account to keep your favourite pieces close.'}
+          {kind === 'signin' ? 'Sign in to continue to your Dazzling Darlings account.' : 'Create an account to keep your favourite pieces close.'}
         </p>
       </div>
       {children}

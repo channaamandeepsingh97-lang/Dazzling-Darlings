@@ -137,7 +137,7 @@ export default function AdminReviewsPage() {
   return (
     <main className="reviews-admin px-5 py-10 md:px-10 md:py-16">
       <div className="mx-auto max-w-5xl">
-        <Link href="/" className="eyebrow text-[#6B1A33]">IT'S DAZZLING</Link>
+        <Link href="/" className="eyebrow text-[#6B1A33]">Dazzling Darlings</Link>
         <header className="mt-10 border-b border-[#6B1A33]/20 pb-7">
           <p className="eyebrow text-muted-foreground">Owner space</p>
           <h1 className="mt-3 text-5xl md:text-7xl">Review queue</h1>
