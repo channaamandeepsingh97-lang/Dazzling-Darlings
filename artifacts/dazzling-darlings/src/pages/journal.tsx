@@ -5,7 +5,7 @@ import { useReveal, useSeo } from '@/lib/site';
 import NotFound from '@/pages/not-found';
 
 export function JournalIndex() {
-  useSeo('Journal', 'Styling notes, gifting thoughts and atelier letters from Dazzling Darlings.');
+  useSeo('Journal', 'Styling notes, gifting thoughts and atelier letters.');
   const ref = useReveal<HTMLDivElement>();
   const [lead, ...rest] = articles;
   return (

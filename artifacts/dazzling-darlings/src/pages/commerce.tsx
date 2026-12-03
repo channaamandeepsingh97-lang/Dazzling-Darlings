@@ -29,7 +29,7 @@ function Empty({ title, line, kind }: { title: string; line: string; kind: strin
 }
 
 export function CartPage() {
-  useSeo('Your bag', 'Review the pieces in your Dazzling Darlings bag. Sample prices; checkout coming soon.');
+  useSeo('Your bag', 'Review the pieces in your bag. Sample prices; checkout coming soon.');
   const { cart, clearCart } = useStore();
   return (
     <div className="mx-auto max-w-[1440px] px-5 md:px-10">
@@ -53,7 +53,7 @@ export function CartPage() {
 }
 
 export function CheckoutPage() {
-  useSeo('Checkout coming soon', 'Checkout at Dazzling Darlings opens once payments are set up. No orders are taken during the preview.');
+  useSeo('Checkout coming soon', 'Checkout opens once payments are set up. No orders are taken during the preview.');
   const { count } = useStore();
   return (
     <div className="mx-auto max-w-3xl px-5 py-24 text-center md:py-32">
@@ -74,7 +74,7 @@ export function CheckoutPage() {
 }
 
 export function AccountPage() {
-  useSeo('Account', 'Customer accounts are not yet connected on the Dazzling Darlings preview.');
+  useSeo('Account', 'Customer accounts are not yet connected on this preview.');
   const { count, wishlist } = useStore();
   return (
     <div className="mx-auto max-w-[1440px] px-5 md:px-10">
@@ -97,7 +97,7 @@ export function AccountPage() {
 }
 
 export function WishlistPage() {
-  useSeo('Wishlist', 'Pieces you have saved at Dazzling Darlings, kept on this device.');
+  useSeo('Wishlist', 'Pieces you have saved, kept on this device.');
   const { wishlist } = useStore();
   const { data, isLoading, isError, refetch } = useGetCatalogue();
   const items = useMemo(() => (data?.products ?? []).filter((p) => wishlist.includes(p.handle)), [data, wishlist]);

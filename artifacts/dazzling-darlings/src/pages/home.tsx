@@ -40,7 +40,7 @@ export default function Home() {
           '@type': 'AggregateRating',
           ratingValue: (approvedReviews.reduce((sum, review) => sum + review.rating, 0) / approvedReviews.length).toFixed(1),
           reviewCount: approvedReviews.length,
-          itemReviewed: { '@type': 'Organization', name: 'Dazzling Darlings' },
+          itemReviewed: { '@type': 'Organization', name: "It's Dazzling" },
         },
         ...approvedReviews.map((review: ApprovedReview) => ({
           '@type': 'Review',
@@ -55,7 +55,7 @@ export default function Home() {
     : undefined;
   useSeo(
     'Artificial jewellery for women',
-    'Explore imitation jewellery and fashion jewellery for women, including statement earrings, necklaces, bracelets and bangles from the Dazzling Darlings catalogue.',
+    'Explore imitation jewellery and fashion jewellery for women, including statement earrings, necklaces, bracelets and bangles.',
     {
       indexable: products.length > 0 && products.every((p) => !p.isSample),
       structuredData: reviewStructuredData,
@@ -71,7 +71,7 @@ export default function Home() {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
-              {['DAZZLING DARLINGS', '“Where Every Sparkle Tells Your Story.”'].map((w) => (
+              {["IT'S DAZZLING", '“Where Every Sparkle Tells Your Story.”'].map((w) => (
                 <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-white">/</span></span>
               ))}
             </div>
@@ -84,7 +84,7 @@ export default function Home() {
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-muted-foreground">Recently added to the edit</p>
-            <h2 className="font-serif mt-4 text-5xl font-bold leading-[.92] md:text-8xl">NEW ARRIVALS</h2>
+            <h2 className="font-serif mt-4 text-3xl font-medium lowercase leading-tight tracking-[.04em] md:text-4xl">new arrivals</h2>
           </div>
         </div>
         {isLoading ? <GridSkeleton /> : isError ? <LoadError onRetry={() => refetch()} /> : featured.length === 0 ? (
@@ -158,7 +158,7 @@ export default function Home() {
                 className="lift h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
               />
             </div>
-            <p className="eyebrow mt-3 text-[9px] text-muted-foreground">Dazzling Darlings · The atelier</p>
+            <p className="eyebrow mt-3 text-[9px] text-muted-foreground">The atelier</p>
           </Link>
         </div>
         <div className="reveal md:col-span-6 md:col-start-7">

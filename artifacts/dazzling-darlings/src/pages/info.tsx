@@ -26,10 +26,10 @@ const PAGES: Record<string, Page> = {
   about: {
     title: 'About the atelier',
     kicker: 'Our story',
-    desc: 'Dazzling Darlings is an affordable-luxury Indian jewellery boutique for everyday adornment.',
+    desc: 'An affordable-luxury Indian jewellery boutique for everyday adornment.',
     body: (
       <>
-        <p>Dazzling Darlings is being developed around a simple idea: considered jewellery should have a place in everyday life, not just special occasions. Our direction is the space in between: the quiet confidence of fine jewellery, with an accessible approach for the way women in their twenties actually live. This preview explores that direction; final products and prices are still to be confirmed.</p>
+        <p>This jewellery boutique is being developed around a simple idea: considered jewellery should have a place in everyday life, not just special occasions. Our direction is the space in between: the quiet confidence of fine jewellery, with an accessible approach for the way women in their twenties actually live. This preview explores that direction; final products and prices are still to be confirmed.</p>
         <p>We keep the edit small. Hoops, pearls, fine chains, studs, a ring or two. Each piece is chosen to be worn often and styled many ways, alone or stacked in threes.</p>
         <p>This site is a preview. The pieces you see are illustrated studies with sample prices while we prepare photography and confirm the details that matter. We would rather tell you that plainly than pretend otherwise.</p>
       </>
@@ -38,7 +38,7 @@ const PAGES: Record<string, Page> = {
   faq: {
     title: 'Questions, answered',
     kicker: 'FAQ',
-    desc: 'Answers about the Dazzling Darlings preview, prices, checkout and care.',
+    desc: 'Answers about the preview, prices, checkout and care.',
     body: (
       <dl className="not-prose divide-y divide-[var(--hair)] border-y hairline">
           {faqItems.map(({ question, answer }) => (
@@ -53,7 +53,7 @@ const PAGES: Record<string, Page> = {
   care: {
     title: 'Care',
     kicker: 'Keeping things lovely',
-    desc: 'Care notes for Dazzling Darlings jewellery. Product-specific guidance awaiting confirmation.',
+    desc: 'Care notes for the jewellery edit. Product-specific guidance awaiting confirmation.',
     body: (
       <>
         <p>Product-specific care guidance {brandClaims.careInstructions.confirmed ? 'is below.' : 'is awaiting confirmation from the atelier and will be published here.'}</p>
@@ -72,7 +72,7 @@ const PAGES: Record<string, Page> = {
   proof: {
     title: 'Proof',
     kicker: 'Awaiting real evidence',
-    desc: 'What Dazzling Darlings will verify and publish. No evidence has been published yet.',
+    desc: 'What the boutique will verify and publish. No evidence has been published yet.',
     body: (
       <>
         <p>We do not publish reviews, ratings, certifications or material claims until there is real evidence behind them. This page will hold that evidence. Right now, it is honestly empty.</p>
@@ -92,7 +92,7 @@ const PAGES: Record<string, Page> = {
   shipping: {
     title: 'Shipping',
     kicker: 'Delivery and returns',
-    desc: 'Shipping, delivery and returns details for Dazzling Darlings. Not yet confirmed.',
+    desc: 'Shipping, delivery and returns details for this preview. Not yet confirmed.',
     body: (
       <>
         <p>Delivery regions, timelines, charges and returns are <Pending>not yet confirmed</Pending>. We will publish them here before checkout opens, and we will not show delivery estimates until they are real.</p>
@@ -108,7 +108,7 @@ const PAGES: Record<string, Page> = {
   gifting: {
     title: 'Gifting',
     kicker: 'For someone else',
-    desc: 'How to choose jewellery as a gift from Dazzling Darlings.',
+    desc: 'How to choose jewellery as a gift.',
     body: (
       <>
         <p>When you are unsure of size, choose earrings or a necklace. Studs suit almost every wardrobe; a fine pendant can be worn daily. Pair pieces by letting one finish lead and another add a quieter detail.</p>
@@ -123,7 +123,7 @@ const PAGES: Record<string, Page> = {
   privacy: {
     title: 'Privacy',
     kicker: 'Your information',
-    desc: 'How Dazzling Darlings handles your information during the preview.',
+    desc: 'How your information is handled during the preview.',
     body: (
       <>
         <p>During this preview we collect only what you choose to send: an email address if you subscribe to letters, and your name, email and message if you contact us. We use these solely to reply and to send the letters you asked for.</p>
@@ -135,7 +135,7 @@ const PAGES: Record<string, Page> = {
   terms: {
     title: 'Terms',
     kicker: 'The fine print',
-    desc: 'Terms of use for the Dazzling Darlings preview site.',
+    desc: 'Terms of use for the preview site.',
     body: (
       <>
         <p>This is a preview site. Products, prices and images are illustrative samples and do not constitute an offer for sale. No orders can be placed and no payments are taken.</p>
@@ -189,7 +189,7 @@ function ContactForm() {
 export default function InfoPage() {
   const { slug } = useParams<{ slug: string }>();
   const isContact = slug === 'contact';
-  const page = isContact ? { title: 'Contact', kicker: 'Write to us', desc: 'Send a message to the Dazzling Darlings atelier.', body: null } : PAGES[slug];
+  const page = isContact ? { title: 'Contact', kicker: 'Write to us', desc: 'Send a message to the atelier.', body: null } : PAGES[slug];
   useSeo(page ? page.title : 'Page not found', page ? page.desc : 'This page could not be found.');
   if (!page) return <NotFound />;
   return (

@@ -42,7 +42,7 @@ export default function ProductPage() {
     name: p.name,
     description: p.description,
     image: photos.map((photo) => new URL(photo.webp, publicOrigin).href),
-    brand: { '@type': 'Brand', name: 'Dazzling Darlings' },
+    brand: { '@type': 'Brand', name: "It's Dazzling" },
     offers: {
       '@type': 'Offer',
       url: `${publicOrigin}/products/${p.handle}`,
@@ -52,7 +52,7 @@ export default function ProductPage() {
   } : undefined;
   useSeo(
     p ? p.name : isLoading ? 'Loading piece' : 'Piece not found',
-    p ? `${p.name}, ${p.finish.toLowerCase()} ${p.type.toLowerCase()} in the Dazzling Darlings fashion jewellery edit. ${p.description}` : 'Browse the Dazzling Darlings jewellery catalogue.',
+    p ? `${p.name}, ${p.finish.toLowerCase()} ${p.type.toLowerCase()} in the fashion jewellery edit. ${p.description}` : 'Browse the jewellery catalogue.',
     {
       indexable: Boolean(p && !p.isSample),
       canonicalPath: `/products/${p?.handle ?? normalizedHandle}`,

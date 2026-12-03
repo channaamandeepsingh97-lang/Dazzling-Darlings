@@ -14,7 +14,7 @@ export const hasPhotos = (p?: Pick<Product, 'images'> | null) => imagesOf(p).len
 
 /** AI-generated streetwear campaign images (not catalogue photography). */
 export const CAMPAIGN = [
-  { id: 'campaign-model', asset: 'hero-campaign-01-earring', w: 1080, h: 1350, label: 'Portrait', alt: 'Model in red leather jacket wearing gold statement earrings, Dazzling Darlings campaign', pos: '50% 32%' },
+  { id: 'campaign-model', asset: 'hero-campaign-01-earring', w: 1080, h: 1350, label: 'Portrait', alt: 'Model in red leather jacket wearing gold statement earrings', pos: '50% 32%' },
   { id: 'campaign-ear-detail', asset: 'street-chains', w: 900, h: 1200, label: 'Ear', alt: 'Close campaign crop of a statement earring', pos: '52% 25%' },
   { id: 'campaign-wrist-detail', asset: 'street-hands', w: 1000, h: 1000, label: 'Wrist', alt: 'Close campaign crop of a cuff on the wrist', pos: '50% 62%' },
 ].map((c, i) => ({ ...c, avif: i === 0 ? undefined : mediaUrl(`/api/media/${c.asset}.avif`), webp: i === 0 ? heroGoldEdit : mediaUrl(`/api/media/${c.asset}.webp`) }));

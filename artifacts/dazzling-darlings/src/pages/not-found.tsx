@@ -3,7 +3,7 @@ import { JewelArt } from '@/components/jewel-art';
 import { useSeo } from '@/lib/site';
 
 export default function NotFound() {
-  useSeo('Page not found', 'This page does not exist at Dazzling Darlings.');
+  useSeo('Page not found', 'This page does not exist.');
   return (
     <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-24 md:grid-cols-2 md:px-10 md:py-32">
       <div className="mx-auto w-2/3"><div className="aspect-[4/5] border hairline"><JewelArt kind="studs" finish="Gold tone" variant={2} label="Study of a single lost stud" /></div></div>

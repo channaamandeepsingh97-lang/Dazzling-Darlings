@@ -69,7 +69,7 @@ export function HeroStudy() {
                 <img src={c.webp} alt={i === cut ? c.alt : ''} width={c.w} height={c.h} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'low'} className="cut-img h-full w-full object-cover" style={{ objectPosition: c.pos }} data-testid={`img-${c.id}`} />
               </picture>
               {i === 0 && <>
-                <p className="eyebrow pointer-events-none absolute left-6 top-6 z-10 bg-black/30 px-2 py-1 text-[8.5px] text-white">DAZZLING DARLINGS · CAMPAIGN 01</p>
+                <p className="eyebrow pointer-events-none absolute left-6 top-6 z-10 bg-black/30 px-2 py-1 text-[8.5px] text-white">IT'S DAZZLING · CAMPAIGN 01</p>
                 <Link href="/collections/earrings" tabIndex={i === cut ? 0 : -1} className="hero-earrings-cta absolute bottom-20 left-6 z-20" data-testid="link-hero-earrings">Shop Earrings <ArrowRight className="h-3 w-3" strokeWidth={1.5} /></Link>
               </>}
               {i === cut && cut !== 0 && !reduced && prev !== null && <span key={`edge${cut}`} className="cut-edge" aria-hidden />}
@@ -92,7 +92,7 @@ export function HeroStudy() {
         {/* Copy */}
         <div className="hero-copy on-dark relative flex flex-col justify-between gap-10 px-5 pb-10 pt-8 md:px-12 md:pb-12 md:pt-16">
           <div className="flex items-center justify-between">
-            <p className="eyebrow text-[9.5px] text-white/60">Dazzling Darlings · Campaign 01</p>
+            <p className="eyebrow text-[9.5px] text-white/60">IT'S DAZZLING · Campaign 01</p>
             <p className="eyebrow tabular-nums text-[9.5px] text-white/60" aria-live="polite">{String(cut + 1).padStart(2, '0')} / 03</p>
           </div>
 

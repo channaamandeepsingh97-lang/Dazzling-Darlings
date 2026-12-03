@@ -18,7 +18,7 @@ export const stallEvents: StallEvent[] = [
     venue: 'Max Hospital',
     city: 'Dehradun',
     image: '/stall-events/diwali-carnival-2026.webp',
-    alt: 'Dazzling Darlings jewellery stall at the Diwali Carnival at Max Hospital, Dehradun',
+    alt: 'Jewellery stall at the Diwali Carnival at Max Hospital, Dehradun',
   },
   {
     id: 'halloween-fest-2026',
@@ -28,6 +28,6 @@ export const stallEvents: StallEvent[] = [
     venue: 'Punnya The Experiential School',
     city: 'Dehradun',
     image: '/stall-events/halloween-fest-2026.webp',
-    alt: 'Dazzling Darlings jewellery stall at Halloween Fest in Dehradun',
+    alt: 'Jewellery stall at Halloween Fest in Dehradun',
   },
 ];

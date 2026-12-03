@@ -84,8 +84,8 @@ export default function CollectionPage() {
   const publicOrigin = (import.meta.env.VITE_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '');
   const actualProducts = items.filter((p) => !p.isSample);
   const collectionDescription = handle === 'all'
-    ? 'Browse artificial jewellery online, including statement earrings, designer bangles, necklaces and bracelets for women from the Dazzling Darlings catalogue.'
-    : `Explore ${title.toLowerCase()} in the Dazzling Darlings fashion jewellery catalogue. See owner-supplied product photographs and available details.`;
+    ? 'Browse artificial jewellery online, including statement earrings, designer bangles, necklaces and bracelets for women.'
+    : `Explore ${title.toLowerCase()} in the fashion jewellery catalogue. See owner-supplied product photographs and available details.`;
   const structuredCollection = publicOrigin && actualProducts.length > 0 ? {
     '@type': 'CollectionPage',
     name: title,

@@ -101,7 +101,7 @@ function ReviewForm({ products, onClose }: { products: Product[]; onClose: () =>
       </div>
       <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[#6B1A33]" data-testid="checkbox-review-consent" />
-        <span>I consent to Dazzling Darlings publishing my review and first name after it has been approved. I understand it will not appear publicly before approval.</span>
+        <span>I consent to this boutique publishing my review and first name after it has been approved. I understand it will not appear publicly before approval.</span>
       </label>
       {error && <p className="mt-4 text-sm text-[#8c203f]" role="alert" data-testid="status-review-error">{error}</p>}
       <button type="submit" disabled={submission.isPending} className="review-cta mt-6 w-full sm:w-auto" data-testid="button-review-submit">
