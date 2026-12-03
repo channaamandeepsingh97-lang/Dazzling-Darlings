@@ -71,7 +71,7 @@ export default function Home() {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
-              {['DAZZLING DARLINGS', '“Where Every Sparkle Tells Your Story.”'].map((w) => (
+              {['DAZZLING DARLINGS', 'Waterproof and Anti-Tarnish Gold Plated - Affordable Jewellery'].map((w) => (
                 <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-white">/</span></span>
               ))}
             </div>
@@ -84,7 +84,7 @@ export default function Home() {
         <div className="reveal mb-14 flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-muted-foreground">Recently added to the edit</p>
-            <h2 className="font-serif mt-4 text-3xl font-medium leading-tight tracking-[.04em] md:text-4xl">New Arrivals</h2>
+            <h2 className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">New Arrivals</h2>
           </div>
         </div>
         {isLoading ? <GridSkeleton /> : isError ? <LoadError onRetry={() => refetch()} /> : featured.length === 0 ? (

@@ -69,26 +69,6 @@ const PAGES: Record<string, Page> = {
       </>
     ),
   },
-  proof: {
-    title: 'Proof',
-    kicker: 'Awaiting real evidence',
-    desc: 'What the boutique will verify and publish. No evidence has been published yet.',
-    body: (
-      <>
-        <p>We do not publish reviews, ratings, certifications or material claims until there is real evidence behind them. This page will hold that evidence. Right now, it is honestly empty.</p>
-        <div className="not-prose grid gap-px border hairline bg-[var(--hair)] sm:grid-cols-2">
-          {['Material and plating documentation', 'Wear testing notes', 'Customer reviews from verified orders', 'Atelier photography of real pieces'].map((t, i) => (
-            <div key={t} className="bg-background p-6">
-              <p className="eyebrow text-muted-foreground">{String(i + 1).padStart(2, '0')}</p>
-              <p className="font-display mt-3 text-2xl">{t}</p>
-              <p className="mt-2 text-sm text-muted-foreground">Awaiting real evidence. Nothing published.</p>
-            </div>
-          ))}
-        </div>
-        <p>No dates are promised. When something is verified, it will appear here first.</p>
-      </>
-    ),
-  },
   shipping: {
     title: 'Shipping',
     kicker: 'Delivery and returns',

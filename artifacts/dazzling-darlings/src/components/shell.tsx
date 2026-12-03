@@ -360,14 +360,13 @@ export function Newsletter({ dark = false }: { dark?: boolean }) {
 function Footer() {
   const cols = [
     { t: 'Shop', l: [['/collections/all', 'All pieces'], ['/collections/earrings', 'Earrings'], ['/collections/necklaces', 'Necklaces'], ['/collections/bracelets', 'Bracelets'], ['/collections/rings', 'Rings'], ['/collections/handchains', 'Handchains'], ['/pages/gifting', 'Gifting']] },
-    { t: 'Atelier', l: [['/pages/about', 'About'], ['/journal', 'Journal'], ['/pages/proof', 'Proof'], ['/pages/care', 'Care']] },
+    { t: 'Atelier', l: [['/pages/about', 'About'], ['/journal', 'Journal'], ['/pages/care', 'Care']] },
     { t: 'Help', l: [['/pages/faq', 'FAQ'], ['/pages/shipping', 'Shipping'], ['/pages/contact', 'Contact'], ['/pages/privacy', 'Privacy'], ['/pages/terms', 'Terms']] },
   ];
   return (
     <footer className="on-dark bg-ink mt-32 border-t-2 border-white/50">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div>
-          <p className="font-display text-4xl leading-[1.05] md:text-5xl">Letters from<br /><em>the atelier.</em></p>
           <p className="mt-4 max-w-sm text-sm text-background/60">New pieces, styling notes and the occasional quiet launch. Nothing more.</p>
           <div className="mt-8 max-w-md"><Newsletter dark /></div>
         </div>
