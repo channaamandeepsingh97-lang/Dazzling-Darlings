@@ -67,6 +67,7 @@ function Header({ location, onMenu, onSearch }: { location: string; onMenu: () =
     <header className="sticky top-0 z-40 border-b hairline bg-background/95 backdrop-blur-sm">
       <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:h-20 md:px-10">
         <nav className="flex items-center gap-7" aria-label="Primary">
+          <Link href="/" aria-current={location === '/' ? 'page' : undefined} className="link-underline eyebrow hidden pb-1 text-[10px] lg:inline" data-testid="link-nav-home">Home</Link>
           <button className="lg:hidden" onClick={onMenu} aria-label="Open menu" data-testid="button-menu">
             <Menu className="h-5 w-5" strokeWidth={1.2} />
           </button>
@@ -182,6 +183,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         <button onClick={onClose} aria-label="Close menu" data-testid="button-close-menu"><X className="h-5 w-5" strokeWidth={1.2} /></button>
       </div>
       <nav className="flex-1 overflow-y-auto px-5 py-8">
+        <Link href="/" className="fade-in block border-b hairline py-4 font-display text-3xl" data-testid="link-mobile-home">Home</Link>
         <details className="group/mobile-shop border-b hairline">
           <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-display text-3xl" data-testid="button-mobile-shop-categories">
             Shop all
@@ -367,7 +369,6 @@ function Footer() {
     <footer className="on-dark bg-ink mt-32 border-t-2 border-white/50">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div>
-          <p className="mt-4 max-w-sm text-sm text-background/60">New pieces, styling notes and the occasional quiet launch. Nothing more.</p>
           <div className="mt-8 max-w-md"><Newsletter dark /></div>
         </div>
         {cols.map((c) => (

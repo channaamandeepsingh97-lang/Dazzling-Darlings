@@ -71,7 +71,7 @@ export default function Home() {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-12">
-              {['DAZZLING DARLINGS', 'Waterproof and Anti-Tarnish Gold Plated - Affordable Jewellery'].map((w) => (
+              {['Waterproof and Anti-Tarnish Gold Plated Jewellery'].map((w) => (
                 <span key={w} className="font-funk text-3xl tracking-wide">{w} <span className="mx-6 text-white">/</span></span>
               ))}
             </div>
@@ -143,7 +143,24 @@ export default function Home() {
         )}
       </section>
 
-      {/* Our story follows the category edit. */}
+      {/* Best sellers now lead into the atelier story. */}
+      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="best-sellers-title">
+        <div className="reveal mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow text-muted-foreground">Chosen for the edit</p>
+            <h2 id="best-sellers-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">Best Sellers</h2>
+          </div>
+          <Link href="/collections/bestsellers" className="link-underline eyebrow pb-1" data-testid="link-best-sellers-all">View all</Link>
+        </div>
+        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : curatedBestSellers.length === 0 ? (
+          <p className="border-t hairline py-8 text-sm text-muted-foreground">The atelier has not curated this edit yet.</p>
+        ) : (
+          <ProductCarousel label="Best sellers">
+            {curatedBestSellers.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
+          </ProductCarousel>
+        )}
+      </section>
+
       <section className="mx-auto mt-36 grid max-w-[1440px] items-center gap-12 px-5 md:grid-cols-12 md:px-10">
         <div className="reveal md:col-span-5">
           <Link href="/pages/about" className="group block" data-testid="link-atelier-photo">
@@ -173,23 +190,6 @@ export default function Home() {
           </p>
           <Link href="/pages/about" className="link-underline eyebrow mt-10 inline-block pb-1" data-testid="link-about">Read our story</Link>
         </div>
-      </section>
-
-      <section className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10" aria-labelledby="best-sellers-title">
-        <div className="reveal mb-10 flex items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow text-muted-foreground">Chosen for the edit</p>
-            <h2 id="best-sellers-title" className="font-serif mt-3 text-5xl font-bold leading-none md:text-7xl">Best Sellers</h2>
-          </div>
-          <Link href="/collections/bestsellers" className="link-underline eyebrow pb-1" data-testid="link-best-sellers-all">View all</Link>
-        </div>
-        {isLoading ? <GridSkeleton n={4} /> : isError ? <LoadError onRetry={() => refetch()} /> : curatedBestSellers.length === 0 ? (
-          <p className="border-t hairline py-8 text-sm text-muted-foreground">The atelier has not curated this edit yet.</p>
-        ) : (
-          <ProductCarousel label="Best sellers">
-            {curatedBestSellers.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
-          </ProductCarousel>
-        )}
       </section>
 
       <ReviewsSection
