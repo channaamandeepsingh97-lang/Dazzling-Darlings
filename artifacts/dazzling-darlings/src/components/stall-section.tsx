@@ -28,25 +28,6 @@ export function StallSection() {
             </article>
           ))}
         </div>
-        <figure className="mx-auto mt-16 grid max-w-[980px] items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,.72fr)] md:gap-12">
-          <img
-            src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/stall-events/diwali-carnival-2025.jpg`}
-            alt="Dazzling Darlings jewellery stall at an outdoor Diwali Carnival"
-            width="738"
-            height="1600"
-            loading="lazy"
-            decoding="async"
-            className="mx-auto block h-auto max-h-[960px] w-full max-w-[460px] object-contain"
-            data-testid="img-diwali-carnival-2025"
-          />
-          <figcaption className="rounded-sm border border-black/10 bg-[#fffdf9] p-6 shadow-sm md:p-8">
-            <p className="inline-flex bg-[#d7bd93] px-3 py-2 text-xs font-medium uppercase tracking-[.16em] text-black">
-              14th–18th October 2025
-            </p>
-            <h3 className="mt-5 font-serif text-3xl leading-tight text-black md:text-4xl">Diwali Carnival</h3>
-            <p className="mt-4 text-sm leading-relaxed text-black">Max Hospital, Dehradun</p>
-          </figcaption>
-        </figure>
         <figure className="mx-auto mt-16 max-w-[720px]">
           <img
             src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/stall-events/dazzling-darlings-at-the-stall.webp`}
