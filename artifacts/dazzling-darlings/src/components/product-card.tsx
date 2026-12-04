@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowRight, ArrowUpRight, Eye, Heart } from 'lucide-react';
 import type { Product } from '@workspace/api-client-react';
-import { ProductMedia } from '@/components/product-media';
+import { ProductGalleryView, useProductGallery } from '@/components/product-media';
 import { hasPhotos } from '@/lib/media';
 import { inr, useStore } from '@/lib/store';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -10,19 +10,21 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 export function ProductCard({ p, index = 0, tone = 'light', productBadge }: { p: Product; index?: number; tone?: 'light' | 'dark'; productBadge?: string }) {
   const { isWished, toggleWish } = useStore();
   const [quickOpen, setQuickOpen] = useState(false);
+  const gallery = useProductGallery(p);
+  const quickGallery = useProductGallery(p);
   const wished = isWished(p.handle);
   const photo = hasPhotos(p);
   return (
     <article className="pcard group relative reveal" style={{ transitionDelay: `${(index % 4) * 70}ms` }} data-testid={`card-product-${p.id}`}>
-      <Link href={`/products/${p.handle}`} className="block" data-testid={`link-product-${p.handle}`}>
-        <div className="pcard-media shimmer relative aspect-[4/5] overflow-hidden">
-          <div className="lift h-full w-full">
-            <ProductMedia p={p} tone={tone} />
-          </div>
-          {productBadge && <span className="pcard-new-badge eyebrow absolute left-3 top-3 px-2 py-1">{productBadge}</span>}
-          <span className="pcard-badge eyebrow absolute bottom-3 left-3 px-2 py-1 text-[8.5px]">{photo ? 'Photograph' : 'Concept study'} · {p.isSample ? 'Sample price' : 'Atelier price'}</span>
-          <span className="pcard-go absolute bottom-3 right-3 grid h-9 w-9 place-items-center" aria-hidden><ArrowUpRight className="h-4 w-4" strokeWidth={2} /></span>
-        </div>
+      <div className="pcard-media shimmer relative aspect-[4/5] overflow-hidden">
+        <ProductGalleryView p={p} gallery={gallery} tone={tone} eager={index < 4} className="lift" linkTo={`/products/${p.handle}`} />
+        {productBadge && <span className="pcard-new-badge eyebrow absolute left-3 top-3 z-20 px-2 py-1">{productBadge}</span>}
+        <span className="pcard-badge eyebrow absolute bottom-3 left-3 z-20 px-2 py-1 text-[8.5px]">{photo ? 'Photograph' : 'Concept study'} · {p.isSample ? 'Sample price' : 'Atelier price'}</span>
+        <Link href={`/products/${p.handle}`} className="pcard-go absolute bottom-3 right-3 z-20 grid h-9 w-9 place-items-center" aria-label={`View ${p.name}`} data-testid={`link-product-${p.handle}`}>
+          <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+        </Link>
+      </div>
+      <Link href={`/products/${p.handle}`} className="block" data-testid={`link-product-details-${p.handle}`}>
         <div className="mt-4 flex items-start justify-between gap-3">
           <div>
             <h3 className="pcard-name text-[1.05rem] font-semibold leading-tight">{p.name}</h3>
@@ -36,7 +38,7 @@ export function ProductCard({ p, index = 0, tone = 'light', productBadge }: { p:
       <button
         type="button"
         onClick={() => setQuickOpen(true)}
-        className="pcard-quick absolute bottom-[4.5rem] left-3 inline-flex items-center gap-2 px-3 py-2 text-[9px] font-semibold uppercase tracking-[.15em]"
+        className="pcard-quick absolute bottom-[4.5rem] left-3 z-20 inline-flex items-center gap-2 px-3 py-2 text-[9px] font-semibold uppercase tracking-[.15em]"
         aria-label={`Quick view ${p.name}`}
         data-testid={`button-quick-view-${p.handle}`}
       >
@@ -47,7 +49,7 @@ export function ProductCard({ p, index = 0, tone = 'light', productBadge }: { p:
         onClick={() => toggleWish(p.handle)}
         aria-pressed={wished}
         aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`}
-        className={`pcard-wish absolute right-3 top-3 grid h-10 w-10 place-items-center ${wished ? 'is-wished' : ''}`}
+        className={`pcard-wish absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center ${wished ? 'is-wished' : ''}`}
         data-testid={`button-wish-${p.handle}`}
       >
         <Heart className="h-4 w-4" strokeWidth={1.8} fill={wished ? 'currentColor' : 'none'} />
@@ -56,7 +58,7 @@ export function ProductCard({ p, index = 0, tone = 'light', productBadge }: { p:
         <DialogContent className="max-w-4xl border-[var(--hair)] bg-[var(--paper)] p-4 sm:p-7">
           <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] md:items-center">
             <div className="aspect-[4/5] overflow-hidden bg-white">
-              <ProductMedia p={p} tone={tone} />
+              <ProductGalleryView p={p} gallery={quickGallery} tone={tone} eager />
             </div>
             <div className="py-5 md:py-8">
               <DialogHeader className="text-left">

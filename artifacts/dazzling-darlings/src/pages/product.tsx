@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from 'wouter';
 import { Heart } from 'lucide-react';
 import { useGetCatalogue } from '@workspace/api-client-react';
 import { JewelArt } from '@/components/jewel-art';
-import { Photo } from '@/components/product-media';
+import { ProductGalleryView, useProductGallery } from '@/components/product-media';
 import { imagesOf } from '@/lib/media';
 import { canonicalProductHandle } from '@/lib/product-aliases';
 import { LoadError, ProductCard } from '@/components/product-card';
@@ -29,7 +29,8 @@ export default function ProductPage() {
   const { addToCart, toggleWish, isWished } = useStore();
   const normalizedHandle = canonicalProductHandle(handle ?? '');
   const p = data?.products.find((x) => x.handle === normalizedHandle);
-  const [view, setView] = useState(0);
+  const gallery = useProductGallery(p);
+  const [studyView, setStudyView] = useState(0);
   const [size, setSize] = useState<string | null>(null);
   const [sizeErr, setSizeErr] = useState(false);
   useEffect(() => {
@@ -95,10 +96,10 @@ export default function ProductPage() {
     addToCart({ productId: p.id, handle: p.handle, name: p.name, price: p.price, finish: p.finish, imageKind: p.imageKind, size });
   };
   const photo = photos.length > 0;
-  const views = photo ? photos.map((im) => ({ tone: 'light' as const, variant: 0, label: im.label, zoom: false })) : VIEWS;
-  const vi = Math.min(view, views.length - 1);
+  const views = photo ? gallery.images.map((im) => ({ tone: 'light' as const, variant: 0, label: im.label, zoom: false })) : VIEWS;
+  const vi = photo ? gallery.activeIndex : Math.min(studyView, views.length - 1);
   const v = views[vi];
-  const img = photo ? photos[vi] : null;
+  const img = photo ? gallery.images[vi] : null;
   const details: [string, { confirmed: boolean; value: string }][] = [
     ['Base metal', brandClaims.baseMetal],
     ['Plating', brandClaims.platingType],
@@ -115,7 +116,7 @@ export default function ProductPage() {
             <ol className="flex gap-2 overflow-x-auto md:flex-col md:gap-0 md:border-t hairline" aria-label={photo ? 'Photographs of this piece' : 'Illustrative studies'}>
               {views.map((x, i) => (
                 <li key={i}>
-                  <button onClick={() => setView(i)} aria-label={`Show ${photo ? 'photograph' : 'study'} ${i + 1} of ${views.length}: ${x.label}`} aria-pressed={vi === i} className={`group flex w-full items-baseline gap-2 border px-3 py-3 text-left transition-colors md:border-0 md:border-b md:px-0 ${vi === i ? 'border-foreground md:border-[var(--hair)]' : 'hairline text-muted-foreground hover:text-foreground'}`} data-testid={`button-view-${i}`}>
+                  <button onClick={() => (photo ? gallery.goTo(i) : setStudyView(i))} aria-label={`Show ${photo ? 'photograph' : 'study'} ${i + 1} of ${views.length}: ${x.label}`} aria-pressed={vi === i} className={`group flex w-full items-baseline gap-2 border px-3 py-3 text-left transition-colors md:border-0 md:border-b md:px-0 ${vi === i ? 'border-foreground md:border-[var(--hair)]' : 'hairline text-muted-foreground hover:text-foreground'}`} data-testid={`button-view-${i}`}>
                     <span className={`font-display text-xl tabular-nums ${vi === i ? 'text-[var(--maroon)]' : ''}`}>{String(i + 1).padStart(2, '0')}</span>
                     <span className="eyebrow min-w-0 whitespace-normal text-[8.5px]">{x.label}</span>
                   </button>
@@ -127,10 +128,14 @@ export default function ProductPage() {
         </div>
         <div className="order-1 md:order-2">
           <div className="shimmer relative aspect-[4/5] overflow-hidden border hairline bg-[#f1f0ee]">
-            <div key={vi} className="fade-in h-full" style={v.zoom ? { transform: 'scale(1.6)', transformOrigin: '50% 45%' } : undefined}>
-              {img ? <Photo img={img} eager fit="contain" /> : <JewelArt kind={p.imageKind} finish={p.finish} tone={v.tone} variant={v.variant} />}
-            </div>
-            <span className={`eyebrow absolute bottom-4 left-4 bg-background/90 px-2 py-1 text-[9px] ${img ? 'text-[var(--maroon)]' : 'text-muted-foreground'}`} data-testid="text-media-label">{img ? `Owner photograph ${vi + 1}/${photos.length} · ${img.label}` : `${v.label} · Concept illustration, not product photography`}</span>
+            {photo ? (
+              <ProductGalleryView p={p} gallery={gallery} eager className="absolute inset-0" />
+            ) : (
+              <div key={vi} className="fade-in h-full" style={v.zoom ? { transform: 'scale(1.6)', transformOrigin: '50% 45%' } : undefined}>
+                <JewelArt kind={p.imageKind} finish={p.finish} tone={v.tone} variant={v.variant} />
+              </div>
+            )}
+            <span className={`eyebrow absolute bottom-4 left-4 bg-background/90 px-2 py-1 text-[9px] ${img ? 'text-[var(--maroon)]' : 'text-muted-foreground'}`} data-testid="text-media-label">{img ? `Owner photograph ${vi + 1}/${gallery.images.length} · ${img.label}` : `${v.label} · Concept illustration, not product photography`}</span>
           </div>
         </div>
         <div className="order-3 md:sticky md:top-28 md:self-start md:pt-6">
