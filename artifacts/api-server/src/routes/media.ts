@@ -18,7 +18,19 @@ router.get("/media/:filename", async (req, res): Promise<void> => {
     res.status(404).json({ error: "Image not found." });
     return;
   }
-  res.setHeader("Content-Type", key.endsWith(".avif") ? "image/avif" : "image/webp");
+  const extension = filename.split(".").at(-1)?.toLowerCase();
+  const contentType = {
+    avif: "image/avif",
+    webp: "image/webp",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png",
+  }[extension ?? ""];
+  if (!contentType) {
+    res.status(404).json({ error: "Image not found." });
+    return;
+  }
+  res.setHeader("Content-Type", contentType);
   res.setHeader("Cache-Control", "public, max-age=86400");
   file.createReadStream().on("error", (err) => {
     req.log.error({ err }, "Could not read catalogue image");
