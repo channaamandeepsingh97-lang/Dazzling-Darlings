@@ -25,6 +25,10 @@ const importedOriginals = [
   ["dd-20261204-sun-cross-product", "jpg"],
   ["dd-20261204-sun-cross-sun-on-ear", "jpg"],
   ["dd-20261204-sun-cross-cross-on-ear", "jpg"],
+  ["dd-20261204-oval-centre-product", "jpg"],
+  ["dd-20261204-folded-studs-product", "jpg"],
+  ["dd-20261204-pearl-drop-product", "jpg"],
+  ["dd-20261204-eye-necklace-worn", "jpg"],
 ] as const;
 
 export const publicMediaStorage = new Storage({

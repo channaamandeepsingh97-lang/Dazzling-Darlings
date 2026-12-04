@@ -151,19 +151,60 @@ const products = [
   },
 ];
 
+const existingPhotoAttachments = [
+  {
+    productHandle: "the-oval-centre-cuff",
+    productName: "The Oval Centre Cuff",
+    photo: productImage("IMG-20261128-WA0138(1)_1796348480175.jpg", "dd-20261204-oval-centre-product", "Product view"),
+  },
+  {
+    productHandle: "the-folded-studs",
+    productName: "The Folded Studs",
+    photo: productImage("IMG-20261128-WA0140(1)_1796348480144.jpg", "dd-20261204-folded-studs-product", "Product view"),
+  },
+  {
+    productHandle: "the-pearl-inspired-drop-earrings",
+    productName: "The Pearl-Inspired Drop Earrings",
+    photo: productImage("IMG-20261128-WA0142_1796348480039.jpg", "dd-20261204-pearl-drop-product", "Product view"),
+  },
+  {
+    productHandle: "the-eye-pendant-necklace",
+    productName: "The Eye Pendant Necklace",
+    photo: productImage("IMG-20261128-WA0154(1)_1796348479917.jpg", "dd-20261204-eye-necklace-worn", "On the neck"),
+  },
+];
+
 function validatePlan() {
   if (args.includes("--dry-run") && apply) throw new Error("Choose either --dry-run or --apply, not both.");
   if (process.env.NODE_ENV === "production") throw new Error("This preview catalogue importer is disabled in production.");
   if (apply && !confirmed) throw new Error("Applying requires both --apply and --confirm.");
 
-  const assignedPhotos = products.flatMap((product) => product.photos.map((photo) => ({ ...photo, product })));
+  const newProductPhotos = products.flatMap((product) => product.photos.map((photo) => ({ ...photo, product })));
+  const galleryPhotos = existingPhotoAttachments.map((attachment) => ({
+    ...attachment.photo,
+    product: { name: attachment.productName },
+    targetProductHandle: attachment.productHandle,
+  }));
+  const assignedPhotos = [...newProductPhotos, ...galleryPhotos];
   const sourceFiles = [...assignedPhotos.map((photo) => photo.source), ...knownDuplicates.map((item) => item.duplicate)];
-  if (sourceFiles.length !== 24) throw new Error(`Expected 24 source files, found ${sourceFiles.length}.`);
+  if (sourceFiles.length !== 28) throw new Error(`Expected 28 source files, found ${sourceFiles.length}.`);
   if (new Set(sourceFiles).size !== sourceFiles.length) throw new Error("A source filename is listed more than once.");
   if (new Set(assignedPhotos.map((photo) => photo.id)).size !== assignedPhotos.length) throw new Error("A media ID is assigned more than once.");
   if (new Set(products.map((product) => product.handle)).size !== products.length) throw new Error("A product handle is duplicated.");
   if (new Set(products.map((product) => product.name)).size !== products.length) throw new Error("A product name is duplicated.");
-  return { assignedPhotos, sourceFiles };
+  return { assignedPhotos, newProductPhotos, galleryPhotos, sourceFiles };
+}
+
+function storedImage(photo, productName, dimensions) {
+  return {
+    id: photo.id,
+    avif: `/api/media/${photo.id}.avif`,
+    webp: `/api/media/${photo.id}.webp`,
+    alt: `${productName}: ${photo.label.toLowerCase()}`,
+    width: dimensions.width,
+    height: dimensions.height,
+    label: photo.label,
+  };
 }
 
 async function readPrices() {
@@ -184,7 +225,7 @@ async function readPrices() {
 }
 
 async function main() {
-  const { assignedPhotos, sourceFiles } = validatePlan();
+  const { assignedPhotos, newProductPhotos, galleryPhotos, sourceFiles } = validatePlan();
   const bytesByName = new Map();
   const hashByName = new Map();
   for (const filename of sourceFiles) {
@@ -199,7 +240,7 @@ async function main() {
   }
 
   const hashOwners = new Map();
-  for (const photo of assignedPhotos) {
+    for (const photo of assignedPhotos) {
     const hash = hashByName.get(photo.source);
     if (hashOwners.has(hash)) throw new Error(`Repeated image bytes: ${photo.source} and ${hashOwners.get(hash)}.`);
     hashOwners.set(hash, photo.source);
@@ -211,23 +252,79 @@ async function main() {
     const before = (await client.query("SELECT id, handle, name, type, price, finish, description, collections, image_kind, is_sample, images FROM products ORDER BY id")).rows;
     const collectionsBefore = (await client.query("SELECT id, handle, title, subtitle FROM collections ORDER BY id")).rows;
     const collectionHandles = new Set(collectionsBefore.map((collection) => collection.handle));
-    const existingHandles = new Set(before.map((product) => product.handle));
-    const existingImageIds = new Set(before.flatMap((product) => (product.images ?? []).map((image) => image.id)));
+    const existingByHandle = new Map(before.map((product) => [product.handle, product]));
+    const imageOwnerById = new Map();
+    for (const product of before) {
+      for (const image of product.images ?? []) {
+        if (imageOwnerById.has(image.id)) throw new Error(`Existing catalogue repeats image ID: ${image.id}.`);
+        imageOwnerById.set(image.id, product.handle);
+      }
+    }
+    const productsToCreate = [];
+    const existingProductPhotoAdds = [];
 
     for (const product of products) {
-      if (existingHandles.has(product.handle)) throw new Error(`Product already exists: ${product.handle}. Refusing to overwrite it.`);
+      const existingProduct = existingByHandle.get(product.handle);
+      if (existingProduct) {
+        const expectedCollections = ["all", "new-in", ...product.collections];
+        const matchesPlan = existingProduct.name === product.name
+          && existingProduct.type === product.type
+          && (prices[product.handle] === undefined || Number(existingProduct.price) === prices[product.handle])
+          && existingProduct.finish === "As photographed"
+          && existingProduct.description === product.description
+          && JSON.stringify(existingProduct.collections) === JSON.stringify(expectedCollections)
+          && existingProduct.image_kind === product.kind
+          && existingProduct.is_sample === true;
+        if (!matchesPlan) throw new Error(`Product handle already exists with different data: ${product.handle}. Refusing to overwrite it.`);
+        for (const photo of product.photos) {
+          const owner = imageOwnerById.get(photo.id);
+          if (owner && owner !== product.handle) throw new Error(`Image ID ${photo.id} is already assigned to ${owner}.`);
+          if (!owner) existingProductPhotoAdds.push({ ...photo, product, targetProductHandle: product.handle });
+        }
+      } else {
+        productsToCreate.push(product);
+        for (const photo of product.photos) {
+          const owner = imageOwnerById.get(photo.id);
+          if (owner) throw new Error(`Image ID ${photo.id} is already assigned to ${owner}.`);
+        }
+      }
       for (const handle of ["all", "new-in", ...product.collections]) {
         if (!collectionHandles.has(handle)) throw new Error(`Unknown collection handle: ${handle}.`);
       }
       for (const photo of product.photos) {
-        if (existingImageIds.has(photo.id)) throw new Error(`Image ID already exists: ${photo.id}.`);
         const objectKey = `${photo.id}.${photo.extension}`;
         if (!ownerPhotoObjects[objectKey]) throw new Error(`Media path is not allowlisted: ${objectKey}.`);
-      for (const format of ["webp", "avif"]) {
-        if (!ownerPhotoObjects[`${photo.id}.${format}`]) throw new Error(`Media path is not allowlisted: ${photo.id}.${format}.`);
-      }
+        for (const format of ["webp", "avif"]) {
+          if (!ownerPhotoObjects[`${photo.id}.${format}`]) throw new Error(`Media path is not allowlisted: ${photo.id}.${format}.`);
+        }
       }
     }
+
+    const existingGalleryPhotoAdds = [];
+    for (const attachment of existingPhotoAttachments) {
+      if (!existingByHandle.has(attachment.productHandle)) {
+        throw new Error(`Existing product not found: ${attachment.productHandle}.`);
+      }
+      const owner = imageOwnerById.get(attachment.photo.id);
+      if (owner && owner !== attachment.productHandle) {
+        throw new Error(`Image ID ${attachment.photo.id} is already assigned to ${owner}.`);
+      }
+      if (!owner) existingGalleryPhotoAdds.push({
+        ...attachment.photo,
+        product: { name: attachment.productName },
+        targetProductHandle: attachment.productHandle,
+      });
+      for (const objectKey of [
+        `${attachment.photo.id}.${attachment.photo.extension}`,
+        `${attachment.photo.id}.webp`,
+        `${attachment.photo.id}.avif`,
+      ]) {
+        if (!ownerPhotoObjects[objectKey]) throw new Error(`Media path is not allowlisted: ${objectKey}.`);
+      }
+    }
+
+    const photosToAddToExisting = [...existingProductPhotoAdds, ...existingGalleryPhotoAdds];
+    const photosToUpload = assignedPhotos.filter((photo) => !imageOwnerById.has(photo.id));
 
     const metadata = await Promise.all(assignedPhotos.map(async (photo) => ({
       ...photo,
@@ -237,14 +334,26 @@ async function main() {
     const missingPrices = products.filter((product) => !Number.isInteger(prices[product.handle]) || prices[product.handle] <= 0);
 
     console.log(apply ? "APPLY PREFLIGHT — no writes have started yet." : "DRY RUN — no files or database rows were changed.");
-    console.log(`Source files: ${sourceFiles.length}; unique image files to import: ${assignedPhotos.length}; exact duplicates skipped: ${knownDuplicates.length}`);
+    console.log(`Source files: ${sourceFiles.length}; unique planned images: ${assignedPhotos.length}; new media files to upload: ${photosToUpload.length}; exact duplicates skipped: ${knownDuplicates.length}`);
     console.log("Existing products to delete: 0");
-    for (const photo of assignedPhotos) {
-      console.log(`${photo.source} -> ${photo.product.name} -> ${photo.product.type} (${photo.product.collections.join(", ")}) -> ${photo.product.photos[0].id === photo.id ? "CREATE primary image" : "ADD to same product gallery"} [${dimensionsById.get(photo.id)?.width}x${dimensionsById.get(photo.id)?.height}]`);
+    for (const photo of newProductPhotos) {
+      const owner = imageOwnerById.get(photo.id);
+      const action = owner === photo.product.handle
+        ? "ALREADY ATTACHED"
+        : existingByHandle.has(photo.product.handle)
+          ? "ADD to existing product gallery"
+          : photo.product.photos[0].id === photo.id
+            ? "CREATE primary image"
+            : "ADD to same product gallery";
+      console.log(`${photo.source} -> ${photo.product.name} -> ${photo.product.type} (${photo.product.collections.join(", ")}) -> ${action} [${dimensionsById.get(photo.id)?.width}x${dimensionsById.get(photo.id)?.height}]`);
+    }
+    for (const photo of galleryPhotos) {
+      const alreadyAttached = imageOwnerById.get(photo.id) === photo.targetProductHandle;
+      console.log(`${photo.source} -> ${photo.product.name} -> ${alreadyAttached ? "ALREADY ATTACHED" : "ATTACH to existing product gallery"} [${dimensionsById.get(photo.id)?.width}x${dimensionsById.get(photo.id)?.height}]`);
     }
     for (const item of knownDuplicates) console.log(`${item.duplicate} -> exact duplicate of ${item.original} -> SKIP`);
     for (const product of missingPrices) console.log(`PRICE REQUIRED before apply: ${product.handle}`);
-    console.log(`New product records proposed: ${products.length}; sample prices supplied: ${products.length - missingPrices.length}/${products.length}.`);
+    console.log(`New product records proposed: ${productsToCreate.length}; existing product galleries to update: ${photosToAddToExisting.length}; already-present products: ${products.length - productsToCreate.length}; sample prices supplied: ${products.length - missingPrices.length}/${products.length}.`);
 
     if (!apply) return;
     if (missingPrices.length) {
@@ -252,7 +361,7 @@ async function main() {
     }
 
     const bucket = ownerMediaBucket();
-    const uploadItems = await Promise.all(assignedPhotos.map(async (photo) => {
+    const uploadItems = await Promise.all(photosToUpload.map(async (photo) => {
       const sourceBytes = bytesByName.get(photo.source);
       const converter = sharp(sourceBytes);
       const [webp, avif] = await Promise.all([
@@ -267,12 +376,20 @@ async function main() {
       ];
     }));
     const uploadItemsFlat = uploadItems.flat();
+    const itemsToUpload = [];
     for (const item of uploadItemsFlat) {
       const file = bucket.file(ownerPhotoObjects[item.key]);
       const [exists] = await file.exists();
-      if (exists) throw new Error(`Refusing to overwrite existing media object: ${item.key}.`);
+      if (exists) {
+        const [existingBytes] = await file.download();
+        if (sha256(existingBytes) !== sha256(item.bytes)) {
+          throw new Error(`Existing media object has different contents: ${item.key}. Refusing to overwrite it.`);
+        }
+      } else {
+        itemsToUpload.push(item);
+      }
     }
-    await Promise.all(uploadItemsFlat.map(async (item) => {
+    await Promise.all(itemsToUpload.map(async (item) => {
       await bucket.file(ownerPhotoObjects[item.key]).save(item.bytes, {
         resumable: false,
         preconditionOpts: { ifGenerationMatch: 0 },
@@ -284,29 +401,41 @@ async function main() {
     await client.query("SELECT pg_advisory_xact_lock(20261204)");
     const current = (await client.query("SELECT id, handle, name, type, price, finish, description, collections, image_kind, is_sample, images FROM products ORDER BY id FOR UPDATE")).rows;
     if (JSON.stringify(current) !== JSON.stringify(before)) throw new Error("Catalogue changed after preflight; refusing to apply.");
-    for (const product of products) {
-      const images = product.photos.map((photo) => {
-        const dimensions = dimensionsById.get(photo.id);
-        return {
-          id: photo.id,
-          avif: `/api/media/${photo.id}.avif`,
-          webp: `/api/media/${photo.id}.webp`,
-          alt: `${product.name}: ${photo.label.toLowerCase()}`,
-          width: dimensions.width,
-          height: dimensions.height,
-          label: photo.label,
-        };
-      });
+    for (const product of productsToCreate) {
+      const images = product.photos.map((photo) => storedImage(photo, product.name, dimensionsById.get(photo.id)));
       await client.query(
         `INSERT INTO products (handle, name, type, price, finish, description, collections, image_kind, is_sample, images)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true,$9::jsonb)`,
         [product.handle, product.name, product.type, prices[product.handle], "As photographed", product.description, ["all", "new-in", ...product.collections], product.kind, JSON.stringify(images)],
       );
     }
+    const galleryImagesByHandle = new Map();
+    for (const photo of photosToAddToExisting) {
+      const images = galleryImagesByHandle.get(photo.targetProductHandle) ?? [];
+      images.push(storedImage(photo, photo.product.name, dimensionsById.get(photo.id)));
+      galleryImagesByHandle.set(photo.targetProductHandle, images);
+    }
+    for (const [handle, newImages] of galleryImagesByHandle) {
+      const originalProduct = before.find((product) => product.handle === handle);
+      await client.query(
+        "UPDATE products SET images = $1::jsonb WHERE handle = $2",
+        [JSON.stringify([...(originalProduct.images ?? []), ...newImages]), handle],
+      );
+    }
     const after = (await client.query("SELECT id, handle, name, type, price, finish, description, collections, image_kind, is_sample, images FROM products ORDER BY id")).rows;
+    const attachmentsByHandle = new Map();
+    for (const photo of photosToAddToExisting) {
+      const images = attachmentsByHandle.get(photo.targetProductHandle) ?? [];
+      images.push(storedImage(photo, photo.product.name, dimensionsById.get(photo.id)));
+      attachmentsByHandle.set(photo.targetProductHandle, images);
+    }
     for (const oldProduct of before) {
       const currentProduct = after.find((product) => product.id === oldProduct.id);
-      if (!currentProduct || JSON.stringify(currentProduct) !== JSON.stringify(oldProduct)) {
+      const expectedProduct = {
+        ...oldProduct,
+        images: [...(oldProduct.images ?? []), ...(attachmentsByHandle.get(oldProduct.handle) ?? [])],
+      };
+      if (!currentProduct || JSON.stringify(currentProduct) !== JSON.stringify(expectedProduct)) {
         throw new Error(`Existing product changed or was removed: ${oldProduct.handle}.`);
       }
     }
@@ -315,7 +444,7 @@ async function main() {
     const collectionsAfter = (await client.query("SELECT id, handle, title, subtitle FROM collections ORDER BY id")).rows;
     if (JSON.stringify(collectionsAfter) !== JSON.stringify(collectionsBefore)) throw new Error("An existing category changed.");
     await client.query("COMMIT");
-    console.log(`Applied: ${assignedPhotos.length} unchanged originals uploaded and ${products.length} new sample products added. No existing products were deleted or modified.`);
+    console.log(`Applied: ${itemsToUpload.length} media objects uploaded, ${productsToCreate.length} new sample products added, and ${photosToAddToExisting.length} existing product galleries extended. No existing products were deleted.`);
   } catch (error) {
     try { await client.query("ROLLBACK"); } catch {}
     throw error;
