@@ -366,7 +366,7 @@ function Footer() {
     { t: 'Help', l: [['/pages/faq', 'FAQ'], ['/pages/shipping', 'Shipping'], ['/pages/contact', 'Contact'], ['/pages/privacy', 'Privacy'], ['/pages/terms', 'Terms']] },
   ];
   return (
-    <footer className="on-dark bg-ink mt-32 border-t-2 border-white/50">
+    <footer className="site-footer on-dark mt-32 border-t-2 border-white/50">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div>
           <div className="mt-8 max-w-md"><Newsletter dark /></div>

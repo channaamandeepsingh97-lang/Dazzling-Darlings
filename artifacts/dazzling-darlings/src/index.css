@@ -691,7 +691,12 @@ main .link-underline:hover { color: var(--maroon); }
   font-weight: 700;
   letter-spacing: -.018em;
 }
-.pcard-price { background: var(--maroon); color: var(--ivory); }
+.pcard-name, .product-title, [data-testid="text-product-name"] {
+  color: #0A0A0A;
+  background: transparent;
+  text-decoration: none;
+}
+.pcard-price { background: #000000; color: #FFFFFF; }
 .pcard-wish { color: var(--maroon); border-color: var(--maroon); background: var(--white); }
 .pcard-wish.is-wished { background: var(--maroon); color: var(--ivory); border-color: var(--maroon); }
 .pcard-quick { background: var(--white); border: 1px solid rgba(100,31,50,.32); color: var(--maroon); transition: background .2s, color .2s, transform .2s; }
@@ -705,6 +710,7 @@ main .link-underline:hover { color: var(--maroon); }
 .category-card:hover .category-arrow, .category-card:focus-visible .category-arrow { background: var(--maroon); color: var(--ivory); transform: translateX(3px); }
 .category-card:hover .category-card-media { outline: 1px solid var(--champagne); }
 .explore-editorial { background: #F0EAE3; color: var(--ink); }
+.site-footer { background: #000000; color: #FFFFFF; }
 .page-button { display:grid; min-width:2.5rem; min-height:2.5rem; place-items:center; border:1px solid var(--hair); padding:0 .75rem; font-size:.8rem; transition:background .2s,color .2s,border-color .2s; }
 .page-button:hover:not(:disabled), .page-button.is-current { background:var(--maroon); border-color:var(--maroon); color:var(--ivory); }
 .page-button:disabled { opacity:.4; cursor:not-allowed; }

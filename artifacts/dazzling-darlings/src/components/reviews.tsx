@@ -181,7 +181,6 @@ export function ReviewsSection({ reviews, products, isLoading, isError, onRetry 
           <div className="review-carousel" role="region" aria-label="Review preview cards" data-testid="reviews-preview-only">
             {[1, 2, 3].map((item) => (
               <article key={item} className="review-card review-carousel-card flex min-h-48 flex-col justify-between p-6 md:p-7">
-                <span className="eyebrow text-[#6B1A33]">SAMPLE REVIEW · PREVIEW ONLY</span>
                 <p className="mt-8 text-sm leading-relaxed text-muted-foreground">This space is reserved for a customer review after it has been submitted and approved.</p>
               </article>
             ))}
