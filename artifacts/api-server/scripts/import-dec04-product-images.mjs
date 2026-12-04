@@ -60,11 +60,12 @@ const products = [
     ],
   },
   {
-    handle: "the-mixed-tone-sculpted-hoops",
-    name: "The Mixed-Tone Sculpted Hoops",
+    handle: "dual-toned-hoops",
+    name: "Dual Toned Hoops",
     type: "Earrings",
     kind: "hoops",
     collections: ["earrings", "hoops-huggies"],
+    samplePrice: 449,
     description: "Sculpted mixed-tone hoop earrings shown in product and on-ear views. Materials, dimensions and availability await confirmation.",
     photos: [
       productImage("Gemini_Generated_Image_1czsa51czsa51czs_1796346448127.png", "dd-20261204-mixed-hoops-product", "Product view"),
@@ -74,11 +75,12 @@ const products = [
     ],
   },
   {
-    handle: "the-layered-heart-drop-earrings",
-    name: "The Layered Heart Drop Earrings",
+    handle: "dual-toned-heart-drops",
+    name: "Dual Toned Heart Drops",
     type: "Earrings",
     kind: "studs",
     collections: ["earrings"],
+    samplePrice: 699,
     description: "Layered heart-shaped drop earrings shown in product and on-ear views. Materials, dimensions and availability await confirmation.",
     photos: [
       productImage("IMG-20261128-WA0313_1796346448331.jpg", "dd-20261204-heart-drops-product-wa0313", "Product view"),
@@ -120,11 +122,12 @@ const products = [
     ],
   },
   {
-    handle: "the-starburst-drop-earrings",
-    name: "The Starburst Drop Earrings",
+    handle: "stardrop-earrings",
+    name: "Stardrop Earrings",
     type: "Earrings",
     kind: "studs",
     collections: ["earrings"],
+    samplePrice: 699,
     description: "Starburst drop earrings shown in product and on-ear views. Materials, dimensions and availability await confirmation.",
     photos: [
       productImage("IMG-20261128-WA0307_1796346448509.jpg", "dd-20261204-starburst-product-wa0307", "Product view"),
@@ -133,11 +136,12 @@ const products = [
     ],
   },
   {
-    handle: "the-sun-and-cross-mismatch-earrings",
-    name: "The Sun-and-Cross Mismatch Earrings",
+    handle: "mismatched-huggies",
+    name: "Mismatched Huggies",
     type: "Earrings",
     kind: "studs",
     collections: ["earrings"],
+    samplePrice: 559,
     description: "An intentionally mismatched pair of drop earrings, one with a sun motif and one cross. Materials, dimensions and availability await confirmation.",
     photos: [
       productImage("IMG-20261128-WA0318_1796347938148.jpg", "dd-20261204-sun-cross-product", "Product view"),
@@ -163,7 +167,11 @@ function validatePlan() {
 }
 
 async function readPrices() {
-  if (!pricesPath) return {};
+  const declaredPrices = Object.fromEntries(
+    products.filter((product) => Number.isInteger(product.samplePrice))
+      .map((product) => [product.handle, product.samplePrice]),
+  );
+  if (!pricesPath) return declaredPrices;
   const parsed = JSON.parse(await readFile(pricesPath, "utf8"));
   if (!parsed || Array.isArray(parsed) || typeof parsed !== "object") {
     throw new Error("The prices file must be a JSON object keyed by product handle.");
@@ -172,7 +180,7 @@ async function readPrices() {
   for (const handle of Object.keys(parsed)) {
     if (!expectedHandles.has(handle)) throw new Error(`Unknown product handle in prices file: ${handle}.`);
   }
-  return parsed;
+  return { ...declaredPrices, ...parsed };
 }
 
 async function main() {
