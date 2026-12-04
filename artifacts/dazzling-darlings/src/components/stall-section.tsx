@@ -26,7 +26,7 @@ export function StallSection() {
               data-testid="img-irl-stall"
             />
           </div>
-          <figcaption className="event-feature relative isolate mt-4 overflow-hidden rounded-2xl border border-[rgba(107,26,51,.18)] bg-[#fffdf9] px-5 py-5 shadow-sm md:px-8 md:py-7">
+          <figcaption className="event-feature mt-4 px-1 py-2 md:py-3">
             <div className="relative z-10 grid gap-4 md:grid-cols-3 md:items-center">
               <time className="eyebrow text-black" dateTime="2025-10-14">14th–18th October 2025</time>
               <div>
