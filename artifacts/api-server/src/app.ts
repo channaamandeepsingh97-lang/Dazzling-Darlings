@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
+import path from "node:path";
 import { clerkMiddleware } from "@clerk/express";
 import { publishableKeyFromHost } from "@clerk/shared/keys";
 import router from "./routes";
@@ -57,6 +58,28 @@ app.use(
 
 app.use(seoRouter);
 app.use("/api", router);
+if (process.env.NODE_ENV === "production") {
+  const storefrontBuildDir = path.resolve(
+    process.cwd(),
+    "artifacts/dazzling-darlings/dist/public",
+  );
+  app.use(express.static(storefrontBuildDir));
+  app.use((req, res, next) => {
+    if (
+      req.method !== "GET" ||
+      req.path === "/api" ||
+      req.path.startsWith("/api/") ||
+      !req.accepts("html")
+    ) {
+      next();
+      return;
+    }
+
+    res.sendFile(path.join(storefrontBuildDir, "index.html"), (error) => {
+      if (error) next(error);
+    });
+  });
+}
 app.use((err: unknown, req: express.Request, res: express.Response, _next: express.NextFunction) => {
   req.log.error({ err }, "Request failed");
   res.status(500).json({ error: "We couldn't save your request. Please try again later." });
