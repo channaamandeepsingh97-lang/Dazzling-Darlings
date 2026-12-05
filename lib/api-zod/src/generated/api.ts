@@ -76,6 +76,7 @@ export const SubscribeNewsletterResponse = zod.object({
 /**
  * @summary Save a customer enquiry
  */
+export const sendContactBodyNameMin = 1;
 export const sendContactBodyNameMax = 100;
 
 export const sendContactBodyEmailMax = 254;
@@ -86,7 +87,7 @@ export const sendContactBodyMessageMax = 3000;
 
 
 export const SendContactBody = zod.object({
-  "name": zod.string().min(1).max(sendContactBodyNameMax),
+  "name": zod.string().min(sendContactBodyNameMin).max(sendContactBodyNameMax),
   "email": zod.email().max(sendContactBodyEmailMax),
   "message": zod.string().min(sendContactBodyMessageMin).max(sendContactBodyMessageMax)
 })
@@ -99,6 +100,7 @@ export const SendContactResponse = zod.object({
 /**
  * @summary List approved customer reviews
  */
+export const getApprovedReviewsResponseRatingMin = 1;
 export const getApprovedReviewsResponseRatingMax = 5;
 
 
@@ -109,7 +111,7 @@ export const GetApprovedReviewsResponseItem = zod.object({
   "productName": zod.string(),
   "name": zod.string(),
   "city": zod.string(),
-  "rating": zod.int().min(1).max(getApprovedReviewsResponseRatingMax),
+  "rating": zod.int().min(getApprovedReviewsResponseRatingMin).max(getApprovedReviewsResponseRatingMax),
   "title": zod.string(),
   "reviewText": zod.string(),
   "verifiedBuyer": zod.boolean(),
@@ -121,12 +123,16 @@ export const GetApprovedReviewsResponse = zod.array(GetApprovedReviewsResponseIt
 /**
  * @summary Submit a review for moderation
  */
+export const submitReviewBodyNameMin = 1;
 export const submitReviewBodyNameMax = 60;
 
+export const submitReviewBodyCityMin = 1;
 export const submitReviewBodyCityMax = 80;
 
+export const submitReviewBodyRatingMin = 1;
 export const submitReviewBodyRatingMax = 5;
 
+export const submitReviewBodyProductHandleMin = 1;
 export const submitReviewBodyProductHandleMax = 120;
 
 export const submitReviewBodyReviewTextMin = 20;
@@ -135,10 +141,10 @@ export const submitReviewBodyReviewTextMax = 1500;
 
 
 export const SubmitReviewBody = zod.object({
-  "name": zod.string().min(1).max(submitReviewBodyNameMax),
-  "city": zod.string().min(1).max(submitReviewBodyCityMax),
-  "rating": zod.int().min(1).max(submitReviewBodyRatingMax),
-  "productHandle": zod.string().min(1).max(submitReviewBodyProductHandleMax),
+  "name": zod.string().min(submitReviewBodyNameMin).max(submitReviewBodyNameMax),
+  "city": zod.string().min(submitReviewBodyCityMin).max(submitReviewBodyCityMax),
+  "rating": zod.int().min(submitReviewBodyRatingMin).max(submitReviewBodyRatingMax),
+  "productHandle": zod.string().min(submitReviewBodyProductHandleMin).max(submitReviewBodyProductHandleMax),
   "reviewText": zod.string().min(submitReviewBodyReviewTextMin).max(submitReviewBodyReviewTextMax),
   "consent": zod.literal(true)
 })
@@ -154,6 +160,7 @@ export const SubmitReviewResponse = zod.object({
  * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
  * @summary List pending reviews for the signed-in owner
  */
+export const getPendingReviewsResponseOneRatingMin = 1;
 export const getPendingReviewsResponseOneRatingMax = 5;
 
 
@@ -164,7 +171,7 @@ export const GetPendingReviewsResponseItem = zod.object({
   "productName": zod.string(),
   "name": zod.string(),
   "city": zod.string(),
-  "rating": zod.int().min(1).max(getPendingReviewsResponseOneRatingMax),
+  "rating": zod.int().min(getPendingReviewsResponseOneRatingMin).max(getPendingReviewsResponseOneRatingMax),
   "title": zod.string(),
   "reviewText": zod.string(),
   "verifiedBuyer": zod.boolean(),
@@ -180,11 +187,12 @@ export const GetPendingReviewsResponse = zod.array(GetPendingReviewsResponseItem
  * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist. A verified-buyer badge is shown only when a real order reference is supplied by the owner.
  * @summary Approve or reject a pending review
  */
+export const moderateReviewPathIdMin = 1;
 
 
 
 export const ModerateReviewParams = zod.object({
-  "id": zod.coerce.number().int().min(1)
+  "id": zod.coerce.number().int().min(moderateReviewPathIdMin)
 })
 
 export const moderateReviewBodyVerifiedOrderReferenceMax = 120;
@@ -196,6 +204,7 @@ export const ModerateReviewBody = zod.object({
   "verifiedOrderReference": zod.string().max(moderateReviewBodyVerifiedOrderReferenceMax).nullish()
 })
 
+export const moderateReviewResponseOneRatingMin = 1;
 export const moderateReviewResponseOneRatingMax = 5;
 
 
@@ -206,7 +215,7 @@ export const ModerateReviewResponse = zod.object({
   "productName": zod.string(),
   "name": zod.string(),
   "city": zod.string(),
-  "rating": zod.int().min(1).max(moderateReviewResponseOneRatingMax),
+  "rating": zod.int().min(moderateReviewResponseOneRatingMin).max(moderateReviewResponseOneRatingMax),
   "title": zod.string(),
   "reviewText": zod.string(),
   "verifiedBuyer": zod.boolean(),

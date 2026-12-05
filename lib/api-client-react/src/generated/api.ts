@@ -48,6 +48,26 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
+
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K };
@@ -119,6 +139,7 @@ export type GetOwnerPhotoQueryResult = NonNullable<Awaited<ReturnType<typeof get
 export type GetOwnerPhotoQueryError = ErrorType<void>
 
 
+/** @summary Read an approved public catalogue photograph */
 export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
  filename: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -129,6 +150,7 @@ export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read an approved public catalogue photograph */
 export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
  filename: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -139,14 +161,12 @@ export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read an approved public catalogue photograph */
 export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
  filename: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Read an approved public catalogue photograph
- */
-
+/** @summary Read an approved public catalogue photograph */
 export function useGetOwnerPhoto<TData = Awaited<ReturnType<typeof getOwnerPhoto>>, TError = ErrorType<void>>(
  filename: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerPhoto>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -220,6 +240,7 @@ export type GetCatalogueQueryResult = NonNullable<Awaited<ReturnType<typeof getC
 export type GetCatalogueQueryError = ErrorType<unknown>
 
 
+/** @summary Get the preview jewellery catalogue and collection edits */
 export function useGetCatalogue<TData = Awaited<ReturnType<typeof getCatalogue>>, TError = ErrorType<unknown>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCatalogue>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -230,6 +251,7 @@ export function useGetCatalogue<TData = Awaited<ReturnType<typeof getCatalogue>>
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the preview jewellery catalogue and collection edits */
 export function useGetCatalogue<TData = Awaited<ReturnType<typeof getCatalogue>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCatalogue>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -240,14 +262,12 @@ export function useGetCatalogue<TData = Awaited<ReturnType<typeof getCatalogue>>
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the preview jewellery catalogue and collection edits */
 export function useGetCatalogue<TData = Awaited<ReturnType<typeof getCatalogue>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCatalogue>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get the preview jewellery catalogue and collection edits
- */
-
+/** @summary Get the preview jewellery catalogue and collection edits */
 export function useGetCatalogue<TData = Awaited<ReturnType<typeof getCatalogue>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCatalogue>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -279,25 +299,11 @@ export const getSubscribeNewsletterUrl = () => {
  */
 export const subscribeNewsletter = async (newsletterInput: NewsletterInput, options?: Parameters<typeof customFetch>[1]): Promise<Message> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<Message>(getSubscribeNewsletterUrl(),
+  return customFetch<Message>(getSubscribeNewsletterUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(newsletterInput)
   }
 );}
@@ -340,9 +346,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type SubscribeNewsletterMutationError = ErrorType<void>
     export type SubscribeNewsletterMutationVariables = {data: BodyType<NewsletterInput>}
 
-    /**
- * @summary Save an email subscription
- */
+    /** @summary Save an email subscription */
 export const useSubscribeNewsletter = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof subscribeNewsletter>>, TError,SubscribeNewsletterMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -367,25 +371,11 @@ export const getSendContactUrl = () => {
  */
 export const sendContact = async (contactInput: ContactInput, options?: Parameters<typeof customFetch>[1]): Promise<Message> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<Message>(getSendContactUrl(),
+  return customFetch<Message>(getSendContactUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(contactInput)
   }
 );}
@@ -428,9 +418,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type SendContactMutationError = ErrorType<void>
     export type SendContactMutationVariables = {data: BodyType<ContactInput>}
 
-    /**
- * @summary Save a customer enquiry
- */
+    /** @summary Save a customer enquiry */
 export const useSendContact = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendContact>>, TError,SendContactMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -497,6 +485,7 @@ export type GetApprovedReviewsQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type GetApprovedReviewsQueryError = ErrorType<unknown>
 
 
+/** @summary List approved customer reviews */
 export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -507,6 +496,7 @@ export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getAppro
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List approved customer reviews */
 export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -517,14 +507,12 @@ export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getAppro
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List approved customer reviews */
 export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List approved customer reviews
- */
-
+/** @summary List approved customer reviews */
 export function useGetApprovedReviews<TData = Awaited<ReturnType<typeof getApprovedReviews>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovedReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -556,25 +544,11 @@ export const getSubmitReviewUrl = () => {
  */
 export const submitReview = async (reviewInput: ReviewInput, options?: Parameters<typeof customFetch>[1]): Promise<ReviewSubmission> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<ReviewSubmission>(getSubmitReviewUrl(),
+  return customFetch<ReviewSubmission>(getSubmitReviewUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(reviewInput)
   }
 );}
@@ -617,9 +591,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type SubmitReviewMutationError = ErrorType<void>
     export type SubmitReviewMutationVariables = {data: BodyType<ReviewInput>}
 
-    /**
- * @summary Submit a review for moderation
- */
+    /** @summary Submit a review for moderation */
 export const useSubmitReview = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitReview>>, TError,SubmitReviewMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -687,6 +659,10 @@ export type GetPendingReviewsQueryResult = NonNullable<Awaited<ReturnType<typeof
 export type GetPendingReviewsQueryError = ErrorType<void>
 
 
+/**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
+ * @summary List pending reviews for the signed-in owner
+ */
 export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -697,6 +673,10 @@ export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendin
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
+ * @summary List pending reviews for the signed-in owner
+ */
 export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -707,14 +687,18 @@ export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendin
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
+ * @summary List pending reviews for the signed-in owner
+ */
 export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist.
  * @summary List pending reviews for the signed-in owner
  */
-
 export function useGetPendingReviews<TData = Awaited<ReturnType<typeof getPendingReviews>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPendingReviews>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -748,25 +732,11 @@ export const getModerateReviewUrl = (id: number,) => {
 export const moderateReview = async (id: number,
     reviewModerationInput: ReviewModerationInput, options?: Parameters<typeof customFetch>[1]): Promise<AdminReview> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<AdminReview>(getModerateReviewUrl(id),
+  return customFetch<AdminReview>(getModerateReviewUrl(id),
   {
     ...options,
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(reviewModerationInput)
   }
 );}
@@ -810,6 +780,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type ModerateReviewMutationVariables = {id: number;data: BodyType<ReviewModerationInput>}
 
     /**
+ * Requires a signed-in Clerk user whose verified email is on the review-admin allowlist. A verified-buyer badge is shown only when a real order reference is supplied by the owner.
  * @summary Approve or reject a pending review
  */
 export const useModerateReview = <TError = ErrorType<void>,
@@ -879,6 +850,10 @@ export type HealthCheckQueryResult = NonNullable<Awaited<ReturnType<typeof healt
 export type HealthCheckQueryError = ErrorType<unknown>
 
 
+/**
+ * Returns server health status
+ * @summary Health check
+ */
 export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -889,6 +864,10 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns server health status
+ * @summary Health check
+ */
 export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -899,14 +878,18 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns server health status
+ * @summary Health check
+ */
 export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
+ * Returns server health status
  * @summary Health check
  */
-
 export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
