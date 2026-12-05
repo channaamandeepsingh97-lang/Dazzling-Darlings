@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "pRk0hOiP0-c3FZEPVt3JK"
+uri = "file://generated-artifacts/dazzling-darlings-storefront-source.zip"
+type = "unspecified"
+title = "Dazzling Darlings storefront source ZIP"
+description = "Source workspace archive (1.9 MB), validated; excludes installed dependencies, build output, Git history, attachment uploads, and local Replit environment configuration."
+logical_id = "ef7010bf-c17c-4f36-bead-4acad92230a9"
+content_hash = "sha256:72d697f0cda3f232d368b4270b0ea824bce6231443fb73cf359f0be398a41cbe"
+size = 1905519
+mtime_ms = 1796466064200
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/ef7010bf-c17c-4f36-bead-4acad92230a9/2f66bf06-ddc2-40be-ac07-e65f843a07cf"
+storage_version_token = "1796466078732654"
+content_type = "application/octet-stream"
