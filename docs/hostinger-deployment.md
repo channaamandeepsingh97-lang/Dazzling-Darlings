@@ -170,8 +170,9 @@ Changing them after a build requires rebuilding the frontend.
 
 ## SEO and launch boundaries
 
-No SEO metadata, page headings, canonical logic, sitemap logic, routes, or
-internal links were changed. The app remains `noindex`: the API adds
+No existing page, SEO metadata, page headings, canonical logic, sitemap logic,
+or internal link was changed. The existing `/pages/about` page is also
+reachable through the requested `/about` alias. The app remains `noindex`: the API adds
 `X-Robots-Tag: noindex, nofollow`, `robots.txt` disallows crawling, and SEO
 indexing remains disabled by default. Keep `VITE_SEO_INDEXABLE=false` until the
 owner approves launch.
