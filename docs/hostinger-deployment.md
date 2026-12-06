@@ -141,29 +141,10 @@ replace keys until the owner selects and configures it.
 `.env.example` contains safe placeholders only. Configure values in Hostinger;
 never commit a filled `.env` or put secrets in the ZIP.
 
-| Variable | Where | Required? |
-| --- | --- | --- |
-| `PORT` | Runtime | Hostinger supplies it |
-| `NODE_ENV=production` | Runtime | Yes |
-| `DATABASE_URL` | Runtime / migration command | Yes |
-| `PG_POOL_MAX` | Runtime | Optional; default `5` |
-| `CLERK_PUBLISHABLE_KEY` | Runtime | Required for server-side Clerk configuration |
-| `CLERK_SECRET_KEY` | Runtime | Required for Clerk proxy and authenticated admin API |
-| `VITE_CLERK_PUBLISHABLE_KEY` | Frontend build | Required for sign-in/sign-up |
-| `VITE_CLERK_PROXY_URL` | Frontend build | Optional; use `/api/__clerk` with the included proxy |
-| `REVIEW_ADMIN_EMAILS` | Runtime | Required to authorize a review admin |
-| `IMAGE_STORAGE_ENDPOINT` | Runtime / media copy | Required for S3-compatible production images |
-| `IMAGE_STORAGE_REGION` | Runtime / media copy | Optional; defaults to `auto` |
-| `IMAGE_STORAGE_BUCKET` | Runtime / media copy | Required for production images |
-| `IMAGE_STORAGE_ACCESS_KEY_ID` | Runtime / media copy | Required secret for production images |
-| `IMAGE_STORAGE_SECRET_ACCESS_KEY` | Runtime / media copy | Required secret for production images |
-| `IMAGE_STORAGE_FORCE_PATH_STYLE` | Runtime / media copy | Optional; defaults to `true` |
-| `VITE_SEO_INDEXABLE=false` | Frontend build and API runtime | Keep `false` until launch approval |
-| `VITE_PUBLIC_SITE_URL` | Frontend build and API runtime | Optional while indexing is disabled |
-| `LOG_LEVEL` | Runtime | Optional; defaults to `info` |
-| `BASE_PATH=/` | Frontend build | Optional; defaults to `/` |
-| `DEFAULT_OBJECT_STORAGE_BUCKET_ID` | Replit development only | Do not configure on Hostinger |
-| `PRIVATE_OBJECT_DIR`, `PUBLIC_OBJECT_SEARCH_PATHS` | Replit development only | Do not configure on Hostinger |
+For the complete variable list, exact production values, startup requirements,
+and Replit-only settings, see the [Hostinger environment setup guide](hostinger-environment-setup.md).
+Keep `VITE_SEO_INDEXABLE=false` at both frontend build time and API runtime
+until indexing is approved.
 
 `VITE_*` values are embedded into the frontend bundle during the build.
 Changing them after a build requires rebuilding the frontend.
