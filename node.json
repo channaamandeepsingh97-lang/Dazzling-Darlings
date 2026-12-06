@@ -1,6 +1,0 @@
-{
-  "purpose": "Deployment reference only; select the Node.js version in Hostinger",
-  "nodeVersion": "24.x",
-  "packageManager": "pnpm@10.26.1",
-  "packageManifest": "package.json"
-}

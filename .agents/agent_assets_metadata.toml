@@ -56,3 +56,17 @@ mtime_ms = 1796540051880
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/fef2fc60-f004-4364-bf4e-501063c14ea7/4ccc1f13-4237-4262-97c6-68c0920488ae"
 storage_version_token = "1796540065437004"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "kqp7uf66B6B89JbL75yKt"
+uri = "file://generated-artifacts/dazzling-darlings-public_html-deployment.zip"
+type = "unspecified"
+title = "Dazzling Darlings public_html deployment ZIP"
+description = "Complete Hostinger project under public_html/, preserving package.json and artifacts/api-server/dist/index.mjs. It also includes the source workspace and built storefront assets needed for the pnpm build and Express frontend fallback; no JSON file is renamed as JavaScript."
+logical_id = "0ade5be5-0ca4-44cd-8884-89b6c046a62c"
+content_hash = "sha256:d1163ffeea06d5087c9259a81191d14626a80568f355faaffbfe202d796137fa"
+size = 5127875
+mtime_ms = 1796541438334
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/0ade5be5-0ca4-44cd-8884-89b6c046a62c/b02c9cfb-76dd-4de2-9500-1db96b63aee9"
+storage_version_token = "1796541495207828"
+content_type = "application/octet-stream"
