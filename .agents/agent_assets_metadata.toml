@@ -42,3 +42,17 @@ mtime_ms = 1796530717408
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/69a796c4-44af-4370-aa96-30ed9aa971ef/a0da93a4-f0e9-44f0-8ed5-cbdbaaa72f1d"
 storage_version_token = "1796530751476192"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ry0ePNEcD908uwnlZUGud"
+uri = "file://generated-artifacts/hostinger-requested-config-files.zip"
+type = "unspecified"
+title = "Hostinger requested config files"
+description = "Contains package.json, node.json, and server.json. The two JSON files document this project's Node version and launch settings; Hostinger's documented settings remain in hPanel and package.json."
+logical_id = "fef2fc60-f004-4364-bf4e-501063c14ea7"
+content_hash = "sha256:d8fbba9dcd9bf0fa3b7e303a29412b97a82c42a95454cdb5682c180d1b0b4645"
+size = 1283
+mtime_ms = 1796540051880
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/fef2fc60-f004-4364-bf4e-501063c14ea7/4ccc1f13-4237-4262-97c6-68c0920488ae"
+storage_version_token = "1796540065437004"
+content_type = "application/octet-stream"

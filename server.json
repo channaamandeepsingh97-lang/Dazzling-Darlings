@@ -1,0 +1,8 @@
+{
+  "purpose": "Deployment reference only; Hostinger settings are configured in hPanel",
+  "buildCommand": "pnpm run build",
+  "startCommand": "pnpm start",
+  "entryFile": "artifacts/api-server/dist/index.mjs",
+  "portEnvironmentVariable": "PORT",
+  "bindAddress": "0.0.0.0"
+}
