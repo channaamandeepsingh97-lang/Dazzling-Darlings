@@ -28,3 +28,17 @@ mtime_ms = 1796523036495
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/0b948983-78e4-446b-833a-932ca25971b1/43f4e918-6b02-4261-b238-28f39a25d362"
 storage_version_token = "1796523048948362"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "c2pAudLinN4_2frX1vyzz"
+uri = "file://generated-artifacts/dazzling-darlings-hostinger-latest.zip"
+type = "unspecified"
+title = "Dazzling Darlings Hostinger source ZIP"
+description = "Latest Hostinger deployment source with the updated root build script. ZIP integrity and lockfile were verified; dependencies, build output, Git history, and real secrets are excluded."
+logical_id = "69a796c4-44af-4370-aa96-30ed9aa971ef"
+content_hash = "sha256:d816d4063d25d9440fdfed1a2cd0cee4ea769010ae79f33818367d12656d9a22"
+size = 2336784
+mtime_ms = 1796530717408
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/69a796c4-44af-4370-aa96-30ed9aa971ef/a0da93a4-f0e9-44f0-8ed5-cbdbaaa72f1d"
+storage_version_token = "1796530751476192"
+content_type = "application/octet-stream"
