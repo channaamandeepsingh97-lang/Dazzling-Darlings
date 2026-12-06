@@ -110,6 +110,7 @@ function StorefrontRouter() {
         <RoutedErrorBoundary>
           <Switch>
             <Route path="/" component={Home} />
+            <Route path="/about"><Redirect to="/pages/about" /></Route>
             <Route path="/collections"><Redirect to="/collections/all" /></Route>
             <Route path="/collections/:handle" component={CollectionPage} />
             <Route path="/products/:handle" component={ProductPage} />

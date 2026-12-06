@@ -1,5 +1,10 @@
 import { Router, type IRouter } from "express";
-import { ownerMediaBucket, ownerPhotoObjects } from "../lib/public-media-client";
+import { ownerPhotoObjects } from "../lib/public-media-client";
+import {
+  MediaObjectNotFoundError,
+  MediaStorageConfigurationError,
+  readPublicMediaObject,
+} from "../lib/media-storage";
 
 const router: IRouter = Router();
 
@@ -12,12 +17,6 @@ router.get("/media/:filename", async (req, res): Promise<void> => {
     return;
   }
   const key = filename as keyof typeof ownerPhotoObjects;
-  const file = ownerMediaBucket().file(ownerPhotoObjects[key]);
-  const [exists] = await file.exists();
-  if (!exists) {
-    res.status(404).json({ error: "Image not found." });
-    return;
-  }
   const extension = filename.split(".").at(-1)?.toLowerCase();
   const contentType = {
     avif: "image/avif",
@@ -30,13 +29,35 @@ router.get("/media/:filename", async (req, res): Promise<void> => {
     res.status(404).json({ error: "Image not found." });
     return;
   }
-  res.setHeader("Content-Type", contentType);
-  res.setHeader("Cache-Control", "public, max-age=86400");
-  file.createReadStream().on("error", (err) => {
-    req.log.error({ err }, "Could not read catalogue image");
-    if (!res.headersSent) res.status(503).json({ error: "Image temporarily unavailable." });
-    else res.destroy();
-  }).pipe(res);
+
+  try {
+    const media = await readPublicMediaObject(ownerPhotoObjects[key]);
+    res.setHeader("Content-Type", contentType);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    if (media.contentLength !== undefined) {
+      res.setHeader("Content-Length", media.contentLength);
+    }
+    media.body.on("error", (err) => {
+      req.log.error({ err }, "Could not stream catalogue image");
+      if (!res.headersSent) {
+        res.status(503).json({ error: "Image temporarily unavailable." });
+      } else {
+        res.destroy();
+      }
+    });
+    media.body.pipe(res);
+  } catch (error) {
+    if (error instanceof MediaObjectNotFoundError) {
+      res.status(404).json({ error: "Image not found." });
+      return;
+    }
+    if (error instanceof MediaStorageConfigurationError) {
+      req.log.warn({ err: error }, "Production image storage is not configured");
+    } else {
+      req.log.error({ err: error }, "Could not read catalogue image");
+    }
+    res.status(503).json({ error: "Image temporarily unavailable." });
+  }
 });
 
 export default router;

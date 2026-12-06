@@ -5,18 +5,18 @@
   "scripts": {
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
-    "hostinger:build": "pnpm --filter @workspace/api-server run build && PORT=3000 BASE_PATH=/ NODE_ENV=production pnpm --filter @workspace/dazzling-darlings run build",
+    "hostinger:build:api": "pnpm --filter @workspace/api-server run build",
+    "hostinger:build:web": "NODE_ENV=production BASE_PATH=/ pnpm --filter @workspace/dazzling-darlings run build",
+    "hostinger:build": "pnpm run hostinger:build:api && pnpm run hostinger:build:web",
     "start": "NODE_ENV=production node --enable-source-maps artifacts/api-server/dist/index.mjs",
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
+  "packageManager": "pnpm@10.26.1",
   "engines": {
     "node": "24.x"
   },
   "private": true,
-  "dependencies": {
-    "@replit/connectors-sdk": "^0.7.0"
-  },
   "devDependencies": {
     "prettier": "^3.9.10",
     "typescript": "~5.9.3"

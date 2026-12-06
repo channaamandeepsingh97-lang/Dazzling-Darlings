@@ -47,17 +47,22 @@ app.use((_req, res, next) => {
 });
 app.use(express.json({ limit: "32kb" }));
 app.use(express.urlencoded({ extended: true, limit: "32kb" }));
-app.use(
-  clerkMiddleware((req) => ({
-    publishableKey: publishableKeyFromHost(
-      getClerkProxyHost(req) ?? "",
-      process.env.CLERK_PUBLISHABLE_KEY,
-    ),
-  })),
-);
+const clerkAdminMiddleware = clerkMiddleware((req) => ({
+  publishableKey: publishableKeyFromHost(
+    getClerkProxyHost(req) ?? "",
+    process.env.CLERK_PUBLISHABLE_KEY,
+  ),
+}));
 
 app.use(seoRouter);
+// Only the review-admin API needs a Clerk session. Public storefront and
+// catalogue requests must remain available without a Clerk browser handshake.
+app.use("/api/reviews/admin", clerkAdminMiddleware);
 app.use("/api", router);
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "API endpoint not found." });
+});
+
 if (process.env.NODE_ENV === "production") {
   const storefrontBuildDir = path.resolve(
     process.cwd(),
@@ -82,7 +87,11 @@ if (process.env.NODE_ENV === "production") {
 }
 app.use((err: unknown, req: express.Request, res: express.Response, _next: express.NextFunction) => {
   req.log.error({ err }, "Request failed");
-  res.status(500).json({ error: "We couldn't save your request. Please try again later." });
+  if (res.headersSent) {
+    res.destroy();
+    return;
+  }
+  res.status(500).json({ error: "Internal server error." });
 });
 
 export default app;

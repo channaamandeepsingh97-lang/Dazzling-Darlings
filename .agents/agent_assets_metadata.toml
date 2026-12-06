@@ -14,3 +14,17 @@ mtime_ms = 1796466064200
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/ef7010bf-c17c-4f36-bead-4acad92230a9/2f66bf06-ddc2-40be-ac07-e65f843a07cf"
 storage_version_token = "1796466078732654"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "v44-umpGqF9goi8GYs1Zy"
+uri = "file://generated-artifacts/dazzling-darlings-hostinger.zip"
+type = "unspecified"
+title = "Dazzling Darlings Hostinger ZIP"
+description = "Source, pnpm lockfile, deployment configuration, safe environment template, and migration setup. No real credentials or built dependencies included."
+logical_id = "0b948983-78e4-446b-833a-932ca25971b1"
+content_hash = "sha256:665b7dcaf3073cfc19b17f921cf680c498a498d3cbbe1034c72eb5da6587d983"
+size = 2336703
+mtime_ms = 1796521940993
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:92204e69-9385-4d88-8be4-e4c16c049f0e/0b948983-78e4-446b-833a-932ca25971b1/f852ca37-52b7-44da-83c8-86738dae2796"
+storage_version_token = "1796521962362510"
+content_type = "application/octet-stream"
